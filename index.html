@@ -23,7 +23,6 @@
       background: var(--bg); color: var(--text); padding-bottom: 125px;
     }
 
-    /* Oculta selo/widget injetado pelo Netlify Drop sem conta */
     [data-netlify-deploy-id],
     #netlify-identity-widget,
     iframe[src*="netlify"],
@@ -40,7 +39,7 @@
       border-bottom: 1px solid var(--border);
       padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 8px;
       background: var(--gold-bg); border: 1px solid var(--gold);
@@ -55,20 +54,14 @@
       font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
       display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
     }
-    .session-pill.running {
-      border-color: var(--green); background: var(--green-bg); color: var(--green);
-    }
-    .session-pill.paused {
-      border-color: var(--gold); background: var(--gold-bg); color: var(--gold);
-    }
+    .session-pill.running { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .session-pill.paused { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); }
     .wake-pill {
       background: var(--elev); border: 1px solid var(--border);
       color: var(--muted); border-radius: 999px; padding: 5px 8px;
       font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .wake-pill.on {
-      border-color: rgba(229,169,60,.5); background: var(--gold-bg); color: var(--gold);
-    }
+    .wake-pill.on { border-color: rgba(229,169,60,.5); background: var(--gold-bg); color: var(--gold); }
     .wrap { max-width: 680px; margin: 0 auto; padding: 14px 16px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
@@ -107,15 +100,9 @@
       font-size: 11px; padding: 4px 8px; border-radius: 8px;
       background: var(--elev); border: 1px solid var(--border); color: var(--muted);
     }
-    .tag.angle {
-      color: var(--gold); background: var(--gold-bg); border-color: rgba(229,169,60,.35); font-weight: 600;
-    }
-    .tag.muscle {
-      color: #93c5fd; background: var(--blue-bg); border-color: rgba(96,165,250,.35); font-weight: 600;
-    }
-    .tag.max24 {
-      color: #fca5a5; background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); font-weight: 700;
-    }
+    .tag.angle { color: var(--gold); background: var(--gold-bg); border-color: rgba(229,169,60,.35); font-weight: 600; }
+    .tag.muscle { color: #93c5fd; background: var(--blue-bg); border-color: rgba(96,165,250,.35); font-weight: 600; }
+    .tag.max24 { color: #fca5a5; background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); font-weight: 700; }
     .max-tip {
       font-size: 11px; color: #fecaca; background: rgba(239,68,68,.1);
       border: 1px solid rgba(239,68,68,.3); border-radius: 8px;
@@ -147,22 +134,15 @@
       margin-top: 8px; font-size: 11px; color: var(--muted);
     }
     .ex-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .btn-media {
-      background: var(--blue-bg); color: var(--blue);
-      border: 1px solid rgba(96,165,250,.4); font-size: 11px; padding: 6px 8px;
-    }
+    .btn-media { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(96,165,250,.4); font-size: 11px; padding: 6px 8px; }
     .set {
       display: grid; grid-template-columns: 32px 1fr 1fr 34px 38px; gap: 5px;
       align-items: center; margin-top: 6px; background: #111419;
       padding: 6px 7px; border-radius: 10px; border: 1px solid #222731;
     }
     .set.done { border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.06); }
-    .set-controls {
-      display: flex; gap: 6px; margin-top: 8px;
-    }
-    .set-controls button {
-      flex: 1; font-size: 11px; padding: 6px 8px;
-    }
+    .set-controls { display: flex; gap: 6px; margin-top: 8px; }
+    .set-controls button { flex: 1; font-size: 11px; padding: 6px 8px; }
     select, input, button, textarea {
       background: var(--elev); color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; padding: 7px 6px; font-size: 13px; font-weight: 600;
@@ -172,6 +152,7 @@
     .btn-mini { padding: 6px 4px; font-size: 11px; font-weight: 800; text-align: center; }
     .btn-gold { background: var(--gold-bg); color: var(--gold); border-color: rgba(229,169,60,.45); }
     .btn-green { background: var(--green-bg); color: var(--green); border-color: rgba(16,185,129,.45); }
+    .btn-blue { background: var(--blue-bg); color: var(--blue); border-color: rgba(96,165,250,.45); }
     .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.1); }
     .btn-finish {
       width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px;
@@ -192,7 +173,7 @@
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
       background: rgba(13,15,18,.97); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
     }
     .nav-item {
       background: transparent; border: none; color: var(--muted);
@@ -226,19 +207,13 @@
       background: var(--elev); border: 1px solid var(--border); color: var(--muted);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .backup-notice.warn {
-      background: rgba(229,169,60,.12); border-color: rgba(229,169,60,.45); color: #fde68a;
-    }
-    .search-input {
-      width: 100%; padding: 10px 12px; background: #111419; border-radius: 10px; font-size: 13px;
-    }
+    .backup-notice.warn { background: rgba(229,169,60,.12); border-color: rgba(229,169,60,.45); color: #fde68a; }
+    .search-input { width: 100%; padding: 10px 12px; background: #111419; border-radius: 10px; font-size: 13px; }
     .edit-toolbar {
       display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
       padding-top: 10px; border-top: 1px dashed var(--border);
     }
-    .edit-toolbar button {
-      font-size: 11px; padding: 6px 9px;
-    }
+    .edit-toolbar button { font-size: 11px; padding: 6px 9px; }
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 50;
       display: none; align-items: flex-end; justify-content: center; padding: 12px;
@@ -254,69 +229,112 @@
       background: #111419; border: 1px solid #222731; border-radius: 10px;
       padding: 9px 10px; margin-top: 6px;
     }
-    .tab small {
-      display: block; font-size: 9px; margin-top: 2px; opacity: 0.85; font-weight: 700;
-    }
-    .tab.done-today {
-      border-color: rgba(16,185,129,.55);
-    }
-    .tab.active.done-today {
-      border-color: #111;
-    }
-    .preset-card {
-      background: #111419; border: 1px solid #222731; border-radius: 12px;
-      padding: 11px; margin-top: 8px;
-    }
-    .plate-pills {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
-    }
+    .tab small { display: block; font-size: 9px; margin-top: 2px; opacity: 0.85; font-weight: 700; }
+    .tab.done-today { border-color: rgba(16,185,129,.55); }
+    .tab.active.done-today { border-color: #111; }
+    .preset-card { background: #111419; border: 1px solid #222731; border-radius: 12px; padding: 11px; margin-top: 8px; }
+    .plate-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .plate-pill {
       background: var(--gold-bg); border: 1px solid rgba(229,169,60,.45);
-      color: var(--gold); border-radius: 8px; padding: 5px 9px;
-      font-size: 12px; font-weight: 800;
+      color: var(--gold); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800;
     }
-    .btn-icon-sm {
-      padding: 5px 8px; font-size: 11px; background: var(--elev);
-    }
+    .btn-icon-sm { padding: 5px 8px; font-size: 11px; background: var(--elev); }
     .fd-hero {
       background: linear-gradient(145deg, #171c24 0%, #12151b 100%);
       border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .fd-hero-weight {
-      font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
+    .fd-hero-weight { font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1.05; font-variant-numeric: tabular-nums; }
     .fd-hero-weight span { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .fd-grid-3 {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
+    .fd-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+    .fd-mini { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 9px 8px; text-align: left; }
+    .fd-mini .m-lbl { font-size: 10px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fd-mini .m-val { font-size: 14px; font-weight: 800; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .fd-mini .m-sub { font-size: 10px; color: var(--green); font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* HUB / TELA INICIAL */
+    .hub-hero {
+      background: linear-gradient(145deg, #1a202a 0%, #12151b 100%);
+      border: 1px solid rgba(229,169,60,.35); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px;
     }
-    .fd-mini {
+    .hub-card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 11px; padding: 9px 8px; text-align: left;
+      border-radius: 14px; padding: 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; text-align: left; width: 100%;
     }
-    .fd-mini .m-lbl {
-      font-size: 10px; color: var(--muted); font-weight: 700;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .hub-card:active { transform: scale(0.99); }
+    .hub-card.primary { border-color: rgba(16,185,129,.5); background: linear-gradient(145deg, rgba(16,185,129,.12), var(--card)); }
+    .hub-card.ai { border-color: rgba(96,165,250,.45); background: linear-gradient(145deg, rgba(96,165,250,.1), var(--card)); }
+    .hub-card.evo { border-color: rgba(229,169,60,.45); background: linear-gradient(145deg, rgba(229,169,60,.1), var(--card)); }
+    .hub-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 21px; flex-shrink: 0;
+      background: var(--elev); border: 1px solid var(--border);
     }
-    .fd-mini .m-val {
-      font-size: 14px; font-weight: 800; color: var(--text); margin-top: 3px;
-      font-variant-numeric: tabular-nums;
+    .prog-switcher {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none;
     }
-    .fd-mini .m-sub {
-      font-size: 10px; color: var(--green); font-weight: 700; margin-top: 2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .prog-switcher::-webkit-scrollbar { display: none; }
+    .prog-pill {
+      padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .prog-pill.active { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .prompt-out {
+      width: 100%; min-height: 150px; background: #0b0d10; color: #e5e7eb;
+      border: 1px solid #2a303b; border-radius: 10px; padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; line-height: 1.4;
+    }
+
+    /* TELA DE ACESSO / CONTROLE DE USUÁRIO */
+    .auth-gate {
+      position: fixed; inset: 0; z-index: 100; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .auth-card {
+      width: 100%; max-width: 400px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
     }
   </style>
 </head>
 <body>
+
+  <!-- TELA DE CONTROLE DE USUÁRIO / ACESSO -->
+  <div id="authGate" class="auth-gate" style="display:none">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div class="brand-icon" style="width:42px;height:42px;font-size:15px">TP</div>
+        <div>
+          <strong style="font-size:17px;display:block">TÁ PAGO • Acesso</strong>
+          <span class="meta">Treino &amp; Evolução Personalizada</span>
+        </div>
+      </div>
+      <p class="meta" style="line-height:1.45;color:#cbd5e1;margin:0 0 14px">
+        Informe seu nome e o código de acesso autorizado para liberar seu painel no dispositivo.
+      </p>
+      <div class="field" style="margin-bottom:10px">
+        <label>Seu Nome</label>
+        <input type="text" id="authUserName" placeholder="Ex.: Gabriel" />
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label>Código de Acesso</label>
+        <input type="password" id="authAccessCode" placeholder="Digite o código de ativação" onkeydown="if(event.key==='Enter')submitAuthGate()" />
+      </div>
+      <button class="btn-finish" style="margin-top:4px" onclick="submitAuthGate()">🔓 Entrar no Tá Pago</button>
+      <div id="authError" class="meta" style="color:#fca5a5;margin-top:8px;display:none"></div>
+    </div>
+  </div>
+
   <header>
-    <div class="brand">
+    <div class="brand" onclick="switchNav('inicio')" title="Voltar para a Tela Inicial">
       <div class="brand-icon">TP</div>
       <div>
         <h1>TÁ PAGO</h1>
-        <p id="headerSub">Casa & Academia • 3 Dias</p>
+        <p id="headerSub">Início • Seus Treinos</p>
       </div>
     </div>
     <div class="header-actions">
@@ -328,68 +346,180 @@
   </header>
 
   <div class="wrap">
-    <!-- ABA 1: TREINO -->
-    <div id="viewTreino">
-      <div class="tabs" id="dayTabs"></div>
-
-      <div class="box">
+    <!-- ABA 0: TELA INICIAL (HUB) -->
+    <div id="viewInicio">
+      <div class="hub-hero">
         <div class="top">
           <div>
-            <strong id="dTitle" style="font-size:16px;display:block"></strong>
-            <div class="meta" id="dSub"></div>
+            <span class="tag angle" id="hubUserBadge">👤 Usuário Ativo</span>
+            <h2 style="margin:8px 0 4px;font-size:18px" id="hubGreeting">Bem-vindo ao Tá Pago</h2>
+            <p class="meta" style="margin:0;line-height:1.4" id="hubSummary">Gerencie seus programas de treino, monte fichas com IA e acompanhe sua evolução.</p>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-            <button id="editRoutineBtn" style="font-size:11px;padding:5px 9px" onclick="toggleEditRoutine()">✏️ Editar Treino</button>
-            <button class="badge" id="cycBtn" onclick="nextCycle()">Ciclo 1 • Base</button>
-          </div>
+          <button style="font-size:11px;padding:5px 8px" onclick="logoutUser()" title="Bloquear / Trocar Usuário">🔒 Sair</button>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #222731;flex-wrap:wrap">
-          <span class="meta">⚙️ Halteres:</span>
-          <div style="display:flex;gap:5px;align-items:center">
-            <button id="dbModeReg" class="chip active" style="padding:4px 9px;font-size:11px" onclick="setDumbbellMode('regulavel')">Dumbbell 24kg</button>
-            <button id="dbModeConv" class="chip" style="padding:4px 9px;font-size:11px" onclick="setDumbbellMode('convencional')">Convencional (Pares)</button>
-          </div>
-        </div>
-        <div id="editRoutineBar" class="edit-toolbar" style="display:none">
-          <button class="btn-gold" onclick="openPresetsModal()">📋 Fichas Prontas</button>
-          <button class="btn-gold" onclick="editDayMeta()">🏷️ Renomear Dia</button>
-          <button class="btn-green" onclick="addRoutineDay()">+ Novo Dia</button>
-          <button class="btn-danger" onclick="removeCurrentRoutineDay()">− Excluir Dia</button>
-          <button class="btn-green" onclick="openExPicker('base')">+ Add na Base</button>
-          <button class="btn-green" onclick="openExPicker('opt')">+ Add nos Opcionais</button>
-          <button class="btn-danger" onclick="resetRoutineToDefault()">↺ Restaurar Padrão</button>
-        </div>
-        <div class="meta" style="margin-top:10px" id="progTxt">0/0 séries da base (0%)</div>
-        <div class="bar"><div class="fill" id="progBar"></div></div>
       </div>
 
-      <div class="sec-title">
-        <span id="baseSecTitle">Base Prioritária</span>
-        <span>✓ inicia descanso</span>
-      </div>
-      <div id="baseList"></div>
-
-      <div class="sec-title">
-        <span>Opcionais (Tempo / Disposição)</span>
-      </div>
-      <div id="optList"></div>
-
-      <div id="extraDaySection" style="display:none">
-        <div class="sec-title">
-          <span>Adicionados Hoje (Avulsos)</span>
-          <span style="cursor:pointer;color:#fca5a5" onclick="clearExtraDayExercises()">Limpar avulsos</span>
+      <button class="hub-card primary" onclick="switchNav('treino')">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="hub-icon" style="border-color:rgba(16,185,129,.45)">🏋️</div>
+          <div>
+            <strong style="font-size:15px;display:block;color:var(--text)">Meu Treino</strong>
+            <span class="meta" id="hubActiveTrainInfo">Acessar seus treinos ativos e registrar séries</span>
+          </div>
         </div>
-        <div id="extraDayList"></div>
-      </div>
+        <span style="color:var(--green);font-weight:800;font-size:16px">→</span>
+      </button>
+
+      <button class="hub-card" onclick="openManualBuilderFlow()">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="hub-icon">🛠️</div>
+          <div>
+            <strong style="font-size:15px;display:block;color:var(--text)">Montar Meu Treino</strong>
+            <span class="meta">Criar programa do zero, escolher modelos prontos ou editar dias</span>
+          </div>
+        </div>
+        <span style="color:var(--muted);font-weight:800;font-size:16px">→</span>
+      </button>
+
+      <button class="hub-card ai" onclick="openAiWizardModal()">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="hub-icon" style="border-color:rgba(96,165,250,.45)">🤖</div>
+          <div>
+            <strong style="font-size:15px;display:block;color:var(--text)">Montar Treino com Ajuda da IA</strong>
+            <span class="meta">Responda o questionário e gere o prompt pronto para criar seu JSON</span>
+          </div>
+        </div>
+        <span style="color:var(--blue);font-weight:800;font-size:16px">→</span>
+      </button>
+
+      <button class="hub-card" onclick="document.getElementById('impAiJsonFile').click()">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="hub-icon">📥</div>
+          <div>
+            <strong style="font-size:15px;display:block;color:var(--text)">Importar Treino da IA (.json)</strong>
+            <span class="meta">Carregar arquivo JSON gerado pela IA como novo treino ativo</span>
+          </div>
+        </div>
+        <span style="color:var(--gold);font-weight:800;font-size:16px">+</span>
+      </button>
+      <input type="file" id="impAiJsonFile" accept=".json,application/json" style="display:none" onchange="importAiWorkoutJson(event)" />
+
+      <button class="hub-card evo" onclick="openEvolveModal()">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="hub-icon" style="border-color:rgba(229,169,60,.45)">🚀</div>
+          <div>
+            <strong style="font-size:15px;display:block;color:var(--text)">Evoluir Meu Treino (12 Semanas)</strong>
+            <span class="meta">Analisa as últimas 12 semanas + ajustes de objetivo ou equipamentos</span>
+          </div>
+        </div>
+        <span style="color:var(--gold);font-weight:800;font-size:16px">→</span>
+      </button>
 
       <div class="box" style="margin-top:14px">
-        <label class="meta" for="sessionNote" style="display:block">OBSERVAÇÃO RÁPIDA DA SESSÃO (OPCIONAL)</label>
-        <textarea id="sessionNote" class="note-box" placeholder="Ex.: sono curto, lombar firme, subi carga no supino, usei pausa de 2s..." oninput="saveNote(this.value)"></textarea>
+        <div class="top">
+          <strong style="font-size:13px">Treinos Ativos no Momento</strong>
+          <span class="meta" id="hubProgramsCount">0 programas</span>
+        </div>
+        <div id="hubProgramsList" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- ABA 1: MEU TREINO -->
+    <div id="viewTreino" style="display:none">
+      <!-- Seletor de múltiplos treinos ativos -->
+      <div class="box" style="padding:11px 12px">
+        <div class="top" style="margin-bottom:8px">
+          <span class="meta">📂 TREINOS ATIVOS (ALTERNAR PROGRAMA)</span>
+          <div style="display:flex;gap:5px">
+            <button class="btn-green" style="font-size:11px;padding:4px 8px" onclick="createNewEmptyProgram()">+ Novo</button>
+            <button class="btn-blue" style="font-size:11px;padding:4px 8px" onclick="document.getElementById('impAiJsonFile').click()">📥 IA (.json)</button>
+          </div>
+        </div>
+        <div class="prog-switcher" id="progSwitcher"></div>
+        <div id="progManageBar" style="display:none;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #222731">
+          <button style="font-size:11px;padding:4px 8px" onclick="renameActiveProgram()">✏️ Renomear Programa</button>
+          <button style="font-size:11px;padding:4px 8px" onclick="duplicateActiveProgram()">📋 Duplicar Programa</button>
+          <button class="btn-danger" style="font-size:11px;padding:4px 8px" onclick="deleteActiveProgram()">🗑️ Excluir Programa</button>
+        </div>
       </div>
 
-      <button class="btn-finish" onclick="finishWorkout()">✓ Concluir e Salvar Treino</button>
-      <div style="margin-top:10px;">
-        <button style="width:100%" onclick="clearDone()">Reiniciar Treino (Limpar Checks e Zerar Timer)</button>
+      <!-- Estado vazio quando nenhum treino foi montado ainda -->
+      <div id="emptyWorkoutState" class="box" style="display:none;text-align:center;padding:22px 16px">
+        <div style="font-size:32px;margin-bottom:8px">🏋️</div>
+        <strong style="font-size:16px;display:block">Nenhum treino montado ainda</strong>
+        <p class="meta" style="margin:6px 0 14px;line-height:1.45">
+          Comece montando sua ficha manualmente, escolhendo um modelo pronto ou gerando um treino personalizado com ajuda da IA.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr;gap:8px">
+          <button class="btn-green" style="padding:11px;font-size:13px" onclick="createNewEmptyProgram()">🛠️ Montar Meu Treino do Zero</button>
+          <button class="btn-gold" style="padding:11px;font-size:13px" onclick="openPresetsModal()">📋 Escolher Modelo Pronto (Full Body / Upper-Lower / ABC)</button>
+          <button class="btn-blue" style="padding:11px;font-size:13px" onclick="openAiWizardModal()">🤖 Montar Treino com Ajuda da IA</button>
+          <button style="padding:10px;font-size:12px" onclick="document.getElementById('impAiJsonFile').click()">📥 Importar Treino da IA (.json)</button>
+        </div>
+      </div>
+
+      <!-- Conteúdo do treino ativo -->
+      <div id="activeWorkoutContainer">
+        <div class="tabs" id="dayTabs"></div>
+
+        <div class="box">
+          <div class="top">
+            <div>
+              <strong id="dTitle" style="font-size:16px;display:block"></strong>
+              <div class="meta" id="dSub"></div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+              <button id="editRoutineBtn" style="font-size:11px;padding:5px 9px" onclick="toggleEditRoutine()">✏️ Editar Treino</button>
+              <button class="badge" id="cycBtn" onclick="nextCycle()">Ciclo 1 • Base</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #222731;flex-wrap:wrap">
+            <span class="meta">⚙️ Halteres:</span>
+            <div style="display:flex;gap:5px;align-items:center">
+              <button id="dbModeReg" class="chip active" style="padding:4px 9px;font-size:11px" onclick="setDumbbellMode('regulavel')">Dumbbell 24kg</button>
+              <button id="dbModeConv" class="chip" style="padding:4px 9px;font-size:11px" onclick="setDumbbellMode('convencional')">Convencional (Pares)</button>
+            </div>
+          </div>
+          <div id="editRoutineBar" class="edit-toolbar" style="display:none">
+            <button class="btn-gold" onclick="openPresetsModal()">📋 Modelos Prontos</button>
+            <button class="btn-gold" onclick="editDayMeta()">🏷️ Renomear Dia</button>
+            <button class="btn-green" onclick="addRoutineDay()">+ Novo Dia</button>
+            <button class="btn-danger" onclick="removeCurrentRoutineDay()">− Excluir Dia</button>
+            <button class="btn-green" onclick="openExPicker('base')">+ Add na Base</button>
+            <button class="btn-green" onclick="openExPicker('opt')">+ Add nos Opcionais</button>
+          </div>
+          <div class="meta" style="margin-top:10px" id="progTxt">0/0 séries da base (0%)</div>
+          <div class="bar"><div class="fill" id="progBar"></div></div>
+        </div>
+
+        <div class="sec-title">
+          <span id="baseSecTitle">Base Prioritária</span>
+          <span>✓ inicia descanso</span>
+        </div>
+        <div id="baseList"></div>
+
+        <div class="sec-title">
+          <span>Opcionais (Tempo / Disposição)</span>
+        </div>
+        <div id="optList"></div>
+
+        <div id="extraDaySection" style="display:none">
+          <div class="sec-title">
+            <span>Adicionados Hoje (Avulsos)</span>
+            <span style="cursor:pointer;color:#fca5a5" onclick="clearExtraDayExercises()">Limpar avulsos</span>
+          </div>
+          <div id="extraDayList"></div>
+        </div>
+
+        <div class="box" style="margin-top:14px">
+          <label class="meta" for="sessionNote" style="display:block">OBSERVAÇÃO RÁPIDA DA SESSÃO (OPCIONAL)</label>
+          <textarea id="sessionNote" class="note-box" placeholder="Ex.: sono curto, lombar firme, subi carga no supino, usei pausa de 2s..." oninput="saveNote(this.value)"></textarea>
+        </div>
+
+        <button class="btn-finish" onclick="finishWorkout()">✓ Concluir e Salvar Treino</button>
+        <div style="margin-top:10px;">
+          <button style="width:100%" onclick="clearDone()">Reiniciar Treino (Limpar Checks e Zerar Timer)</button>
+        </div>
       </div>
     </div>
 
@@ -397,11 +527,11 @@
     <div id="viewCiclos" style="display:none">
       <div class="box">
         <strong style="font-size:16px;display:block">Ciclos &amp; Variações (3 Ciclos)</strong>
-        <p class="meta" style="margin:4px 0 12px">Alterne o ciclo global ou escolha a variação por exercício.</p>
+        <p class="meta" style="margin:4px 0 12px">Alterne o ciclo global ou escolha a variação por exercício do programa ativo.</p>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
           <button id="cBtn1" onclick="setCycle(1)">Ciclo 1<br><span style="font-size:10px;font-weight:400">Base</span></button>
           <button id="cBtn2" onclick="setCycle(2)">Ciclo 2<br><span style="font-size:10px;font-weight:400">Ângulos</span></button>
-          <button id="cBtn3" onclick="setCycle(3)">Ciclo 3<br><span style="font-size:10px;font-weight:400">24kg Max</span></button>
+          <button id="cBtn3" onclick="setCycle(3)">Ciclo 3<br><span style="font-size:10px;font-weight:400">Intensidade</span></button>
         </div>
       </div>
       <div id="ciclosList"></div>
@@ -441,7 +571,7 @@
               </select>
             </div>
             <div class="field"><label>Carga Sugerida (kg)</label><input type="number" step="0.5" id="nxWeight" placeholder="12" /></div>
-            <div class="field" style="grid-column:span 2"><label>Ajuste Banco B3 Move / Apoio</label><input type="text" id="nxAng" placeholder="Ex.: Banco 0° (Reto) • Assento 0°" /></div>
+            <div class="field" style="grid-column:span 2"><label>Ajuste Banco / Apoio</label><input type="text" id="nxAng" placeholder="Ex.: Banco 0° (Reto) • Assento 0°" /></div>
             <div class="field" style="grid-column:span 2"><label>Dica de Execução</label><input type="text" id="nxCue" placeholder="Ex.: Cotovelos semiflexionados, alongue bem na descida." /></div>
             <div class="field" style="grid-column:span 2"><label>Vídeo / Animação (Opcional)</label><input type="text" id="nxVid" placeholder="Ex.: midia/crucifixo_reto.mp4 ou https://..." /></div>
           </div>
@@ -532,10 +662,10 @@
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-            <button class="btn-gold" style="padding:11px;font-size:12px" onclick="document.getElementById('fitdaysXlsxFile').click()">📊 Importar Fitdays (.xlsx/.csv)</button>
+            <button class="btn-gold" style="padding:11px;font-size:12px" onclick="document.getElementById('bioimpXlsxFile').click()">📊 Importar Bioimpedância</button>
             <button class="btn-finish" style="margin-top:0;padding:11px;font-size:13px" onclick="saveBodyEntry()">+ Salvar Medição</button>
           </div>
-          <input type="file" id="fitdaysXlsxFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importFitdaysSpreadsheet(event)" />
+          <input type="file" id="bioimpXlsxFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importBioimpedanceSpreadsheet(event)" />
         </div>
 
         <div class="box">
@@ -580,7 +710,7 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
         <button class="btn-green" onclick="exportRoutineTemplate()">📤 Compartilhar Só Ficha</button>
-        <button onclick="document.getElementById('impTemplateFile').click()">📋 Importar Ficha de Amigo</button>
+        <button onclick="document.getElementById('impTemplateFile').click()">📋 Importar Ficha (.json)</button>
         <input type="file" id="impTemplateFile" accept=".json" style="display:none" onchange="importRoutineTemplate(event)" />
       </div>
       <div style="margin-top:8px;">
@@ -589,6 +719,156 @@
     </div>
   </div>
 
+  <!-- MODAL: MONTAR TREINO COM AJUDA DA IA (QUESTIONÁRIO + PROMPT) -->
+  <div class="modal-bg" id="aiWizardModal" onclick="if(event.target===this)closeAiWizardModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:15px;display:block">🤖 Montar Treino com Ajuda da IA</strong>
+          <div class="meta">Responda o questionário para gerar o prompt pronto</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeAiWizardModal()">✕</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Nível de Experiência</label>
+          <select id="aiLevel">
+            <option value="Iniciante (0 a 6 meses)">Iniciante</option>
+            <option value="Intermediário (6 meses a 2 anos)" selected>Intermediário</option>
+            <option value="Avançado (+2 anos consistentes)">Avançado</option>
+            <option value="Retornando após pausa">Retornando após pausa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Objetivo Principal</label>
+          <select id="aiGoal">
+            <option value="Hipertrofia e ganho de massa muscular" selected>Hipertrofia (Massa Muscular)</option>
+            <option value="Recomposição corporal (perder gordura e ganhar músculo)">Recomposição Corporal</option>
+            <option value="Emagrecimento e definição muscular">Emagrecimento / Definição</option>
+            <option value="Força e progressão de cargas">Força</option>
+            <option value="Condicionamento físico e saúde geral">Condicionamento / Saúde</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Frequência Semanal</label>
+          <select id="aiFreq">
+            <option value="2 dias por semana">2x na semana</option>
+            <option value="3 dias por semana" selected>3x na semana</option>
+            <option value="4 dias por semana">4x na semana</option>
+            <option value="5 dias por semana">5x na semana</option>
+            <option value="6 dias por semana">6x na semana</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tempo por Sessão</label>
+          <select id="aiDuration">
+            <option value="30 a 40 minutos">30–40 min (curto)</option>
+            <option value="45 a 60 minutos" selected>45–60 min (padrão)</option>
+            <option value="60 a 80 minutos">60–80 min (completo)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ambiente de Treino</label>
+          <select id="aiEnv">
+            <option value="Em casa (home gym)" selected>Em casa</option>
+            <option value="Academia completa">Academia completa</option>
+            <option value="Híbrido (casa + academia)">Híbrido (Casa &amp; Academia)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Divisão Preferida</label>
+          <select id="aiSplit">
+            <option value="A melhor divisão sugerida pela IA para minha frequência" selected>Deixar a IA escolher</option>
+            <option value="Full Body (corpo inteiro)">Full Body</option>
+            <option value="Upper / Lower (Superiores e Inferiores)">Upper / Lower</option>
+            <option value="ABC (Push / Pull / Legs)">ABC / Push-Pull-Legs</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Equipamentos Disponíveis e Teto de Carga</label>
+          <input type="text" id="aiEquip" placeholder="Ex.: Par de halteres reguláveis até 24kg, banco ajustável (0° a 85°), barra fixa..." />
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Grupos Prioritários (Opcional)</label>
+          <input type="text" id="aiFocus" placeholder="Ex.: Ênfase em ombros e costas, equilíbrio geral..." />
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Limitações Físicas, Dores ou Preferências (Opcional)</label>
+          <input type="text" id="aiLimits" placeholder="Ex.: Desconforto no ombro direito, evitar agachamento com salto..." />
+        </div>
+      </div>
+
+      <button class="btn-blue" style="width:100%;margin-top:12px;padding:11px;font-size:13px" onclick="generateAiCreationPrompt()">✨ Gerar Prompt Pronto para IA</button>
+
+      <div id="aiPromptResultBox" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="top" style="margin-bottom:6px">
+          <strong style="font-size:12px;color:var(--gold)">Prompt Gerado (Copie e cole na sua IA)</strong>
+          <button class="btn-gold" style="font-size:11px;padding:5px 9px" onclick="copyTextFromEl('aiPromptText')">📋 Copiar Prompt</button>
+        </div>
+        <textarea id="aiPromptText" class="prompt-out" readonly></textarea>
+        <div class="meta" style="margin-top:6px;line-height:1.4">
+          1. Cole esse prompt no ChatGPT, Gemini ou Claude.<br>
+          2. Salve o arquivo <code>.json</code> gerado (ou copie o JSON para um arquivo <code>treino.json</code>).<br>
+          3. Clique abaixo para importar direto para <b>Meu Treino</b>:
+        </div>
+        <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="document.getElementById('impAiJsonFile').click()">📥 Importar Arquivo JSON da IA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EVOLUIR MEU TREINO (ÚLTIMAS 12 SEMANAS) -->
+  <div class="modal-bg" id="evolveModal" onclick="if(event.target===this)closeEvolveModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:15px;display:block">🚀 Evoluir Meu Treino (12 Semanas)</strong>
+          <div class="meta">Gera o próximo ciclo com base no seu histórico recente</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeEvolveModal()">✕</button>
+      </div>
+
+      <div class="hist-item" id="evo12wStatsBox" style="margin-top:0;margin-bottom:10px"></div>
+
+      <div class="form-grid">
+        <div class="field" style="grid-column:span 2">
+          <label>Treino Ativo Base para Evolução</label>
+          <select id="evoProgramSelect"></select>
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Houve alteração de Objetivo?</label>
+          <select id="evoGoalChange">
+            <option value="Manter o mesmo objetivo atual, focando em sobrecarga progressiva">Manter objetivo atual (progressão contínua)</option>
+            <option value="Mudar foco para Hipertrofia (aumento de volume e tensão mecânica)">Sim → Focar mais em Hipertrofia</option>
+            <option value="Mudar foco para Força (faixas de repetições menores e cargas maiores)">Sim → Focar mais em Força</option>
+            <option value="Mudar foco para Recomposição Corporal / Emagrecimento (densidade metabólica)">Sim → Recomposição / Emagrecimento</option>
+            <option value="Fase de Deload / Recuperação ativa (reduzir fadiga articular)">Sim → Semana/Ciclo de Deload</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Houve alteração nos Equipamentos Disponíveis? (Opcional)</label>
+          <input type="text" id="evoEquipChange" placeholder="Ex.: Sem alterações, ou: agora tenho acesso a polia / barra fixa..." />
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label>Percepção nas últimas 12 semanas / Ajustes desejados</label>
+          <input type="text" id="evoFeedback" placeholder="Ex.: Bati o teto de 24kg no supino, quero variar exercícios de ombro..." />
+        </div>
+      </div>
+
+      <button class="btn-gold" style="width:100%;margin-top:12px;padding:11px;font-size:13px" onclick="generateEvolutionPrompt()">🚀 Gerar Prompt de Evolução (12 Semanas)</button>
+
+      <div id="evoPromptResultBox" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="top" style="margin-bottom:6px">
+          <strong style="font-size:12px;color:var(--gold)">Prompt de Evolução Pronto</strong>
+          <button class="btn-gold" style="font-size:11px;padding:5px 9px" onclick="copyTextFromEl('evoPromptText')">📋 Copiar Prompt</button>
+        </div>
+        <textarea id="evoPromptText" class="prompt-out" readonly></textarea>
+        <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="document.getElementById('impAiJsonFile').click()">📥 Importar Novo Ciclo (.json)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SELETOR DE EXERCÍCIOS -->
   <div class="modal-bg" id="exPickerModal" onclick="if(event.target===this)closeExPicker()">
     <div class="modal-card">
       <div class="top">
@@ -620,52 +900,48 @@
     </div>
   </div>
 
+  <!-- MODAL: MANUAL DE USO -->
   <div class="modal-bg" id="manualModal" onclick="if(event.target===this)closeManualModal()">
     <div class="modal-card">
       <div class="top" style="margin-bottom:8px">
         <div>
           <strong style="font-size:16px;display:block">📖 Manual Rápido • Tá Pago</strong>
-          <div class="meta">Tudo o que você precisa para treinar em casa ou na academia</div>
+          <div class="meta">Tudo o que você precisa para montar e evoluir seus treinos</div>
         </div>
         <button style="padding:5px 9px;font-size:12px" onclick="closeManualModal()">✕</button>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">1. Executando seu Treino (Aba Treino)</strong>
+        <strong style="font-size:13px;color:var(--gold)">1. Tela Inicial e Múltiplos Treinos Ativos</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • Toque em <b>▶ 00:00</b> no topo para iniciar ou pausar o cronômetro total da sessão.<br>
-          • Escolha no card do treino entre <b>Dumbbell 24kg</b> (incrementos do haltere ajustável) ou <b>Convencional (Pares)</b> (1 kg a 60 kg), além de cargas até 200 kg em barras e aparelhos.<br>
-          • Use <b>🧮</b> no topo para calcular anilhas por lado da barra ou converter kg ↔ lb, e <b>📈</b> em qualquer exercício para ver sua curva de evolução.<br>
-          • Ao marcar <b>✓</b> em uma série, o cronômetro de descanso inicia automaticamente com alerta sonoro/vibração ao final.<br>
-          • Use <b>⇄</b> para copiar a carga/reps da série anterior ou <b>🎬 Execução</b> para ver a demonstração do movimento.<br>
-          • Ao terminar, toque em <b>✓ Concluir e Salvar Treino</b> — suas cargas ficam memorizadas para a próxima sessão.
+          • O app inicia sem uma ficha engessada. Na tela <b>Início</b>, você escolhe entre montar sua ficha manualmente, usar a ajuda da IA ou importar um <code>.json</code>.<br>
+          • Você pode manter <b>vários treinos ativos simultaneamente</b> (ex.: <i>Casa Halteres</i> e <i>Academia</i>) e alternar entre eles no topo de <b>Meu Treino</b>.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">2. Personalizando Dias e Exercícios (Sem Código)</strong>
+        <strong style="font-size:13px;color:var(--gold)">2. Montando e Evoluindo com IA (Sem API Key)</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • Toque em <b>✏️ Editar Treino</b> no card do dia para liberar o modo de edição.<br>
-          • <b>📋 Fichas Prontas:</b> carregue modelos prontos (Full Body 3x, Upper/Lower 4x, ABC Academia) em 1 toque.<br>
-          • <b>+ Novo Dia / − Excluir Dia:</b> monte rotinas de 1 até 7 dias e use <b>🏷️ Renomear Dia</b> para dar o nome que quiser.<br>
-          • Em cada exercício você pode <b>🔄 Trocar exercício</b>, mudar <b>⚙️ Séries/Reps</b>, reordenar (<b>↑ ↓</b>) ou <b>✕ Remover</b>.<br>
-          • Para adicionar apenas hoje sem alterar sua ficha fixa, vá na aba <b>Exercícios</b> e toque em <b>+ Adicionar ao Dia X (Avulso)</b>.
+          • Em <b>Montar Treino com Ajuda da IA</b>, responda o questionário e clique em <b>Copiar Prompt</b>.<br>
+          • Cole o prompt na sua IA preferida (ChatGPT, Gemini, Claude) e salve a resposta JSON em um arquivo <code>.json</code>.<br>
+          • Use <b>Importar Treino da IA (.json)</b> para adicionar o programa à sua lista de treinos ativos.<br>
+          • Após treinar, use <b>Evoluir Meu Treino (12 Semanas)</b> para gerar um prompt já alimentado com seu volume, cargas e recordes das últimas 12 semanas.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">3. Ciclos, Biblioteca e Novos Exercícios</strong>
+        <strong style="font-size:13px;color:var(--gold)">3. Executando Séries e Descanso</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • Cada slot comporta até 3 variações (<b>⇄ Variação 1/3</b> ou aba <b>Ciclos</b>) para alternar estímulos.<br>
-          • Na aba <b>Exercícios</b>, filtre por grupo muscular ou equipamento (<i>Halteres/Banco</i>, <i>Casa/Barra</i>, <i>Academia</i>) ou crie o seu em <b>+ Novo</b>.
+          • Toque em <b>▶ 00:00</b> no topo para cronometrar a duração total da sessão.<br>
+          • Ao marcar <b>✓</b> em uma série, o descanso inicia automaticamente com alerta sonoro.<br>
+          • Ao finalizar, toque em <b>✓ Concluir e Salvar Treino</b> para registrar no histórico e alimentar as análises de 12 semanas.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">4. Evolução, Composição Corporal e Backup</strong>
+        <strong style="font-size:13px;color:var(--gold)">4. Bioimpedância e Backup</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • A aba <b>Evolução</b> guarda seu histórico, volume total, recordes pessoais (PRs) e curva de peso, gordura e IMC.<br>
-          • Os dados ficam salvos no seu navegador/celular. Use <b>Exportar Backup</b> na aba Evolução para salvar um arquivo <code>.json</code> de segurança ou compartilhar sua ficha pronta com um amigo.
+          • Em <b>Evolução &gt; Composição Corporal</b>, use <b>📊 Importar Bioimpedância</b> para importar planilhas <code>.xlsx</code> ou <code>.csv</code> da sua balança.
         </div>
       </div>
 
@@ -694,7 +970,7 @@
       <div class="top" style="margin-bottom:8px">
         <div>
           <strong style="font-size:15px;display:block">📋 Modelos de Ficha Prontos</strong>
-          <div class="meta">Aplique um template base em 1 clique e personalize como quiser</div>
+          <div class="meta">Adicione um template base à sua lista de treinos ativos</div>
         </div>
         <button style="padding:5px 9px;font-size:12px" onclick="closePresetsModal()">✕</button>
       </div>
@@ -765,9 +1041,13 @@
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" id="navTreino" onclick="switchNav('treino')">
+    <button class="nav-item active" id="navInicio" onclick="switchNav('inicio')">
+      <span>🏠</span>
+      <span>Início</span>
+    </button>
+    <button class="nav-item" id="navTreino" onclick="switchNav('treino')">
       <span>🏋️</span>
-      <span>Treino</span>
+      <span>Meu Treino</span>
     </button>
     <button class="nav-item" id="navCiclos" onclick="switchNav('ciclos')">
       <span>🔄</span>
@@ -784,6 +1064,51 @@
   </nav>
 
   <script>
+    /* ==========================================================================
+       CONTROLE DE ACESSO / USUÁRIOS AUTORIZADOS
+       Edite a lista abaixo para gerenciar os códigos permitidos no app.
+       ========================================================================== */
+    const ACCESS_CONTROL_ENABLED = true;
+    const VALID_ACCESS_CODES = ["TAPAGO2026", "VIP-B3", "ALUNO-TP", "ADMIN-TP"];
+
+    function checkAuthGate() {
+      if (!ACCESS_CONTROL_ENABLED) return true;
+      const auth = db.authUser;
+      const gate = document.getElementById("authGate");
+      if (auth && auth.code && VALID_ACCESS_CODES.includes(String(auth.code).trim().toUpperCase())) {
+        if (gate) gate.style.display = "none";
+        return true;
+      }
+      if (gate) gate.style.display = "flex";
+      return false;
+    }
+
+    function submitAuthGate() {
+      const nameIn = (document.getElementById("authUserName")?.value || "").trim() || "Atleta";
+      const codeIn = (document.getElementById("authAccessCode")?.value || "").trim().toUpperCase();
+      const errEl = document.getElementById("authError");
+      if (!VALID_ACCESS_CODES.includes(codeIn)) {
+        if (errEl) {
+          errEl.textContent = "Código de acesso inválido. Verifique com o administrador do Tá Pago.";
+          errEl.style.display = "block";
+        }
+        return;
+      }
+      if (errEl) errEl.style.display = "none";
+      db.authUser = { name: nameIn, code: codeIn, activatedAt: new Date().toISOString() };
+      save();
+      checkAuthGate();
+      renderHub();
+    }
+
+    function logoutUser() {
+      if (!confirm("Bloquear o aplicativo e trocar de usuário?")) return;
+      db.authUser = null;
+      save();
+      document.getElementById("authAccessCode").value = "";
+      checkAuthGate();
+    }
+
     const PESOS_REGULAVEL_24 = [0,2.5,3.5,4.5,5.5,6.5,8,9,10,11.5,13.5,16,18,20.5,22.5,24];
     const PESOS_CONVENCIONAL = [0,1,2,3,4,5,6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,45,50,55,60];
     const PESOS_GERAL = [0,1,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,8,9,10,11.5,12,13.5,14,16,18,20,20.5,22,22.5,24,25,26,27.5,28,30,32,32.5,34,35,36,37.5,38,40,45,50,55,60,65,70,75,80,90,100,110,120,130,140,150,160,180,200];
@@ -791,7 +1116,7 @@
     function snapWeightToMode(w, exEquip) {
       const val = Number(w) || 0;
       if (val === 0) return 0;
-      const mode = db.dumbbellMode || "regulavel";
+      const mode = getActiveDumbbellMode();
       let list = PESOS_GERAL;
       if (!exEquip || exEquip === "Halteres & Banco") {
         list = mode === "convencional" ? PESOS_CONVENCIONAL : PESOS_REGULAVEL_24;
@@ -809,7 +1134,7 @@
     }
 
     function getWeightOptionsForExercise(exEquip) {
-      const mode = db.dumbbellMode || "regulavel";
+      const mode = getActiveDumbbellMode();
       if (!exEquip || exEquip === "Halteres & Banco") {
         return mode === "convencional" ? PESOS_CONVENCIONAL : PESOS_REGULAVEL_24;
       }
@@ -1019,7 +1344,8 @@
       { n:"Abdominal Crunch na Polia Alta", g:"Core", eq:"Aparelhos Academia", w:20, reps:"12-15", rest:60, ang:"Polia alta • Corda junto à cabeça", c:"Enrole a coluna levando os cotovelos em direção às coxas sem puxar com os braços." }
     ];
 
-    const TREINOS = [
+    /* MODELOS PRONTOS DISPONÍVEIS COMO TEMPLATES OPCIONAIS (NÃO CARREGADOS POR PADRÃO) */
+    const DEFAULT_FULLBODY_TEMPLATE = [
       {
         t: "Dia 1: Full Body (Ênfase Peito)", s: "Peitoral, Quadríceps, Costas, Ombros e Core",
         base: [
@@ -1151,7 +1477,20 @@
     let day = 0, tmr = null, sec = 0, wakeLock = null, openMedia = {}, openCatMedia = {};
     let exGroupFilter = "Todos", exEquipFilter = "Todos", vidFilter = "all", editRoutineMode = false;
     let pickerState = { mode: "base", section: "base", index: -1, group: "Todos", equip: "Todos" };
-    let db = JSON.parse(localStorage.getItem("hg_b3_v4") || '{"cyc":1,"alt":{},"s":{},"lastPerf":{},"extraSets":{},"rests":{},"videos":{},"customEx":[],"customTreinos":null,"dayExtras":{"0":[],"1":[],"2":[]},"hist":[],"body":[],"height":0,"notes":{},"goals":{},"lastBackup":0,"sessStart":0,"sessElapsed":0,"sessRunning":false}');
+
+    /* ==========================================================================
+       ESTADO PERSISTENTE (MULTI-PROGRAMAS ATIVOS, SEM TREINO HARDCODED POR PADRÃO)
+       ========================================================================== */
+    const rawSaved = localStorage.getItem("hg_b3_v4");
+    let db = rawSaved ? JSON.parse(rawSaved) : {
+      authUser: null,
+      programs: [],
+      activeProgramId: null,
+      cyc: 1, alt: {}, s: {}, lastPerf: {}, extraSets: {}, rests: {}, videos: {},
+      customEx: [], dayExtras: {}, hist: [], body: [], height: 0,
+      notes: {}, goals: {}, lastBackup: 0, sessStart: 0, sessElapsed: 0, sessRunning: false
+    };
+
     if (!db.rests) db.rests = {};
     if (!db.hist) db.hist = [];
     if (!db.body) db.body = [];
@@ -1161,31 +1500,556 @@
     if (!db.extraSets) db.extraSets = {};
     if (!db.videos) db.videos = {};
     if (!db.customEx) db.customEx = [];
-    if (!db.dayExtras) db.dayExtras = { "0": [], "1": [], "2": [] };
-    if (!db.dumbbellMode) db.dumbbellMode = "regulavel";
+    if (!db.dayExtras) db.dayExtras = {};
+    if (!Array.isArray(db.programs)) db.programs = [];
     if (typeof db.sessElapsed !== "number") db.sessElapsed = 0;
     if (typeof db.sessRunning !== "boolean") db.sessRunning = false;
 
+    /* Migração automática de versões antigas que tinham customTreinos */
+    if (db.programs.length === 0 && Array.isArray(db.customTreinos) && db.customTreinos.length > 0) {
+      const migId = "prog_" + Date.now();
+      db.programs.push({
+        id: migId,
+        name: "Meu Treino Principal",
+        dumbbellMode: db.dumbbellMode || "regulavel",
+        days: db.customTreinos
+      });
+      db.activeProgramId = migId;
+      delete db.customTreinos;
+    }
+
     function save() { localStorage.setItem("hg_b3_v4", JSON.stringify(db)); }
 
+    function getActiveProgram() {
+      if (!db.programs.length) return null;
+      let found = db.programs.find(p => p.id === db.activeProgramId);
+      if (!found) {
+        found = db.programs[0];
+        db.activeProgramId = found.id;
+      }
+      return found;
+    }
+
+    function getActiveDumbbellMode() {
+      const prog = getActiveProgram();
+      return prog?.dumbbellMode || db.dumbbellMode || "regulavel";
+    }
+
     function getTreinos() {
-      if (Array.isArray(db.customTreinos) && db.customTreinos.length >= 1) {
-        return db.customTreinos;
-      }
-      return TREINOS;
+      const prog = getActiveProgram();
+      return prog && Array.isArray(prog.days) ? prog.days : [];
     }
-    function ensureEditableTreinos() {
-      if (!Array.isArray(db.customTreinos) || db.customTreinos.length < 1) {
-        db.customTreinos = JSON.parse(JSON.stringify(TREINOS));
+
+    function selectProgram(progId) {
+      db.activeProgramId = progId;
+      day = 0;
+      save();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderCiclos();
+      renderHub();
+    }
+
+    function createNewEmptyProgram() {
+      const name = prompt("Nome do novo programa de treino:", `Treino ${db.programs.length + 1}`);
+      if (name === null) return;
+      const firstEx = getAllCatalogExercises()[0] || { n: "Supino Reto com Halteres", w: 16, reps: "8-12", rest: 90, ang: "Banco 0° (Reto) • Assento 0°", c: "Execução controlada." };
+      const uid = Date.now();
+      const newProg = {
+        id: "prog_" + uid,
+        name: name.trim() || `Treino ${db.programs.length + 1}`,
+        dumbbellMode: "regulavel",
+        days: [
+          {
+            t: "Dia 1: Treino A",
+            s: "Personalizado",
+            base: [
+              {
+                id: `d1_${uid}_1`,
+                sets: 3,
+                reps: firstEx.reps || "8-12",
+                rest: firstEx.rest || 75,
+                w: firstEx.w || 12,
+                a: [
+                  { n: firstEx.n, ang: firstEx.ang, c: firstEx.c },
+                  { n: firstEx.n, ang: firstEx.ang, c: firstEx.c },
+                  { n: firstEx.n, ang: firstEx.ang, c: firstEx.c }
+                ]
+              }
+            ],
+            opt: []
+          }
+        ]
+      };
+      db.programs.push(newProg);
+      db.activeProgramId = newProg.id;
+      day = 0;
+      save();
+      switchNav("treino");
+      toggleEditRoutine(true);
+    }
+
+    function renameActiveProgram() {
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const newName = prompt("Novo nome para este programa de treino:", prog.name);
+      if (newName === null || !newName.trim()) return;
+      prog.name = newName.trim();
+      save();
+      renderProgramSwitcher();
+      renderHub();
+    }
+
+    function duplicateActiveProgram() {
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const copy = JSON.parse(JSON.stringify(prog));
+      copy.id = "prog_" + Date.now();
+      copy.name = prog.name + " (Cópia)";
+      db.programs.push(copy);
+      db.activeProgramId = copy.id;
+      day = 0;
+      save();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderHub();
+    }
+
+    function deleteActiveProgram() {
+      const prog = getActiveProgram();
+      if (!prog) return;
+      if (!confirm(`Excluir o programa "${prog.name}"? (Seu histórico de sessões concluídas será mantido).`)) return;
+      db.programs = db.programs.filter(p => p.id !== prog.id);
+      db.activeProgramId = db.programs[0]?.id || null;
+      day = 0;
+      save();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderHub();
+    }
+
+    function openManualBuilderFlow() {
+      if (!db.programs.length) {
+        createNewEmptyProgram();
+      } else {
+        switchNav("treino");
+        toggleEditRoutine(true);
       }
     }
+
+    function renderProgramSwitcher() {
+      const sw = document.getElementById("progSwitcher");
+      const mg = document.getElementById("progManageBar");
+      const emptyBox = document.getElementById("emptyWorkoutState");
+      const activeBox = document.getElementById("activeWorkoutContainer");
+      const activeProg = getActiveProgram();
+
+      if (!db.programs.length || !activeProg) {
+        if (sw) sw.innerHTML = `<span class="meta">Nenhum treino ativo cadastrado.</span>`;
+        if (mg) mg.style.display = "none";
+        if (emptyBox) emptyBox.style.display = "block";
+        if (activeBox) activeBox.style.display = "none";
+        return;
+      }
+
+      if (emptyBox) emptyBox.style.display = "none";
+      if (activeBox) activeBox.style.display = "block";
+      if (mg) mg.style.display = "flex";
+
+      if (sw) {
+        sw.innerHTML = db.programs.map(p => `
+          <button class="prog-pill ${p.id === activeProg.id ? "active" : ""}" onclick="selectProgram('${p.id}')">
+            ${p.name} (${p.days.length}d)
+          </button>
+        `).join("");
+      }
+    }
+
+    /* ==========================================================================
+       TELA INICIAL (HUB)
+       ========================================================================== */
+    function renderHub() {
+      const userName = db.authUser?.name || "Atleta";
+      const badge = document.getElementById("hubUserBadge");
+      const greet = document.getElementById("hubGreeting");
+      const summary = document.getElementById("hubSummary");
+      const infoEl = document.getElementById("hubActiveTrainInfo");
+      const countEl = document.getElementById("hubProgramsCount");
+      const listEl = document.getElementById("hubProgramsList");
+
+      if (badge) badge.textContent = `👤 ${userName}`;
+      if (greet) greet.textContent = `Olá, ${userName}!`;
+
+      const totalProgs = db.programs.length;
+      const activeProg = getActiveProgram();
+
+      if (countEl) countEl.textContent = `${totalProgs} ${totalProgs === 1 ? "programa ativo" : "programas ativos"}`;
+
+      if (totalProgs === 0) {
+        if (summary) summary.textContent = "Você ainda não tem um treino configurado. Escolha abaixo como deseja começar.";
+        if (infoEl) infoEl.textContent = "Nenhum treino configurado • Toque para criar ou importar";
+        if (listEl) listEl.innerHTML = `<div class="meta">Nenhum programa ativo. Use "Montar Meu Treino", "Montar com Ajuda da IA" ou "Importar Treino da IA".</div>`;
+      } else {
+        if (summary) summary.textContent = `Você possui ${totalProgs} ${totalProgs === 1 ? "treino ativo" : "treinos ativos"}. Programa selecionado: ${activeProg.name}.`;
+        if (infoEl) infoEl.textContent = `Ativo: ${activeProg.name} (${activeProg.days.length} dias)`;
+        if (listEl) {
+          listEl.innerHTML = db.programs.map(p => `
+            <div class="pick-row">
+              <div>
+                <strong style="font-size:13px;color:${p.id === activeProg.id ? 'var(--green)' : 'var(--text)'}">${p.name}</strong>
+                <div class="meta">${p.days.length} ${p.days.length === 1 ? "dia" : "dias"} • ${p.dumbbellMode === "convencional" ? "Halteres Conv." : "Dumbbell 24kg"}</div>
+              </div>
+              <button class="${p.id === activeProg.id ? "btn-green" : "btn-gold"}" style="font-size:11px;padding:6px 10px" onclick="selectProgram('${p.id}');switchNav('treino');">
+                ${p.id === activeProg.id ? "Abrir Ativo" : "Selecionar"}
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    /* ==========================================================================
+       QUESTIONÁRIO IA + GERAÇÃO DE PROMPT + IMPORTAÇÃO JSON
+       ========================================================================== */
+    function openAiWizardModal() {
+      document.getElementById("aiWizardModal").classList.add("open");
+    }
+    function closeAiWizardModal() {
+      document.getElementById("aiWizardModal").classList.remove("open");
+    }
+
+    function getJsonSchemaInstructions() {
+      return `FORMATO DE SAÍDA OBRIGATÓRIO:
+Responda EXCLUSIVAMENTE com um JSON válido (sem blocos de texto explicativo fora do JSON) seguindo exatamente a estrutura abaixo, pronto para ser salvo como arquivo .json e importado no aplicativo "Tá Pago":
+
+{
+  "type": "ta_pago_routine_template",
+  "programName": "Nome curto do programa (ex: Hipertrofia Casa 4x)",
+  "dumbbellMode": "regulavel",
+  "customTreinos": [
+    {
+      "t": "Dia 1: Nome do Treino",
+      "s": "Subtítulo com grupos musculares",
+      "base": [
+        {
+          "id": "ia_d1_1",
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 75,
+          "w": 12,
+          "a": [
+            { "n": "Nome do Exercício Principal (C1)", "ang": "Ajuste do banco/equipamento", "c": "Dica técnica curta" },
+            { "n": "Variação 2 do Exercício (C2)", "ang": "Ajuste do banco/equipamento", "c": "Dica técnica curta" },
+            { "n": "Variação 3 do Exercício (C3)", "ang": "Ajuste do banco/equipamento", "c": "Dica técnica curta" }
+          ]
+        }
+      ],
+      "opt": [
+        {
+          "id": "ia_d1_o1",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": 60,
+          "w": 8,
+          "a": [
+            { "n": "Exercício Opcional (C1)", "ang": "Ajuste", "c": "Dica" },
+            { "n": "Variação 2 (C2)", "ang": "Ajuste", "c": "Dica" },
+            { "n": "Variação 3 (C3)", "ang": "Ajuste", "c": "Dica" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+Regras do JSON:
+- "dumbbellMode" deve ser "regulavel" (se usar halteres ajustáveis até 24kg) ou "convencional" (para pares fixos/academia).
+- Cada exercício em "base" e "opt" deve ter um "id" único (ex: "ia_d1_1", "ia_d1_2"...) e exatamente 3 objetos no array "a" (representando Ciclo 1 Base, Ciclo 2 Variação e Ciclo 3 Intensidade).
+- "w" é a carga inicial sugerida em kg (número) e "rest" o descanso em segundos (número).`;
+    }
+
+    function generateAiCreationPrompt() {
+      const level = document.getElementById("aiLevel").value;
+      const goal = document.getElementById("aiGoal").value;
+      const freq = document.getElementById("aiFreq").value;
+      const dur = document.getElementById("aiDuration").value;
+      const env = document.getElementById("aiEnv").value;
+      const split = document.getElementById("aiSplit").value;
+      const equip = (document.getElementById("aiEquip").value || "Halteres e banco ajustável").trim();
+      const focus = (document.getElementById("aiFocus").value || "Distribuição equilibrada").trim();
+      const limits = (document.getElementById("aiLimits").value || "Nenhuma restrição relatada").trim();
+
+      const promptStr = `Atue como um treinador especialista em fisiologia do exercício e periodização. Crie um programa de treino completo e individualizado com base no meu perfil:
+
+PERFIL E OBJETIVOS:
+- Nível: ${level}
+- Objetivo principal: ${goal}
+- Frequência semanal: ${freq}
+- Tempo disponível por sessão: ${dur}
+- Ambiente de treino: ${env}
+- Divisão preferida: ${split}
+- Equipamentos disponíveis e cargas: ${equip}
+- Grupos musculares prioritários: ${focus}
+- Limitações físicas / preferências: ${limits}
+
+DIRETRIZES TÉCNICAS:
+1. Respeite estritamente os equipamentos e o teto de carga informados. Quando a carga máxima do equipamento for limitada para grandes grupos musculares, utilize variações unilaterais, pausas isométricas ou cadência controlada no Ciclo 3.
+2. Separe os exercícios principais de cada dia em "base" (prioritários que cabem no tempo da sessão) e os complementares em "opt" (opcionais).
+
+${getJsonSchemaInstructions()}`;
+
+      document.getElementById("aiPromptText").value = promptStr;
+      document.getElementById("aiPromptResultBox").style.display = "block";
+    }
+
+    function copyTextFromEl(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.select();
+      el.setSelectionRange(0, 99999);
+      navigator.clipboard?.writeText(el.value).then(() => {
+        alert("Prompt copiado! Cole na sua IA preferida para gerar o arquivo JSON.");
+      }).catch(() => {
+        document.execCommand("copy");
+        alert("Prompt copiado!");
+      });
+    }
+
+    function importAiWorkoutJson(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          let rawTxt = (ev.target.result || "").trim();
+          rawTxt = rawTxt.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+          const parsed = JSON.parse(rawTxt);
+          const daysIn = parsed?.customTreinos || parsed?.days || (Array.isArray(parsed) ? parsed : null);
+          if (!Array.isArray(daysIn) || daysIn.length < 1) {
+            alert("O arquivo JSON não contém uma estrutura de dias de treino válida (customTreinos).");
+            return;
+          }
+
+          /* Normaliza os dias para garantir ids únicos e 3 variações em cada exercício */
+          const stamp = Date.now();
+          const normalizedDays = daysIn.map((d, dIdx) => ({
+            t: d.t || `Dia ${dIdx + 1}: Treino`,
+            s: d.s || "Treino IA",
+            base: (d.base || []).map((ex, eIdx) => normalizeImportedExercise(ex, `ia_${stamp}_d${dIdx}_b${eIdx}`)),
+            opt: (d.opt || []).map((ex, eIdx) => normalizeImportedExercise(ex, `ia_${stamp}_d${dIdx}_o${eIdx}`))
+          }));
+
+          const progName = (parsed.programName || parsed.name || file.name.replace(/\.json$/i, "") || `Treino IA ${db.programs.length + 1}`).trim();
+          const dbMode = parsed.dumbbellMode === "convencional" ? "convencional" : "regulavel";
+
+          let replaceExisting = false;
+          if (db.programs.length > 0) {
+            replaceExisting = !confirm(
+              `Deseja ADICIONAR "${progName}" como um novo treino ativo (mantendo os ${db.programs.length} atuais)?
+
+• OK = Adicionar como novo treino ativo
+• Cancelar = Substituir o treino ativo atual`
+            );
+          }
+
+          if (replaceExisting && getActiveProgram()) {
+            const cur = getActiveProgram();
+            cur.name = progName;
+            cur.dumbbellMode = dbMode;
+            cur.days = normalizedDays;
+          } else {
+            const newId = "prog_" + stamp;
+            db.programs.push({
+              id: newId,
+              name: progName,
+              dumbbellMode: dbMode,
+              days: normalizedDays
+            });
+            db.activeProgramId = newId;
+          }
+
+          if (Array.isArray(parsed.customEx) && parsed.customEx.length) {
+            const existingNames = new Set((db.customEx || []).map(x => x.n.toLowerCase()));
+            parsed.customEx.forEach(item => {
+              if (item.n && !existingNames.has(item.n.toLowerCase())) {
+                db.customEx.push(item);
+              }
+            });
+          }
+
+          day = 0;
+          save();
+          closeAiWizardModal();
+          closeEvolveModal();
+          renderHub();
+          renderProgramSwitcher();
+          renderDayTabs();
+          render();
+          renderCiclos();
+          switchNav("treino");
+          alert(`Treino "${progName}" importado com sucesso (${normalizedDays.length} dias)!`);
+        } catch (err) {
+          alert("Erro ao ler o JSON da IA. Verifique se o conteúdo do arquivo é um JSON válido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function normalizeImportedExercise(ex, fallbackId) {
+      const vars = Array.isArray(ex.a) && ex.a.length ? ex.a : [{ n: ex.n || "Exercício", ang: ex.ang || "Padrão", c: ex.c || "" }];
+      const v0 = vars[0];
+      const v1 = vars[1] || v0;
+      const v2 = vars[2] || v1;
+      return {
+        id: ex.id || fallbackId,
+        sets: Math.max(1, parseInt(ex.sets, 10) || 3),
+        reps: String(ex.reps || "8-12"),
+        rest: Math.max(15, parseInt(ex.rest, 10) || 75),
+        w: Number(ex.w) || 0,
+        a: [
+          { n: v0.n || "Exercício", ang: v0.ang || "Padrão", c: v0.c || "" },
+          { n: v1.n || v0.n || "Exercício", ang: v1.ang || v0.ang || "Padrão", c: v1.c || v0.c || "" },
+          { n: v2.n || v0.n || "Exercício", ang: v2.ang || v0.ang || "Padrão", c: v2.c || v0.c || "" }
+        ]
+      };
+    }
+
+    /* ==========================================================================
+       EVOLUIR MEU TREINO (ANÁLISE DAS ÚLTIMAS 12 SEMANAS)
+       ========================================================================== */
+    function getLast12WeeksSummary() {
+      const cutoff = Date.now() - (84 * 86400000); // 12 semanas = 84 dias
+      const recent = (db.hist || []).filter(h => {
+        const dt = parseBrDate(h.date);
+        return dt ? dt.getTime() >= cutoff : true;
+      });
+
+      const totalSessions = recent.length;
+      const totalSets = recent.reduce((acc, h) => acc + (h.sets || 0), 0);
+      const totalVol = recent.reduce((acc, h) => acc + (h.vol || 0), 0);
+      const exStats = {};
+
+      recent.forEach(h => {
+        (h.items || []).forEach(it => {
+          if (!exStats[it.name]) {
+            exStats[it.name] = { sessions: 0, maxW: 0, totalSets: 0 };
+          }
+          exStats[it.name].sessions += 1;
+          exStats[it.name].totalSets += (it.sets || 0);
+          if ((Number(it.maxW) || 0) > exStats[it.name].maxW) {
+            exStats[it.name].maxW = Number(it.maxW) || 0;
+          }
+        });
+      });
+
+      const notesRecent = recent.filter(h => h.note).slice(0, 8).map(h => `${h.date} (${h.day}): ${h.note}`);
+      return { totalSessions, totalSets, totalVol, exStats, notesRecent };
+    }
+
+    function openEvolveModal() {
+      const sel = document.getElementById("evoProgramSelect");
+      if (sel) {
+        if (db.programs.length) {
+          sel.innerHTML = db.programs.map(p => `<option value="${p.id}" ${p.id === db.activeProgramId ? "selected" : ""}>${p.name} (${p.days.length} dias)</option>`).join("");
+        } else {
+          sel.innerHTML = `<option value="">Nenhum programa ativo (gerar do histórico)</option>`;
+        }
+      }
+
+      const stats = getLast12WeeksSummary();
+      const box = document.getElementById("evo12wStatsBox");
+      if (box) {
+        const topEx = Object.entries(stats.exStats)
+          .sort((a, b) => b[1].sessions - a[1].sessions)
+          .slice(0, 5)
+          .map(([n, st]) => `${n} (máx ${st.maxW}kg, ${st.sessions}x)`)
+          .join(" • ");
+        box.innerHTML = `
+          <strong style="font-size:12px;color:var(--gold);display:block">📊 Resumo das Últimas 12 Semanas</strong>
+          <div class="meta" style="margin-top:4px;line-height:1.4;color:#cbd5e1">
+            • <b>${stats.totalSessions}</b> sessões concluídas • <b>${stats.totalSets}</b> séries • Volume: <b>${stats.totalVol.toLocaleString("pt-BR")} kg</b><br>
+            ${topEx ? `• Principais cargas: ${topEx}` : "• Ainda sem sessões registradas nas últimas 12 semanas (a IA usará a estrutura atual do treino)."}
+          </div>
+        `;
+      }
+
+      document.getElementById("evolveModal").classList.add("open");
+    }
+
+    function closeEvolveModal() {
+      document.getElementById("evolveModal").classList.remove("open");
+    }
+
+    function generateEvolutionPrompt() {
+      const progId = document.getElementById("evoProgramSelect")?.value;
+      const prog = db.programs.find(p => p.id === progId) || getActiveProgram();
+      const goalChange = document.getElementById("evoGoalChange").value;
+      const equipChange = (document.getElementById("evoEquipChange").value || "Sem alterações nos equipamentos").trim();
+      const feedback = (document.getElementById("evoFeedback").value || "Sem observações extras").trim();
+      const stats = getLast12WeeksSummary();
+
+      const progSummary = prog
+        ? prog.days.map(d => {
+            const bList = d.base.map(ex => `${ex.a[0]?.n} (${ex.sets}x${ex.reps}, carga base ${ex.w}kg)`).join("; ");
+            const oList = d.opt.map(ex => `${ex.a[0]?.n} (${ex.sets}x${ex.reps})`).join("; ");
+            return `- ${d.t} [${d.s}]: Base: ${bList}${oList ? ` | Opcionais: ${oList}` : ""}`;
+          }).join("
+")
+        : "Nenhum programa anterior selecionado.";
+
+      const perfLines = Object.entries(stats.exStats)
+        .map(([name, st]) => `- ${name}: ${st.sessions} sessões, ${st.totalSets} séries totais, carga máxima registrada = ${st.maxW} kg`)
+        .join("
+") || "- Sem registros de carga nas últimas 12 semanas.";
+
+      const notesText = stats.notesRecent.length ? stats.notesRecent.join("
+") : "Nenhuma observação registrada.";
+
+      const promptStr = `Atue como treinador especialista em periodização e evolução de treinamento. Preciso evoluir meu programa atual para um novo ciclo com base no meu desempenho das últimas 12 semanas.
+
+1. PROGRAMA ATUAL (${prog ? prog.name : "Atual"}):
+${progSummary}
+
+2. HISTÓRICO E PERFORMANCE DAS ÚLTIMAS 12 SEMANAS:
+- Total de treinos realizados: ${stats.totalSessions}
+- Total de séries: ${stats.totalSets}
+- Volume acumulado: ${stats.totalVol} kg
+Desempenho por exercício:
+${perfLines}
+
+Observações das sessões recentes:
+${notesText}
+
+3. AJUSTES PARA O NOVO CICLO:
+- Objetivo / Direcionamento: ${goalChange}
+- Alterações de equipamentos: ${equipChange}
+- Feedback e prioridades do atleta: ${feedback}
+
+INSTRUÇÕES DE EVOLUÇÃO:
+- Ajuste cargas iniciais ("w"), faixas de repetições, descanso e seleção/variações de exercícios ("a") para gerar sobrecarga progressiva inteligente, quebrando platôs das últimas 12 semanas e adaptando ao objetivo/equipamentos informados.
+- Dê ao novo programa um nome claro em "programName" indicando o novo ciclo (ex: "${prog ? prog.name + " • Ciclo 2" : "Novo Ciclo Evoluído"}").
+
+${getJsonSchemaInstructions()}`;
+
+      document.getElementById("evoPromptText").value = promptStr;
+      document.getElementById("evoPromptResultBox").style.display = "block";
+    }
+
+    /* ==========================================================================
+       EDIÇÃO DE DIAS E EXERCÍCIOS DO PROGRAMA ATIVO
+       ========================================================================== */
     function addRoutineDay() {
-      ensureEditableTreinos();
-      if (db.customTreinos.length >= 7) {
+      const prog = getActiveProgram();
+      if (!prog) return;
+      if (prog.days.length >= 7) {
         alert("Limite máximo de 7 dias de treino atingido.");
         return;
       }
-      const nextNum = db.customTreinos.length + 1;
+      const nextNum = prog.days.length + 1;
       const newTitle = prompt("Nome do novo dia de treino:", `Dia ${nextNum}: Treino ${String.fromCharCode(64 + nextNum)}`);
       if (newTitle === null) return;
       const newSub = prompt("Foco / Grupos musculares deste dia:", "Personalizado");
@@ -1193,7 +2057,7 @@
 
       const uid = Date.now();
       const firstEx = getAllCatalogExercises()[0] || { n: "Supino Reto com Halteres", w: 16, reps: "8-12", rest: 90, ang: "Banco 0° (Reto) • Assento 0°", c: "Execução controlada." };
-      db.customTreinos.push({
+      prog.days.push({
         t: newTitle.trim() || `Dia ${nextNum}: Treino ${String.fromCharCode(64 + nextNum)}`,
         s: newSub.trim() || "Personalizado",
         base: [
@@ -1212,38 +2076,33 @@
         ],
         opt: []
       });
-      day = db.customTreinos.length - 1;
+      day = prog.days.length - 1;
       save();
+      renderProgramSwitcher();
       renderDayTabs();
       render();
       renderCiclos();
     }
+
     function removeCurrentRoutineDay() {
-      ensureEditableTreinos();
-      if (db.customTreinos.length <= 1) {
-        alert("É necessário manter pelo menos 1 dia de treino.");
+      const prog = getActiveProgram();
+      if (!prog) return;
+      if (prog.days.length <= 1) {
+        alert("É necessário manter pelo menos 1 dia de treino no programa.");
         return;
       }
-      const curDay = db.customTreinos[day];
-      if (!confirm(`Excluir "${curDay.t}" da rotina?`)) return;
+      const curDay = prog.days[day];
+      if (!confirm(`Excluir "${curDay.t}" deste programa?`)) return;
 
-      const totalBefore = db.customTreinos.length;
-      for (let i = day; i < totalBefore - 1; i++) {
-        db.notes[i] = db.notes[i + 1] || "";
-        db.dayExtras[String(i)] = db.dayExtras[String(i + 1)] || [];
-      }
-      delete db.notes[totalBefore - 1];
-      delete db.dayExtras[String(totalBefore - 1)];
-
-      db.customTreinos.splice(day, 1);
-      if (day >= db.customTreinos.length) {
-        day = db.customTreinos.length - 1;
-      }
+      prog.days.splice(day, 1);
+      if (day >= prog.days.length) day = prog.days.length - 1;
       save();
+      renderProgramSwitcher();
       renderDayTabs();
       render();
       renderCiclos();
     }
+
     function toggleEditRoutine(force) {
       editRoutineMode = typeof force === "boolean" ? force : !editRoutineMode;
       const btn = document.getElementById("editRoutineBtn");
@@ -1255,9 +2114,11 @@
       if (bar) bar.style.display = editRoutineMode ? "flex" : "none";
       render();
     }
+
     function editDayMeta() {
-      ensureEditableTreinos();
-      const d = db.customTreinos[day];
+      const prog = getActiveProgram();
+      if (!prog || !prog.days[day]) return;
+      const d = prog.days[day];
       const newT = prompt("Título do treino deste dia:", d.t);
       if (newT === null) return;
       const newS = prompt("Subtítulo / Grupos musculares:", d.s);
@@ -1268,6 +2129,7 @@
       render();
       renderDayTabs();
     }
+
     function renderDayTabs() {
       const tr = getTreinos();
       if (day >= tr.length) day = Math.max(0, tr.length - 1);
@@ -1282,28 +2144,27 @@
         }).join("");
       }
       const hSub = document.getElementById("headerSub");
+      const activeProg = getActiveProgram();
       if (hSub) {
-        const dbLabel = (db.dumbbellMode === "convencional") ? "Halteres Conv." : "Dumbbell 24kg";
-        hSub.textContent = `${dbLabel} • ${tr.length} ${tr.length === 1 ? "Dia" : "Dias"}`;
+        if (!activeProg) {
+          hSub.textContent = "Início • Sem treino ativo";
+        } else {
+          const dbLabel = getActiveDumbbellMode() === "convencional" ? "Halteres Conv." : "Dumbbell 24kg";
+          hSub.textContent = `${activeProg.name} • ${dbLabel}`;
+        }
       }
       const btnReg = document.getElementById("dbModeReg");
       const btnConv = document.getElementById("dbModeConv");
       if (btnReg && btnConv) {
-        btnReg.classList.toggle("active", (db.dumbbellMode || "regulavel") === "regulavel");
-        btnConv.classList.toggle("active", db.dumbbellMode === "convencional");
+        btnReg.classList.toggle("active", getActiveDumbbellMode() === "regulavel");
+        btnConv.classList.toggle("active", getActiveDumbbellMode() === "convencional");
       }
     }
-    function resetRoutineToDefault() {
-      if (!confirm("Restaurar os 3 dias de treino para a estrutura original padrão?")) return;
-      db.customTreinos = null;
-      save();
-      render();
-      renderDayTabs();
-      renderCiclos();
-    }
+
     function moveRoutineExercise(section, idx, dir) {
-      ensureEditableTreinos();
-      const list = db.customTreinos[day][section];
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const list = prog.days[day][section];
       const target = idx + dir;
       if (!list || target < 0 || target >= list.length) return;
       const tmp = list[idx];
@@ -1312,9 +2173,11 @@
       save();
       render();
     }
+
     function removeRoutineExercise(section, idx) {
-      ensureEditableTreinos();
-      const list = db.customTreinos[day][section];
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const list = prog.days[day][section];
       if (!list || !list[idx]) return;
       const name = (list[idx].a[0]?.n) || "exercício";
       if (!confirm(`Remover "${name}" deste dia?`)) return;
@@ -1322,9 +2185,11 @@
       save();
       render();
     }
+
     function editRoutinePrescription(section, idx) {
-      ensureEditableTreinos();
-      const ex = db.customTreinos[day][section][idx];
+      const prog = getActiveProgram();
+      if (!prog) return;
+      const ex = prog.days[day][section][idx];
       if (!ex) return;
       const newSets = prompt("Número de séries padrão:", ex.sets);
       if (newSets === null) return;
@@ -1339,6 +2204,7 @@
       save();
       render();
     }
+
     function openExPicker(mode, section = "base", index = -1) {
       pickerState = { mode, section, index, group: "Todos", equip: "Todos" };
       document.querySelectorAll("#pickerEquipChips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
@@ -1355,9 +2221,7 @@
       document.getElementById("exPickerModal").classList.add("open");
       renderExPickerList();
     }
-    function closeExPicker() {
-      document.getElementById("exPickerModal").classList.remove("open");
-    }
+    function closeExPicker() { document.getElementById("exPickerModal").classList.remove("open"); }
     function setPickerGroup(grp, btnEl) {
       pickerState.group = grp;
       document.querySelectorAll("#pickerGroupChips .chip").forEach(c => c.classList.remove("active"));
@@ -1379,7 +2243,7 @@
         return true;
       });
       document.getElementById("pickerList").innerHTML = all.map(item => {
-        const esc = item.n.replace(/'/g, "\\'");
+        const esc = item.n.replace(/'/g, "\'");
         return `
           <div class="pick-row">
             <div style="min-width:0">
@@ -1392,9 +2256,9 @@
     }
     function applyPickedExercise(exName) {
       const found = getAllCatalogExercises().find(x => x.n === exName);
-      if (!found) return;
-      ensureEditableTreinos();
-      const dObj = db.customTreinos[day];
+      const prog = getActiveProgram();
+      if (!found || !prog) return;
+      const dObj = prog.days[day];
       if (pickerState.mode === "replace" && pickerState.index >= 0) {
         const targetEx = dObj[pickerState.section][pickerState.index];
         const curSlot = db.alt[targetEx.id] ?? (db.cyc - 1);
@@ -1429,17 +2293,13 @@
       if (custom) return custom;
       return (VIDEOS_EXERCICIOS[exName] || "").trim();
     }
-    function toggleMediaDrawer(exId) {
-      openMedia[exId] = !openMedia[exId];
-      render();
-    }
-    function toggleCatMedia(idx) {
-      openCatMedia[idx] = !openCatMedia[idx];
-      renderExercicios();
-    }
+    function toggleMediaDrawer(exId) { openMedia[exId] = !openMedia[exId]; render(); }
+    function toggleCatMedia(idx) { openCatMedia[idx] = !openCatMedia[idx]; renderExercicios(); }
     function editExerciseVideo(exName, exId, fromCatalog = false, catIdx = 0) {
       const cur = getExerciseVideo(exName);
-      const val = prompt(`Caminho ou link do vídeo/animação para:\n"${exName}"\n(Ex.: midia/supino_reto.mp4 ou https://...)`, cur);
+      const val = prompt(`Caminho ou link do vídeo/animação para:
+"${exName}"
+(Ex.: midia/supino_reto.mp4 ou https://...)`, cur);
       if (val === null) return;
       db.videos[exName] = val.trim();
       save();
@@ -1470,11 +2330,13 @@
     function renderMediaBlock(exName, exId) {
       if (!openMedia[exId]) return "";
       const src = getExerciseVideo(exName);
-      const esc = exName.replace(/'/g, "\\'");
+      const esc = exName.replace(/'/g, "\'");
       return buildMediaPlayerHTML(exName, src, `editExerciseVideo('${esc}','${exId}',false)`);
     }
 
     function setDumbbellMode(mode) {
+      const prog = getActiveProgram();
+      if (prog) prog.dumbbellMode = mode;
       db.dumbbellMode = mode;
       save();
       renderDayTabs();
@@ -1521,9 +2383,7 @@
       });
       let streak = 0;
       const cursor = new Date();
-      if (!weeksSet.has(getWeekKey(cursor))) {
-        cursor.setDate(cursor.getDate() - 7);
-      }
+      if (!weeksSet.has(getWeekKey(cursor))) cursor.setDate(cursor.getDate() - 7);
       while (weeksSet.has(getWeekKey(cursor))) {
         streak++;
         cursor.setDate(cursor.getDate() - 7);
@@ -1535,9 +2395,7 @@
       const records = [];
       [...(db.hist || [])].reverse().forEach(h => {
         const found = (h.items || []).find(it => (it.name || "").toLowerCase() === exName.toLowerCase());
-        if (found) {
-          records.push({ date: h.date, maxW: Number(found.maxW) || 0, sets: found.sets || 0, day: h.day });
-        }
+        if (found) records.push({ date: h.date, maxW: Number(found.maxW) || 0, sets: found.sets || 0, day: h.day });
       });
       document.getElementById("exHistTitle").textContent = exName;
       document.getElementById("exHistSub").textContent = records.length
@@ -1582,16 +2440,14 @@
 
       document.getElementById("exHistModal").classList.add("open");
     }
-    function closeExHistModal() {
-      document.getElementById("exHistModal").classList.remove("open");
-    }
+    function closeExHistModal() { document.getElementById("exHistModal").classList.remove("open"); }
 
     const ROUTINE_PRESETS = [
       {
         title: "Full Body 3x • Casa (Halteres & Banco)",
-        desc: "Estrutura original equilibrada de 3 dias para treino completo em casa.",
+        desc: "Estrutura equilibrada de 3 dias para treino completo em casa.",
         mode: "regulavel",
-        build: () => JSON.parse(JSON.stringify(TREINOS))
+        build: () => JSON.parse(JSON.stringify(DEFAULT_FULLBODY_TEMPLATE))
       },
       {
         title: "Upper / Lower 4x • Casa & Barra",
@@ -1718,34 +2574,38 @@
         <div class="preset-card">
           <strong style="font-size:14px;display:block;color:var(--gold)">${p.title}</strong>
           <div class="meta" style="margin:4px 0 10px;line-height:1.4;color:#cbd5e1">${p.desc}</div>
-          <button class="btn-green" style="width:100%;padding:9px;font-size:12px" onclick="applyPreset(${idx})">Aplicar este Modelo</button>
+          <button class="btn-green" style="width:100%;padding:9px;font-size:12px" onclick="applyPreset(${idx})">Adicionar como Treino Ativo</button>
         </div>
       `).join("");
       document.getElementById("presetsModal").classList.add("open");
     }
-    function closePresetsModal() {
-      document.getElementById("presetsModal").classList.remove("open");
-    }
+    function closePresetsModal() { document.getElementById("presetsModal").classList.remove("open"); }
     function applyPreset(idx) {
       const preset = ROUTINE_PRESETS[idx];
       if (!preset) return;
-      if (!confirm(`Substituir sua estrutura atual de dias pelo modelo "${preset.title}"? (Seu histórico de treinos e peso corporal será mantido).`)) return;
-      db.customTreinos = preset.build();
-      db.dumbbellMode = preset.mode || db.dumbbellMode;
+      const newId = "prog_" + Date.now();
+      db.programs.push({
+        id: newId,
+        name: preset.title.split("•")[0].trim(),
+        dumbbellMode: preset.mode || "regulavel",
+        days: preset.build()
+      });
+      db.activeProgramId = newId;
       day = 0;
       save();
       closePresetsModal();
-      renderDayTabs();
-      render();
-      renderCiclos();
+      switchNav("treino");
     }
 
     function exportRoutineTemplate() {
+      const prog = getActiveProgram();
+      if (!prog) { alert("Nenhum treino ativo para exportar."); return; }
       const payload = {
         type: "ta_pago_routine_template",
+        programName: prog.name,
         exportedAt: new Date().toISOString(),
-        dumbbellMode: db.dumbbellMode || "regulavel",
-        customTreinos: JSON.parse(JSON.stringify(getTreinos())),
+        dumbbellMode: prog.dumbbellMode || "regulavel",
+        customTreinos: JSON.parse(JSON.stringify(prog.days)),
         customEx: db.customEx || []
       };
       const b = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -1755,49 +2615,10 @@
       a.click();
     }
 
-    function importRoutineTemplate(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          const treinosIn = parsed?.customTreinos;
-          if (!Array.isArray(treinosIn) || treinosIn.length < 1) {
-            alert("Este arquivo não contém uma ficha válida.");
-            return;
-          }
-          if (!confirm(`Importar esta ficha (${treinosIn.length} dias)? Seu histórico de treinos e medições corporais NÃO será apagado.`)) return;
-          db.customTreinos = treinosIn;
-          if (parsed.dumbbellMode) db.dumbbellMode = parsed.dumbbellMode;
-          if (Array.isArray(parsed.customEx) && parsed.customEx.length) {
-            const existingNames = new Set((db.customEx || []).map(x => x.n.toLowerCase()));
-            parsed.customEx.forEach(item => {
-              if (!existingNames.has((item.n || "").toLowerCase())) {
-                db.customEx.push(item);
-              }
-            });
-          }
-          day = 0;
-          save();
-          renderDayTabs();
-          render();
-          renderCiclos();
-          alert("Ficha importada com sucesso!");
-        } catch (err) {
-          alert("Arquivo JSON de ficha inválido.");
-        }
-      };
-      reader.readAsText(file);
-    }
+    function importRoutineTemplate(e) { importAiWorkoutJson(e); }
 
-    function openCalcModal() {
-      document.getElementById("calcModal").classList.add("open");
-      calcPlates();
-    }
-    function closeCalcModal() {
-      document.getElementById("calcModal").classList.remove("open");
-    }
+    function openCalcModal() { document.getElementById("calcModal").classList.add("open"); calcPlates(); }
+    function closeCalcModal() { document.getElementById("calcModal").classList.remove("open"); }
     function calcPlates() {
       const total = parseFloat(document.getElementById("calcTotalKg")?.value) || 0;
       const bar = parseFloat(document.getElementById("calcBarKg")?.value) || 0;
@@ -1831,22 +2652,16 @@
     function convertKgToLb(val) {
       const kg = parseFloat(val);
       const lbEl = document.getElementById("convLb");
-      if (!lbEl) return;
-      lbEl.value = !isNaN(kg) ? (kg * 2.20462).toFixed(1) : "";
+      if (lbEl) lbEl.value = !isNaN(kg) ? (kg * 2.20462).toFixed(1) : "";
     }
     function convertLbToKg(val) {
       const lb = parseFloat(val);
       const kgEl = document.getElementById("convKg");
-      if (!kgEl) return;
-      kgEl.value = !isNaN(lb) ? (lb / 2.20462).toFixed(1) : "";
+      if (kgEl) kgEl.value = !isNaN(lb) ? (lb / 2.20462).toFixed(1) : "";
     }
 
-    function openManualModal() {
-      document.getElementById("manualModal").classList.add("open");
-    }
-    function closeManualModal() {
-      document.getElementById("manualModal").classList.remove("open");
-    }
+    function openManualModal() { document.getElementById("manualModal").classList.add("open"); }
+    function closeManualModal() { document.getElementById("manualModal").classList.remove("open"); }
 
     function getAllCatalogExercises() {
       const baseMap = new Map();
@@ -1902,11 +2717,19 @@
       ["all", "with", "without"].forEach(k => document.getElementById("vf_" + k).classList.toggle("active", k === f));
       renderExercicios();
     }
+    function getExtraDayKey() {
+      const prog = getActiveProgram();
+      return `${prog ? prog.id : "none"}_${day}`;
+    }
     function addExerciseToCurrentDay(exName) {
+      if (!getActiveProgram()) {
+        alert("Crie ou importe um programa de treino antes de adicionar exercícios avulsos.");
+        return;
+      }
       const all = getAllCatalogExercises();
       const found = all.find(x => x.n === exName);
       if (!found) return;
-      const dKey = String(day);
+      const dKey = getExtraDayKey();
       if (!db.dayExtras[dKey]) db.dayExtras[dKey] = [];
       const newEx = {
         id: "ext_" + Date.now(),
@@ -1926,7 +2749,7 @@
       render();
     }
     function clearExtraDayExercises() {
-      const dKey = String(day);
+      const dKey = getExtraDayKey();
       if (!db.dayExtras[dKey]?.length) return;
       if (confirm("Remover os exercícios avulsos adicionados ao dia atual?")) {
         db.dayExtras[dKey] = [];
@@ -1958,7 +2781,7 @@
       document.getElementById("exerciciosList").innerHTML = filtered.map((item, idx) => {
         const vidSrc = getExerciseVideo(item.n);
         const hasVid = Boolean(vidSrc);
-        const esc = item.n.replace(/'/g, "\\'");
+        const esc = item.n.replace(/'/g, "\'");
         const mediaBtn = hasVid
           ? `<button class="btn-media" onclick="toggleCatMedia(${idx})">${openCatMedia[idx] ? "✕ Fechar" : "🎬 Execução"}</button>`
           : `<button style="font-size:11px;padding:6px 8px" onclick="editExerciseVideo('${esc}','',true,${idx})">🔗 Vídeo</button>`;
@@ -1993,21 +2816,13 @@
       try {
         if ("wakeLock" in navigator) {
           wakeLock = await navigator.wakeLock.request("screen");
-          wakeLock.addEventListener("release", () => {
-            wakeLock = null;
-            updateWakeBtn();
-          });
+          wakeLock.addEventListener("release", () => { wakeLock = null; updateWakeBtn(); });
           updateWakeBtn();
         }
-      } catch (e) {
-        updateWakeBtn();
-      }
+      } catch (e) { updateWakeBtn(); }
     }
     async function toggleWakeLock() {
-      if (!("wakeLock" in navigator)) {
-        alert("Seu navegador não suporta bloqueio automático de tela.");
-        return;
-      }
+      if (!("wakeLock" in navigator)) { alert("Seu navegador não suporta bloqueio automático de tela."); return; }
       if (wakeLock) {
         try { await wakeLock.release(); } catch (e) {}
         wakeLock = null;
@@ -2023,9 +2838,7 @@
       btn.textContent = wakeLock ? "☀️ Ativa" : "☀️ Tela";
     }
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && db.sessRunning && !wakeLock) {
-        requestWakeLock();
-      }
+      if (document.visibilityState === "visible" && db.sessRunning && !wakeLock) requestWakeLock();
     });
 
     function getSessionSeconds() {
@@ -2064,14 +2877,15 @@
     setInterval(updateSessionClock, 1000);
 
     function switchNav(tab) {
-      document.getElementById("viewTreino").style.display = tab === "treino" ? "block" : "none";
-      document.getElementById("viewCiclos").style.display = tab === "ciclos" ? "block" : "none";
-      document.getElementById("viewExercicios").style.display = tab === "exercicios" ? "block" : "none";
-      document.getElementById("viewEvolucao").style.display = tab === "evolucao" ? "block" : "none";
-      document.getElementById("navTreino").classList.toggle("active", tab === "treino");
-      document.getElementById("navCiclos").classList.toggle("active", tab === "ciclos");
-      document.getElementById("navExercicios").classList.toggle("active", tab === "exercicios");
-      document.getElementById("navEvolucao").classList.toggle("active", tab === "evolucao");
+      ["Inicio", "Treino", "Ciclos", "Exercicios", "Evolucao"].forEach(k => {
+        const lower = k.toLowerCase();
+        const viewEl = document.getElementById("view" + k);
+        const navEl = document.getElementById("nav" + k);
+        if (viewEl) viewEl.style.display = tab === lower ? "block" : "none";
+        if (navEl) navEl.classList.toggle("active", tab === lower);
+      });
+      if (tab === "inicio") renderHub();
+      if (tab === "treino") { renderProgramSwitcher(); renderDayTabs(); render(); }
       if (tab === "ciclos") renderCiclos();
       if (tab === "exercicios") renderExercicios();
       if (tab === "evolucao") { renderEvolucao(); renderBody(); renderBackupNotice(); }
@@ -2079,7 +2893,7 @@
 
     function setDay(i) {
       const tr = getTreinos();
-      day = Math.max(0, Math.min(i, tr.length - 1));
+      day = Math.max(0, Math.min(i, Math.max(0, tr.length - 1)));
       renderDayTabs();
       render();
     }
@@ -2090,23 +2904,14 @@
       db.alt[id] = (cur + 1) % 3;
       save(); render(); renderCiclos();
     }
-    function setAltDirect(id, idx) {
-      db.alt[id] = idx;
-      save(); render(); renderCiclos();
-    }
-    function getRest(ex) {
-      const val = Number(db.rests[ex.id]);
-      return val > 0 ? val : ex.rest;
-    }
+    function setAltDirect(id, idx) { db.alt[id] = idx; save(); render(); renderCiclos(); }
+    function getRest(ex) { const val = Number(db.rests[ex.id]); return val > 0 ? val : ex.rest; }
     function setRest(exId, val, defaultRest) {
       const parsed = parseInt(val, 10);
       db.rests[exId] = (!isNaN(parsed) && parsed > 0) ? parsed : defaultRest;
       save();
     }
-    function saveNote(val) {
-      db.notes[day] = val;
-      save();
-    }
+    function saveNote(val) { db.notes[getExtraDayKey()] = val; save(); }
 
     function getTotalSets(ex) {
       const extra = Number(db.extraSets?.[ex.id]) || 0;
@@ -2138,11 +2943,7 @@
     function getDefaultSetState(ex, sIdx, defRepsNum) {
       const prevPerf = db.lastPerf?.[ex.id + "_" + sIdx] || db.lastPerf?.[ex.id + "_0"];
       if (prevPerf) {
-        return {
-          w: Number(prevPerf.w) || ex.w,
-          r: Number(prevPerf.r) || defRepsNum,
-          d: false
-        };
+        return { w: Number(prevPerf.w) || ex.w, r: Number(prevPerf.r) || defRepsNum, d: false };
       }
       return { w: ex.w, r: defRepsNum, d: false };
     }
@@ -2201,11 +3002,7 @@
       }, 1000);
     }
 
-    function addSec(n) {
-      sec = Math.max(0, sec + n);
-      if (sec === 0) stopTimer();
-      else drawSec();
-    }
+    function addSec(n) { sec = Math.max(0, sec + n); if (sec === 0) stopTimer(); else drawSec(); }
     function stopTimer() { clearInterval(tmr); document.getElementById("timer").classList.remove("show"); }
     function drawSec() {
       const m = String(Math.floor(sec/60)).padStart(2,"0");
@@ -2213,12 +3010,12 @@
       document.getElementById("tDisp").textContent = m + ":" + r;
     }
 
-    function getDayExtras() {
-      return db.dayExtras?.[String(day)] || [];
-    }
+    function getDayExtras() { return db.dayExtras?.[getExtraDayKey()] || []; }
 
     function clearDone() {
-      const d = getTreinos()[day];
+      const tr = getTreinos();
+      if (!tr.length) return;
+      const d = tr[day];
       [...d.base, ...d.opt, ...getDayExtras()].forEach(ex => {
         const totalSets = getTotalSets(ex);
         for (let s = 0; s < totalSets; s++) {
@@ -2226,14 +3023,15 @@
           if (db.s[key]) db.s[key].d = false;
         }
       });
-      db.sessStart = 0;
-      db.sessElapsed = 0;
-      db.sessRunning = false;
+      db.sessStart = 0; db.sessElapsed = 0; db.sessRunning = false;
       save(); render(); updateSessionClock();
     }
 
     function finishWorkout() {
-      const d = getTreinos()[day];
+      const tr = getTreinos();
+      if (!tr.length) return;
+      const prog = getActiveProgram();
+      const d = tr[day];
       let setsDone = 0, vol = 0, items = [];
       [...d.base, ...d.opt, ...getDayExtras()].forEach(ex => {
         const idx = db.alt[ex.id] ?? (db.cyc - 1);
@@ -2268,11 +3066,12 @@
 
       const elapsedSec = getSessionSeconds();
       const durMin = elapsedSec > 0 ? Math.max(1, Math.round(elapsedSec / 60)) : 0;
-      const note = (db.notes[day] || "").trim();
+      const note = (db.notes[getExtraDayKey()] || "").trim();
 
       db.hist.unshift({
         id: Date.now(),
         date: new Date().toLocaleDateString("pt-BR"),
+        programName: prog ? prog.name : "",
         day: d.t,
         cycle: db.cyc,
         sets: setsDone,
@@ -2282,10 +3081,8 @@
         items
       });
 
-      db.notes[day] = "";
-      db.sessStart = 0;
-      db.sessElapsed = 0;
-      db.sessRunning = false;
+      db.notes[getExtraDayKey()] = "";
+      db.sessStart = 0; db.sessElapsed = 0; db.sessRunning = false;
       save();
       render();
       updateSessionClock();
@@ -2358,8 +3155,10 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (parsed && typeof parsed === "object") {
-            db = { cyc: 1, alt: {}, s: {}, lastPerf: {}, extraSets: {}, rests: {}, videos: {}, customEx: [], customTreinos: null, dayExtras: { "0": [], "1": [], "2": [] }, hist: [], body: [], height: 0, notes: {}, goals: {}, lastBackup: 0, sessStart: 0, sessElapsed: 0, sessRunning: false, ...parsed };
+            db = { authUser: db.authUser, programs: [], activeProgramId: null, cyc: 1, alt: {}, s: {}, lastPerf: {}, extraSets: {}, rests: {}, videos: {}, customEx: [], dayExtras: {}, hist: [], body: [], height: 0, notes: {}, goals: {}, lastBackup: 0, sessStart: 0, sessElapsed: 0, sessRunning: false, ...parsed };
             save();
+            renderHub();
+            renderProgramSwitcher();
             renderDayTabs();
             render();
             renderEvolucao();
@@ -2376,7 +3175,7 @@
     }
 
     function removeSingleExtraExercise(exId) {
-      const dKey = String(day);
+      const dKey = getExtraDayKey();
       db.dayExtras[dKey] = (db.dayExtras[dKey] || []).filter(x => x.id !== exId);
       save();
       render();
@@ -2399,7 +3198,7 @@
       const defRepsNum = parseInt(ex.reps, 10) || 10;
       const totalSets = getTotalSets(ex);
       const hasVideo = Boolean(getExerciseVideo(info.n));
-      const escapedName = info.n.replace(/'/g, "\\'");
+      const escapedName = info.n.replace(/'/g, "\'");
 
       const allowedPesos = getWeightOptionsForExercise(exEquip);
       let sets = "";
@@ -2408,7 +3207,7 @@
         const rawSt = db.s[ex.id + "_" + s] || getDefaultSetState(ex, s, defRepsNum);
         const curW = snapWeightToMode(rawSt.w, exEquip);
         const st = { ...rawSt, w: curW };
-        if (curW === 24 && (!exEquip || exEquip === "Halteres & Banco") && (db.dumbbellMode || "regulavel") === "regulavel") hitMax24 = true;
+        if (curW === 24 && (!exEquip || exEquip === "Halteres & Banco") && getActiveDumbbellMode() === "regulavel") hitMax24 = true;
         const opts = allowedPesos.map(p => `<option value="${p}" ${curW===p?"selected":""}>${p} kg</option>`).join("");
         const quickBtn = s > 0
           ? `<button class="btn-mini" title="Copiar série anterior" onclick="copyPrevSet('${ex.id}',${s},${ex.w},${defRepsNum})">⇄</button>`
@@ -2476,12 +3275,14 @@
     }
 
     function render() {
-      const d = getTreinos()[day];
-      const cycNames = ["Ciclo 1 • Base", "Ciclo 2 • Ângulos", "Ciclo 3 • 24kg Max"];
+      const tr = getTreinos();
+      if (!tr.length) return;
+      const d = tr[day];
+      const cycNames = ["Ciclo 1 • Base", "Ciclo 2 • Ângulos", "Ciclo 3 • Intensidade"];
       document.getElementById("dTitle").textContent = d.t;
       document.getElementById("dSub").textContent = d.s;
       document.getElementById("cycBtn").textContent = cycNames[db.cyc - 1];
-      document.getElementById("sessionNote").value = db.notes[day] || "";
+      document.getElementById("sessionNote").value = db.notes[getExtraDayKey()] || "";
 
       document.getElementById("baseSecTitle").textContent = `Base Prioritária (${d.base.length})`;
       document.getElementById("baseList").innerHTML = d.base.map((ex, i) => renderEx(ex, i, false, false, 'base')).join("");
@@ -2514,8 +3315,13 @@
       [1,2,3].forEach(c => {
         document.getElementById("cBtn" + c).classList.toggle("btn-gold", db.cyc === c);
       });
+      const tr = getTreinos();
+      if (!tr.length) {
+        document.getElementById("ciclosList").innerHTML = `<div class="box"><div class="meta">Nenhum treino ativo selecionado. Monte ou importe um treino na tela Início.</div></div>`;
+        return;
+      }
       let html = "";
-      getTreinos().forEach(d => {
+      tr.forEach(d => {
         html += `<div class="sec-title"><span>${d.t}</span></div>`;
         [...d.base, ...d.opt].forEach(ex => {
           const cur = db.alt[ex.id] ?? (db.cyc - 1);
@@ -2552,9 +3358,9 @@
       const prKeys = Object.keys(prs);
       document.getElementById("prsList").innerHTML = prKeys.length
         ? prKeys.map(k => {
-            const escK = k.replace(/'/g, "\\'");
+            const escK = k.replace(/'/g, "\'");
             const eq = getExerciseEquip(k);
-            const isMax = Number(prs[k]) === 24 && (!eq || eq === "Halteres & Banco") && (db.dumbbellMode || "regulavel") === "regulavel";
+            const isMax = Number(prs[k]) === 24 && (!eq || eq === "Halteres & Banco") && getActiveDumbbellMode() === "regulavel";
             return `<div class="top" style="padding:7px 0;border-bottom:1px solid #222731;font-size:13px;cursor:pointer" onclick="openExHistory('${escK}')">
               <span>${k} <span class="meta">📈</span></span>
               <strong style="color:${isMax ? '#fca5a5' : 'var(--gold)'}">${prs[k]} kg ${isMax ? '🔥' : ''}</strong>
@@ -2566,7 +3372,7 @@
         ? db.hist.map((h, idx) => `
           <div class="hist-item">
             <div class="top">
-              <strong style="font-size:13px">${h.day}</strong>
+              <strong style="font-size:13px">${h.day}${h.programName ? ` <span class="meta">(${h.programName})</span>` : ""}</strong>
               <div class="hist-actions">
                 <button onclick="editHistoryItem(${idx})">Editar</button>
                 <button class="btn-danger" onclick="deleteHistoryItem(${idx})">Excluir</button>
@@ -2621,7 +3427,7 @@
       return isNaN(num) ? null : num;
     }
 
-    function parseFitdaysDateToIso(val) {
+    function parseBioimpDateToIso(val) {
       if (!val) return new Date().toISOString().slice(0, 10);
       const s = String(val).trim();
       const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
@@ -2635,16 +3441,16 @@
       return new Date().toISOString().slice(0, 10);
     }
 
-    function applyFitdaysRowToForm(rowObj) {
-      const iso = parseFitdaysDateToIso(rowObj["Tempo"] || rowObj["tempo"] || rowObj["Data"] || rowObj["data"]);
+    function applyBioimpRowToForm(rowObj) {
+      const iso = parseBioimpDateToIso(rowObj["Tempo"] || rowObj["tempo"] || rowObj["Data"] || rowObj["data"]);
       const w = parseNumClean(rowObj["Peso"] || rowObj["peso"]);
-      const fat = parseNumClean(rowObj["Gordura Corporal"] || rowObj["gordura corporal"]);
-      const lean = parseNumClean(rowObj["Peso corporal sem gordura"] || rowObj["Massa Livre de Gordura"]);
+      const fat = parseNumClean(rowObj["Gordura Corporal"] || rowObj["gordura corporal"] || rowObj["Gordura (%)"]);
+      const lean = parseNumClean(rowObj["Peso corporal sem gordura"] || rowObj["Massa Livre de Gordura"] || rowObj["Massa Magra"]);
       const sub = parseNumClean(rowObj["Gordura Subcutânea"] || rowObj["gordura subcutânea"]);
       const imc = parseNumClean(rowObj["IMC"] || rowObj["imc"]);
       const muscleMass = parseNumClean(rowObj["Massa Muscular"] || rowObj["massa muscular"]);
       const muscleRate = parseNumClean(rowObj["Taxa muscular"] || rowObj["Taxa Muscular"]);
-      const waterPct = parseNumClean(rowObj["Água Corporal"] || rowObj["água corporal"]);
+      const waterPct = parseNumClean(rowObj["Água Corporal"] || rowObj["água corporal"] || rowObj["Água (%)"]);
       const visceral = parseNumClean(rowObj["Gordura Visceral"] || rowObj["gordura visceral"]);
       const bodyAge = parseNumClean(rowObj["Idade Corporal"] || rowObj["idade corporal"]);
       const bmr = parseNumClean(rowObj["TMB"] || rowObj["tmb"]);
@@ -2669,30 +3475,32 @@
       const sc = document.createElement("script");
       sc.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
       sc.onload = cb;
-      sc.onerror = () => alert("Não foi possível carregar o leitor de Excel (.xlsx). Se estiver offline, exporte como CSV no Fitdays.");
+      sc.onerror = () => alert("Não foi possível carregar o leitor de Excel (.xlsx). Se estiver offline, exporte como CSV.");
       document.head.appendChild(sc);
     }
 
-    function processFitdaysFileObject(file, options = { silentWhenEmpty: false }) {
+    function importBioimpedanceSpreadsheet(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
       if (!file) return;
       const nameLower = (file.name || "").toLowerCase();
 
       const processRows = (rows) => {
         if (!Array.isArray(rows) || !rows.length) {
-          if (!options.silentWhenEmpty) alert("Nenhuma medição encontrada na planilha.");
+          alert("Nenhuma medição encontrada na planilha de bioimpedância.");
           return;
         }
         let importedCount = 0;
         rows.forEach((r, idx) => {
-          const iso = parseFitdaysDateToIso(r["Tempo"] || r["tempo"] || r["Data"] || r["data"]);
+          const iso = parseBioimpDateToIso(r["Tempo"] || r["tempo"] || r["Data"] || r["data"]);
           const weight = parseNumClean(r["Peso"] || r["peso"]);
-          const fat = parseNumClean(r["Gordura Corporal"] || r["gordura corporal"]);
-          const lean = parseNumClean(r["Peso corporal sem gordura"] || r["Massa Livre de Gordura"]);
+          const fat = parseNumClean(r["Gordura Corporal"] || r["gordura corporal"] || r["Gordura (%)"]);
+          const lean = parseNumClean(r["Peso corporal sem gordura"] || r["Massa Livre de Gordura"] || r["Massa Magra"]);
           const sub = parseNumClean(r["Gordura Subcutânea"] || r["gordura subcutânea"]);
           const imc = parseNumClean(r["IMC"] || r["imc"]);
           const muscleMass = parseNumClean(r["Massa Muscular"] || r["massa muscular"]);
           const muscleRate = parseNumClean(r["Taxa muscular"] || r["Taxa Muscular"]);
-          const waterPct = parseNumClean(r["Água Corporal"] || r["água corporal"]);
+          const waterPct = parseNumClean(r["Água Corporal"] || r["água corporal"] || r["Água (%)"]);
           const visceral = parseNumClean(r["Gordura Visceral"] || r["gordura visceral"]);
           const bodyAge = parseNumClean(r["Idade Corporal"] || r["idade corporal"]);
           const bmr = parseNumClean(r["TMB"] || r["tmb"]);
@@ -2721,13 +3529,11 @@
           }
         });
         db.body.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
-        applyFitdaysRowToForm(rows[0]);
+        applyBioimpRowToForm(rows[0]);
         save();
-        switchNav("evolucao");
-        switchEvoTab("corpo");
         renderBody();
         alert(importedCount > 0
-          ? `${importedCount} ${importedCount === 1 ? "medição importada" : "medições importadas"} do Fitdays!`
+          ? `${importedCount} ${importedCount === 1 ? "medição importada" : "medições importadas"} da bioimpedância!`
           : "Campos preenchidos com a medição da planilha (medição já constava no histórico).");
       };
 
@@ -2736,11 +3542,9 @@
         reader.onload = ev => {
           const txt = ev.target.result || "";
           const sep = txt.includes(";") ? ";" : ",";
-          const lines = txt.split(/\r?\n/).filter(l => l.trim());
-          if (lines.length < 2) {
-            if (!options.silentWhenEmpty) alert("CSV vazio.");
-            return;
-          }
+          const lines = txt.split(/?
+/).filter(l => l.trim());
+          if (lines.length < 2) { alert("CSV vazio."); return; }
           const headers = lines[0].split(sep).map(h => h.trim().replace(/^"|"$/g, ""));
           const rows = lines.slice(1).map(line => {
             const cols = line.split(sep).map(c => c.trim().replace(/^"|"$/g, ""));
@@ -2765,46 +3569,11 @@
             const rows = window.XLSX.utils.sheet_to_json(ws, { defval: "" });
             processRows(rows);
           } catch (err) {
-            if (!options.silentWhenEmpty) alert("Não foi possível ler o arquivo .xlsx.");
+            alert("Não foi possível ler o arquivo .xlsx.");
           }
         };
         reader.readAsArrayBuffer(file);
       });
-    }
-
-    function importFitdaysSpreadsheet(e) {
-      const file = e.target.files[0];
-      e.target.value = "";
-      if (!file) return;
-      processFitdaysFileObject(file, { silentWhenEmpty: false });
-    }
-
-    async function checkIncomingFitdaysShare() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("importar_fitdays") !== "1") return;
-
-      const cleanUrl = window.location.pathname;
-      window.history.replaceState({}, document.title, cleanUrl);
-
-      if (!("caches" in window)) return;
-      try {
-        const shareCacheKey = "/homegym-b3/__shared_fitdays_file__";
-        const cache = await caches.open("fitdays-share-cache");
-        const cachedResp = await cache.match(shareCacheKey);
-        if (!cachedResp) return;
-
-        const blob = await cachedResp.blob();
-        const encodedName = cachedResp.headers.get("X-File-Name") || "fitdays_export.xlsx";
-        const fileName = decodeURIComponent(encodedName);
-        await cache.delete(shareCacheKey);
-
-        const file = new File([blob], fileName, {
-          type: blob.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        });
-        processFitdaysFileObject(file, { silentWhenEmpty: false });
-      } catch (err) {
-        // Ignora falhas silenciosas de cache
-      }
     }
 
     function saveBodyEntry() {
@@ -2994,21 +3763,14 @@
     }
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").then(() => checkIncomingFitdaysShare()).catch(() => checkIncomingFitdaysShare());
-      });
-    } else {
-      window.addEventListener("load", checkIncomingFitdaysShare);
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
     }
+    checkAuthGate();
     updateSessionClock();
+    renderHub();
+    renderProgramSwitcher();
     renderDayTabs();
     render();
   </script>
 </body>
 </html>
-```
-
-Depois de enviar esse `index.html` (junto com o `manifest.json` e o `sw.js` atualizados) ao GitHub Pages e aguardar 1 minuto, rode no `cmd` em `C:\twa-tapago`:
-
-```cmd
-cd /d C:\twa-tapago && npx @bubblewrap/cli update && npx @bubblewrap/cli build
