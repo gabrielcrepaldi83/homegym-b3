@@ -548,6 +548,49 @@
       width: 100%; max-width: 400px; background: var(--card);
       border: 1px solid var(--border); border-radius: 18px; padding: 20px;
     }
+
+    /* AJUSTES RESPONSIVOS PARA TELAS DE CELULAR (MOBILE FIRST) */
+    @media (max-width: 640px) {
+      body { padding-bottom: 118px; }
+      header { padding: 8px 10px; gap: 6px; }
+      .brand { gap: 7px; min-width: 0; }
+      .brand-icon { width: 30px; height: 30px; font-size: 12px; flex-shrink: 0; }
+      .brand h1 { font-size: 13px; }
+      .brand p { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 115px; }
+      .header-actions { gap: 4px; flex-shrink: 0; }
+      .session-pill, .wake-pill { padding: 4px 6px; font-size: 10px; }
+
+      .wrap { padding: 10px 10px; }
+      .box { padding: 11px; border-radius: 12px; margin-bottom: 10px; }
+      .tabs { gap: 5px; margin-bottom: 10px; }
+      .tab { flex: 1 0 68px; padding: 8px 4px; border-radius: 10px; }
+      .tab strong { font-size: 11px; }
+      .tab span { font-size: 9.5px; }
+      .tab small { font-size: 8px; }
+
+      .form-grid { grid-template-columns: 1fr; gap: 8px; }
+      .stat-grid { gap: 6px; }
+      .stat-card { padding: 10px; }
+      .stat-val { font-size: 16px; }
+
+      .fd-hero { padding: 11px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .fd-hero > div[style*="text-align:right"] { text-align: left !important; width: 100%; }
+      .fd-hero-weight { font-size: 24px; }
+      .fd-grid-3 { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .fd-mini { padding: 8px; }
+      .fd-mini .m-val { font-size: 13px; }
+
+      .period-row { gap: 4px; }
+      .period-btn { padding: 4px 8px; font-size: 10px; }
+
+      .set { grid-template-columns: 26px 1fr 1fr 28px 32px; gap: 4px; padding: 5px 5px; }
+      .set select, .set input { font-size: 12px; padding: 6px 4px; }
+      .act-metrics { grid-template-columns: repeat(2, 1fr); }
+      .bottom-nav { padding: 5px 2px; }
+      .nav-item { font-size: 9px; padding: 6px 1px; }
+      .nav-item span:first-child { font-size: 14px; }
+    }
+
   </style>
 </head>
 <body>
