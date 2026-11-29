@@ -816,9 +816,7 @@
       return PESOS_GERAL;
     }
 
-    /* MAPA DE VÍDEOS/ANIMAÇÕES LIGADO PELO NOME EXATO DO EXERCÍCIO
-       Coloque seus arquivos curtos (.mp4, .webp ou .gif) na pasta midia/ do GitHub ou vincule pelo app. */
-                                    const VIDEOS_EXERCICIOS = {
+    const VIDEOS_EXERCICIOS = {
       "Supino Reto com Halteres": "midia/0289-SpYC0Kp.gif",
       "Supino Reto Pegada Neutra": "midia/0303-1qrWgZ2.gif",
       "Supino Reto com Pausa (2s)": "midia/0289-SpYC0Kp.gif",
@@ -922,9 +920,7 @@
       "Remada Alta Apoiada": "midia/0327-7vG5o25.gif"
     };
 
-    /* CATÁLOGO COMPLETO DE EXERCÍCIOS PARA O SETUP B3 MOVE + PAR 24KG */
     const CATALOGO_EXERCICIOS = [
-      // PEITO
       { n:"Supino Reto com Halteres", g:"Peito", w:16, reps:"8-12", rest:90, ang:"Banco 0° (Reto) • Assento 0°", c:"Desça os cotovelos a ~45° do tronco até a linha do peitoral e empurre com firmeza." },
       { n:"Supino Reto Pegada Neutra", g:"Peito", w:16, reps:"8-12", rest:90, ang:"Banco 0° (Reto) • Assento 0°", c:"Palmas voltadas uma para a outra; excelente conforto articular para ombros." },
       { n:"Supino Reto com Pausa (2s)", g:"Peito", w:13.5, reps:"8-10", rest:90, ang:"Banco 0° • Pausa no fundo", c:"Segure 2 segundos na linha do peito para eliminar o impulso e aumentar tensão." },
@@ -935,8 +931,6 @@
       { n:"Crucifixo Inclinado 22°", g:"Peito", w:10, reps:"10-15", rest:60, ang:"Banco 22° • Assento 15°", c:"Abra com controle e feche mantendo tensão contínua no topo." },
       { n:"Press Fechado (Crush Press)", g:"Peito", w:13.5, reps:"10-12", rest:75, ang:"Banco 0° ou 22° • Halteres unidos", c:"Pressione um haltere contra o outro durante todo o movimento." },
       { n:"Supino Declinado -22°", g:"Peito", w:16, reps:"8-12", rest:90, ang:"Banco -22° • Pés no rolo", c:"Ótima variação para porção esternal/inferior do peitoral usando o apoio de pés do B3." },
-
-      // COSTAS
       { n:"Remada Serrote Unilateral", g:"Costas", w:18, reps:"8-12", rest:75, ang:"Mão e joelho apoiados no B3 (0°)", c:"Puxe o haltere em direção ao quadril mantendo a coluna neutra." },
       { n:"Remada Unilateral Pesada", g:"Costas", w:20.5, reps:"8-12", rest:90, ang:"Apoio no B3 (0° ou 22°)", c:"Carga firme com descida controlada em 3 segundos." },
       { n:"Remada Serrote com Pausa 2s", g:"Costas", w:18, reps:"8-12", rest:75, ang:"Apoio firme no B3", c:"Segure 2s no topo contraindo forte o dorsal." },
@@ -946,8 +940,6 @@
       { n:"Remada Curvada Bilateral", g:"Costas", w:18, reps:"8-12", rest:90, ang:"Piso 15mm • Tronco ~45°", c:"Puxe os dois halteres juntos até a linha do quadril." },
       { n:"Pullover no Banco Reto", g:"Costas", w:16, reps:"10-12", rest:75, ang:"Banco 0° (Reto)", c:"Segure um haltere com as duas mãos e trabalhe o alongamento máximo do dorsal." },
       { n:"Encolhimento de Ombros", g:"Costas", w:22.5, reps:"12-15", rest:60, ang:"Em pé sobre piso 15mm", c:"Eleve os ombros em direção às orelhas e segure 1-2s no topo para trapézio." },
-
-      // OMBROS
       { n:"Desenvolvimento Frontal com Halteres", g:"Ombros", w:11.5, reps:"8-12", rest:75, ang:"Banco 75° a 85° • Assento 15°", c:"Empurre os halteres à frente/acima com controle mantendo o tronco estável." },
       { n:"Elevação Lateral", g:"Ombros", w:8, reps:"12-15", rest:60, ang:"Em pé ou banco 85°", c:"Eleve os braços até a altura dos ombros sem balançar o tronco." },
       { n:"Elevação Lateral Inclinada", g:"Ombros", w:8, reps:"12-15", rest:60, ang:"Banco 60° • Apoio lateral", c:"Segure no banco e execute unilateralmente com foco no deltoide lateral." },
@@ -960,8 +952,6 @@
       { n:"Remada Alta Aberta Apoiada", g:"Ombros", w:10, reps:"12-15", rest:60, ang:"Banco 40° • Peito no banco", c:"Cotovelos abertos trabalhando deltoide posterior e trapézio médio." },
       { n:"Elevação Frontal Alternada", g:"Ombros", w:8, reps:"12-15", rest:60, ang:"Banco 75°", c:"Eleve até a altura dos olhos com ritmo constante." },
       { n:"Elevação em Y no Banco 40°", g:"Ombros", w:5.5, reps:"12-15", rest:60, ang:"Banco 40° • Peito apoiado", c:"Polegares para cima formando um Y; trabalha deltoide e trapézio inferior." },
-
-      // PERNAS & GLÚTEOS
       { n:"Agachamento Búlgaro", g:"Pernas", w:13.5, reps:"8-12", rest:90, ang:"Peito do pé apoiado no B3", c:"Tronco levemente inclinado; desça controlado sobre o piso de 15mm." },
       { n:"Búlgaro com Cadência 3-1-1", g:"Pernas", w:11.5, reps:"8-10", rest:90, ang:"Pé traseiro no B3 (0°)", c:"3s descendo e 1s de pausa embaixo — multiplica a intensidade com menos carga." },
       { n:"Afundo Estático com Halteres", g:"Pernas", w:13.5, reps:"10-12", rest:75, ang:"Piso 15mm ao lado do banco", c:"Mantenha a base firme e empurre o chão pelo calcanhar da frente." },
@@ -978,8 +968,6 @@
       { n:"Panturrilha Unilateral em Pé", g:"Pernas", w:16, reps:"12-15", rest:45, ang:"Mão no B3 • 1 Haltere", c:"Suba na ponta do pé, segure 1s no topo e desça devagar." },
       { n:"Panturrilha Sentado com Carga", g:"Pernas", w:20.5, reps:"15-20", rest:45, ang:"Sentado no B3 • Halteres nas coxas", c:"Amplitude completa trabalhando sóleo." },
       { n:"Panturrilha Unilateral Pausa 2s", g:"Pernas", w:16, reps:"12-15", rest:45, ang:"Mão no B3", c:"2 segundos embaixo para eliminar o efeito mola do tendão." },
-
-      // BRAÇOS
       { n:"Tríceps Testa no Banco", g:"Braços", w:9, reps:"10-12", rest:60, ang:"Banco 0° (Reto)", c:"Desça ao lado das têmporas mantendo os cotovelos apontados para o teto." },
       { n:"Tríceps Francês Unilateral", g:"Braços", w:9, reps:"10-12", rest:60, ang:"Banco 85° (Encosto alto)", c:"Mantenha o braço próximo à orelha e estenda totalmente o cotovelo." },
       { n:"Tríceps Coice Apoiado no Banco", g:"Braços", w:8, reps:"12-15", rest:60, ang:"Banco 40° • Peito apoiado", c:"Estenda bem o cotovelo segurando 1s no pico." },
@@ -988,8 +976,6 @@
       { n:"Rosca Inclinada 60°", g:"Braços", w:9, reps:"10-12", rest:60, ang:"Banco 60° • Costas apoiadas", c:"Braços atrás da linha do tronco para alongamento máximo da cabeça longa do bíceps." },
       { n:"Rosca Direta Alternada", g:"Braços", w:11.5, reps:"10-12", rest:60, ang:"Em pé ou banco 85°", c:"Supine o punho durante a subida mantendo o cotovelo estável." },
       { n:"Rosca Concentrada", g:"Braços", w:10, reps:"10-12", rest:60, ang:"Sentado no B3 • Cotovelo na coxa", c:"Isolamento máximo de pico de bíceps." },
-
-      // CORE
       { n:"Abdominal Infra no Banco", g:"Core", w:2.5, reps:"12-15", rest:60, ang:"Banco 0° (Reto)", c:"Segure firme atrás da cabeça no banco e eleve o quadril com controle." },
       { n:"Abdominal Supra Curto", g:"Core", w:2.5, reps:"15-20", rest:45, ang:"Banco 0° • Pés apoiados", c:"Suba apenas as escápulas soltando todo o ar no topo." },
       { n:"Abdominal Canivete no Banco", g:"Core", w:2.5, reps:"12-15", rest:60, ang:"Banco 0° (Reto)", c:"Coordene tronco e pernas sem trancos na lombar." },
@@ -999,8 +985,6 @@
       { n:"Prancha Abdominal", g:"Core", w:2.5, reps:"40s", rest:60, ang:"Piso 15mm", c:"Contraia abdômen e glúteos mantendo coluna alinhada." },
       { n:"Prancha com Toque no Ombro", g:"Core", w:2.5, reps:"30-40s", rest:60, ang:"Piso 15mm", c:"Evite girar o quadril ao alternar o apoio das mãos." },
       { n:"Prancha RKC (Tensão Máxima)", g:"Core", w:2.5, reps:"25-35s", rest:60, ang:"Piso 15mm", c:"Contração isométrica máxima de glúteos, quadríceps e abdômen." },
-
-      // CASA — PESO CORPORAL, BARRA FIXA, KETTLEBELL, ELÁSTICO & BARRA
       { n:"Flexão de Braços no Solo", g:"Peito", eq:"Peso Corporal / Barra", w:0, reps:"10-20", rest:60, ang:"Solo / Colchonete", c:"Mãos pouco além da largura dos ombros, abdômen contraído e descida controlada." },
       { n:"Flexão Inclinada no Banco", g:"Peito", eq:"Peso Corporal / Barra", w:0, reps:"12-20", rest:60, ang:"Mãos apoiadas no Banco (0°)", c:"Excelente variação mais leve para aquecimento ou volume final de peitoral." },
       { n:"Flexão Declinada (Pés no Banco)", g:"Peito", eq:"Peso Corporal / Barra", w:0, reps:"10-15", rest:60, ang:"Pés apoiados no Banco", c:"Aumenta a ênfase na porção clavicular (superior) do peitoral." },
@@ -1015,8 +999,6 @@
       { n:"Levantamento Terra com Barra", g:"Costas", eq:"Peso Corporal / Barra", w:50, reps:"6-10", rest:120, ang:"Piso • Barra Olímpica", c:"Barra rente às canelas, peito aberto e empurre o chão mantendo a lombar neutra." },
       { n:"Supino Reto com Barra", g:"Peito", eq:"Peso Corporal / Barra", w:40, reps:"8-12", rest:90, ang:"Banco Reto • Barra", c:"Escápulas retraídas no banco, desça a barra até tocar levemente o esterno e empurre." },
       { n:"Mergulho no Banco (Tríceps)", g:"Braços", eq:"Peso Corporal / Barra", w:0, reps:"12-15", rest:60, ang:"Mãos apoiadas na borda do Banco", c:"Desça com o quadril próximo ao banco até ~90° nos cotovelos e estenda." },
-
-      // ACADEMIA — APARELHOS GUIADOS & POLIAS
       { n:"Supino Máquina Articulado", g:"Peito", eq:"Aparelhos Academia", w:30, reps:"8-12", rest:90, ang:"Assento ajustado na linha do peito", c:"Empurre até quase estender os cotovelos mantendo os ombros encostados no apoio." },
       { n:"Crucifixo Máquina (Peck Deck)", g:"Peito", eq:"Aparelhos Academia", w:25, reps:"10-15", rest:60, ang:"Pegas na altura dos ombros", c:"Feche os braços com cotovelos semiflexionados e controle o retorno." },
       { n:"Cross Over na Polia Alta", g:"Peito", eq:"Aparelhos Academia", w:16, reps:"12-15", rest:60, ang:"Polias altas • Tronco levemente inclinado", c:"Una as mãos à frente do quadril contraindo bem o peitoral." },
@@ -1245,7 +1227,6 @@
       const curDay = db.customTreinos[day];
       if (!confirm(`Excluir "${curDay.t}" da rotina?`)) return;
 
-      // Reorganizar notes e dayExtras para os índices seguintes
       const totalBefore = db.customTreinos.length;
       for (let i = day; i < totalBefore - 1; i++) {
         db.notes[i] = db.notes[i + 1] || "";
@@ -1398,7 +1379,7 @@
         return true;
       });
       document.getElementById("pickerList").innerHTML = all.map(item => {
-        const esc = item.n.replace(/'/g, "\'");
+        const esc = item.n.replace(/'/g, "\\'");
         return `
           <div class="pick-row">
             <div style="min-width:0">
@@ -1443,7 +1424,6 @@
       renderCiclos();
     }
 
-    /* VÍDEO / ANIMAÇÃO POR NOME DO EXERCÍCIO */
     function getExerciseVideo(exName) {
       const custom = (db.videos?.[exName] || "").trim();
       if (custom) return custom;
@@ -1459,9 +1439,7 @@
     }
     function editExerciseVideo(exName, exId, fromCatalog = false, catIdx = 0) {
       const cur = getExerciseVideo(exName);
-      const val = prompt(`Caminho ou link do vídeo/animação para:
-"${exName}"
-(Ex.: midia/supino_reto.mp4 ou https://...)`, cur);
+      const val = prompt(`Caminho ou link do vídeo/animação para:\n"${exName}"\n(Ex.: midia/supino_reto.mp4 ou https://...)`, cur);
       if (val === null) return;
       db.videos[exName] = val.trim();
       save();
@@ -1492,7 +1470,7 @@
     function renderMediaBlock(exName, exId) {
       if (!openMedia[exId]) return "";
       const src = getExerciseVideo(exName);
-      const esc = exName.replace(/'/g, "\'");
+      const esc = exName.replace(/'/g, "\\'");
       return buildMediaPlayerHTML(exName, src, `editExerciseVideo('${esc}','${exId}',false)`);
     }
 
@@ -1553,7 +1531,6 @@
       return streak;
     }
 
-    /* MODAL: HISTÓRICO E CURVA POR EXERCÍCIO */
     function openExHistory(exName) {
       const records = [];
       [...(db.hist || [])].reverse().forEach(h => {
@@ -1609,7 +1586,6 @@
       document.getElementById("exHistModal").classList.remove("open");
     }
 
-    /* MODELOS DE FICHA PRONTOS (PRESETS) */
     const ROUTINE_PRESETS = [
       {
         title: "Full Body 3x • Casa (Halteres & Banco)",
@@ -1764,7 +1740,6 @@
       renderCiclos();
     }
 
-    /* COMPARTILHAR / IMPORTAR APENAS A FICHA (SEM DADOS PESSOAIS) */
     function exportRoutineTemplate() {
       const payload = {
         type: "ta_pago_routine_template",
@@ -1816,7 +1791,6 @@
       reader.readAsText(file);
     }
 
-    /* CALCULADORA DE ANILHAS & CONVERSOR KG/LB */
     function openCalcModal() {
       document.getElementById("calcModal").classList.add("open");
       calcPlates();
@@ -1874,7 +1848,6 @@
       document.getElementById("manualModal").classList.remove("open");
     }
 
-    /* CATÁLOGO COMPLETO DE EXERCÍCIOS */
     function getAllCatalogExercises() {
       const baseMap = new Map();
       CATALOGO_EXERCICIOS.forEach(item => baseMap.set(item.n, { eq: "Halteres & Banco", ...item, custom: false }));
@@ -1985,7 +1958,7 @@
       document.getElementById("exerciciosList").innerHTML = filtered.map((item, idx) => {
         const vidSrc = getExerciseVideo(item.n);
         const hasVid = Boolean(vidSrc);
-        const esc = item.n.replace(/'/g, "\'");
+        const esc = item.n.replace(/'/g, "\\'");
         const mediaBtn = hasVid
           ? `<button class="btn-media" onclick="toggleCatMedia(${idx})">${openCatMedia[idx] ? "✕ Fechar" : "🎬 Execução"}</button>`
           : `<button style="font-size:11px;padding:6px 8px" onclick="editExerciseVideo('${esc}','',true,${idx})">🔗 Vídeo</button>`;
@@ -2016,7 +1989,6 @@
       }).join("");
     }
 
-    /* MODO TELA ACORDADA (WAKE LOCK) */
     async function requestWakeLock() {
       try {
         if ("wakeLock" in navigator) {
@@ -2056,7 +2028,6 @@
       }
     });
 
-    /* CRONÔMETRO DA SESSÃO (INICIA AO CLICAR, PAUSA AO CLICAR DE NOVO) */
     function getSessionSeconds() {
       let total = Number(db.sessElapsed) || 0;
       if (db.sessRunning && db.sessStart) {
@@ -2428,7 +2399,7 @@
       const defRepsNum = parseInt(ex.reps, 10) || 10;
       const totalSets = getTotalSets(ex);
       const hasVideo = Boolean(getExerciseVideo(info.n));
-      const escapedName = info.n.replace(/'/g, "\'");
+      const escapedName = info.n.replace(/'/g, "\\'");
 
       const allowedPesos = getWeightOptionsForExercise(exEquip);
       let sets = "";
@@ -2581,7 +2552,7 @@
       const prKeys = Object.keys(prs);
       document.getElementById("prsList").innerHTML = prKeys.length
         ? prKeys.map(k => {
-            const escK = k.replace(/'/g, "\'");
+            const escK = k.replace(/'/g, "\\'");
             const eq = getExerciseEquip(k);
             const isMax = Number(prs[k]) === 24 && (!eq || eq === "Halteres & Banco") && (db.dumbbellMode || "regulavel") === "regulavel";
             return `<div class="top" style="padding:7px 0;border-bottom:1px solid #222731;font-size:13px;cursor:pointer" onclick="openExHistory('${escK}')">
@@ -2702,15 +2673,13 @@
       document.head.appendChild(sc);
     }
 
-    function importFitdaysSpreadsheet(e) {
-      const file = e.target.files[0];
-      e.target.value = "";
+    function processFitdaysFileObject(file, options = { silentWhenEmpty: false }) {
       if (!file) return;
       const nameLower = (file.name || "").toLowerCase();
 
       const processRows = (rows) => {
         if (!Array.isArray(rows) || !rows.length) {
-          alert("Nenhuma medição encontrada na planilha.");
+          if (!options.silentWhenEmpty) alert("Nenhuma medição encontrada na planilha.");
           return;
         }
         let importedCount = 0;
@@ -2754,6 +2723,8 @@
         db.body.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
         applyFitdaysRowToForm(rows[0]);
         save();
+        switchNav("evolucao");
+        switchEvoTab("corpo");
         renderBody();
         alert(importedCount > 0
           ? `${importedCount} ${importedCount === 1 ? "medição importada" : "medições importadas"} do Fitdays!`
@@ -2766,7 +2737,10 @@
           const txt = ev.target.result || "";
           const sep = txt.includes(";") ? ";" : ",";
           const lines = txt.split(/\r?\n/).filter(l => l.trim());
-          if (lines.length < 2) { alert("CSV vazio."); return; }
+          if (lines.length < 2) {
+            if (!options.silentWhenEmpty) alert("CSV vazio.");
+            return;
+          }
           const headers = lines[0].split(sep).map(h => h.trim().replace(/^"|"$/g, ""));
           const rows = lines.slice(1).map(line => {
             const cols = line.split(sep).map(c => c.trim().replace(/^"|"$/g, ""));
@@ -2791,11 +2765,46 @@
             const rows = window.XLSX.utils.sheet_to_json(ws, { defval: "" });
             processRows(rows);
           } catch (err) {
-            alert("Não foi possível ler o arquivo .xlsx.");
+            if (!options.silentWhenEmpty) alert("Não foi possível ler o arquivo .xlsx.");
           }
         };
         reader.readAsArrayBuffer(file);
       });
+    }
+
+    function importFitdaysSpreadsheet(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      processFitdaysFileObject(file, { silentWhenEmpty: false });
+    }
+
+    async function checkIncomingFitdaysShare() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("importar_fitdays") !== "1") return;
+
+      const cleanUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+
+      if (!("caches" in window)) return;
+      try {
+        const shareCacheKey = "/homegym-b3/__shared_fitdays_file__";
+        const cache = await caches.open("fitdays-share-cache");
+        const cachedResp = await cache.match(shareCacheKey);
+        if (!cachedResp) return;
+
+        const blob = await cachedResp.blob();
+        const encodedName = cachedResp.headers.get("X-File-Name") || "fitdays_export.xlsx";
+        const fileName = decodeURIComponent(encodedName);
+        await cache.delete(shareCacheKey);
+
+        const file = new File([blob], fileName, {
+          type: blob.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+        processFitdaysFileObject(file, { silentWhenEmpty: false });
+      } catch (err) {
+        // Ignora falhas silenciosas de cache
+      }
     }
 
     function saveBodyEntry() {
@@ -2847,19 +2856,6 @@
       renderBodyChart();
     }
 
-    function formatDelta(cur, prev, first, unit) {
-      let html = "";
-      if (cur != null && prev != null) {
-        const diff = Number((cur - prev).toFixed(1));
-        html += `<div class="delta">${diff === 0 ? "Igual à anterior" : `${diff > 0 ? "+" : ""}${diff}${unit} vs anterior`}</div>`;
-      }
-      if (cur != null && first != null && db.body.length > 2) {
-        const tot = Number((cur - first).toFixed(1));
-        html += `<div class="delta total">${tot > 0 ? "+" : ""}${tot}${unit} desde o início</div>`;
-      }
-      return html;
-    }
-
     function renderBody() {
       const dateInput = document.getElementById("inData");
       if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
@@ -2868,7 +2864,7 @@
       if (db.goals.fat) document.getElementById("gFat").value = db.goals.fat;
       if (db.goals.lean) document.getElementById("gLean").value = db.goals.lean;
 
-      const latest = db.body[0], prev = db.body[1], first = db.body[db.body.length - 1];
+      const latest = db.body[0], prev = db.body[1];
       const wDiffPrev = (latest && prev && latest.weight != null && prev.weight != null)
         ? Number((latest.weight - prev.weight).toFixed(1)) : null;
 
@@ -2929,7 +2925,7 @@
           gHtml += `<div class="meta" style="margin-top:4px">Gordura: atual <b>${latest.fat}%</b> • meta <b>${db.goals.fat}%</b> (${diff <= 0 ? "atingida!" : `falta -${diff}%`})</div>`;
         }
         if (db.goals.lean && latest.lean != null) {
-          const diff = Number((db.goals.lean - latest.lean).toFixed(1));
+          const diff = Number((latest.lean - db.goals.lean).toFixed(1));
           gHtml += `<div class="meta" style="margin-top:4px">Massa Livre: atual <b>${latest.lean}kg</b> • meta <b>${db.goals.lean}kg</b> (${diff <= 0 ? "atingida!" : `falta +${diff}kg`})</div>`;
         }
       }
@@ -2998,7 +2994,11 @@
     }
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").then(() => checkIncomingFitdaysShare()).catch(() => checkIncomingFitdaysShare());
+      });
+    } else {
+      window.addEventListener("load", checkIncomingFitdaysShare);
     }
     updateSessionClock();
     renderDayTabs();
@@ -3006,3 +3006,9 @@
   </script>
 </body>
 </html>
+```
+
+Depois de enviar esse `index.html` (junto com o `manifest.json` e o `sw.js` atualizados) ao GitHub Pages e aguardar 1 minuto, rode no `cmd` em `C:\twa-tapago`:
+
+```cmd
+cd /d C:\twa-tapago && npx @bubblewrap/cli update && npx @bubblewrap/cli build
