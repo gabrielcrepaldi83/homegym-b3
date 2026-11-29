@@ -1997,17 +1997,14 @@ ${getJsonSchemaInstructions()}`;
             const bList = d.base.map(ex => `${ex.a[0]?.n} (${ex.sets}x${ex.reps}, carga base ${ex.w}kg)`).join("; ");
             const oList = d.opt.map(ex => `${ex.a[0]?.n} (${ex.sets}x${ex.reps})`).join("; ");
             return `- ${d.t} [${d.s}]: Base: ${bList}${oList ? ` | Opcionais: ${oList}` : ""}`;
-          }).join("
-")
+          }).join("\n")
         : "Nenhum programa anterior selecionado.";
 
       const perfLines = Object.entries(stats.exStats)
         .map(([name, st]) => `- ${name}: ${st.sessions} sessões, ${st.totalSets} séries totais, carga máxima registrada = ${st.maxW} kg`)
-        .join("
-") || "- Sem registros de carga nas últimas 12 semanas.";
+        .join("\n") || "- Sem registros de carga nas últimas 12 semanas.";
 
-      const notesText = stats.notesRecent.length ? stats.notesRecent.join("
-") : "Nenhuma observação registrada.";
+      const notesText = stats.notesRecent.length ? stats.notesRecent.join("\n") : "Nenhuma observação registrada.";
 
       const promptStr = `Atue como treinador especialista em periodização e evolução de treinamento. Preciso evoluir meu programa atual para um novo ciclo com base no meu desempenho das últimas 12 semanas.
 
@@ -3542,8 +3539,7 @@ ${getJsonSchemaInstructions()}`;
         reader.onload = ev => {
           const txt = ev.target.result || "";
           const sep = txt.includes(";") ? ";" : ",";
-          const lines = txt.split(/?
-/).filter(l => l.trim());
+          const lines = txt.split(/\r?\n/).filter(l => l.trim());
           if (lines.length < 2) { alert("CSV vazio."); return; }
           const headers = lines[0].split(sep).map(h => h.trim().replace(/^"|"$/g, ""));
           const rows = lines.slice(1).map(line => {
