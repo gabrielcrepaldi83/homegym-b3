@@ -3,19 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0f12" />
+  <meta name="theme-color" content="#f4f6fa" id="metaThemeColor" />
   <title>Tá Pago • Treino & Evolução</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <style>
     :root {
-      --bg: #0d0f12; --card: #161a20; --elev: #1e232b;
-      --border: #2a303b; --text: #f3f4f6; --muted: #9ca3af;
+      --bg: #f4f6fa; --card: #ffffff; --elev: #f1f5f9; --subcard: #f8fafc;
+      --border: #e2e8f0; --text: #0f172a; --text-soft: #334155; --muted: #64748b;
+      --gold: #d97706; --gold-bg: rgba(217,119,6,.12);
+      --green: #059669; --green-bg: rgba(5,150,105,.12);
+      --blue: #2563eb; --blue-bg: rgba(37,99,235,.10);
+      --danger: #dc2626;
+      --header-bg: rgba(255,255,255,.92);
+      --nav-bg: rgba(255,255,255,.96);
+      --shadow: 0 2px 10px rgba(15,23,42,.04);
+      --hero-bg: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      --cta-bg: linear-gradient(135deg, rgba(5,150,105,.13) 0%, rgba(16,185,129,.04) 100%);
+      --cta-sub: #065f46;
+      --chart-bg: #f8fafc;
+      --bar-track: #e2e8f0;
+    }
+    body.dark {
+      --bg: #0d0f12; --card: #161a20; --elev: #1e232b; --subcard: #111419;
+      --border: #2a303b; --text: #f3f4f6; --text-soft: #cbd5e1; --muted: #9ca3af;
       --gold: #e5a93c; --gold-bg: rgba(229,169,60,.14);
       --green: #10b981; --green-bg: rgba(16,185,129,.14);
       --blue: #60a5fa; --blue-bg: rgba(96,165,250,.14);
       --danger: #ef4444;
+      --header-bg: rgba(13,15,18,.95);
+      --nav-bg: rgba(13,15,18,.97);
+      --shadow: 0 4px 14px rgba(0,0,0,.35);
+      --hero-bg: linear-gradient(145deg, #1b222e 0%, #12161d 100%);
+      --cta-bg: linear-gradient(135deg, rgba(16,185,129,.18) 0%, rgba(16,185,129,.06) 100%);
+      --cta-sub: #d1fae5;
+      --chart-bg: #111419;
+      --bar-track: #232832;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -35,7 +59,7 @@
 
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(13,15,18,.95); backdrop-filter: blur(8px);
+      background: var(--header-bg); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
@@ -91,7 +115,7 @@
       border: 1px solid rgba(16,185,129,.35); border-radius: 999px;
       padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .bar { height: 7px; background: #232832; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar { height: 7px; background: var(--bar-track); border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .fill { height: 100%; background: var(--gold); width: 0%; transition: .25s; }
     .ex-title { font-size: 15px; font-weight: 700; margin: 4px 0; }
     .meta { font-size: 11px; color: var(--muted); font-weight: 600; }
@@ -115,11 +139,11 @@
     }
     .rest-edit input {
       width: 50px; padding: 3px 4px; font-size: 11px; text-align: center;
-      background: #111419; border: 1px solid #353c4a; border-radius: 6px;
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 6px;
     }
     .cue {
-      font-size: 12px; color: #cbd5e1; margin: 9px 0 10px; line-height: 1.4;
-      background: #111419; border: 1px solid #222731; border-radius: 9px; padding: 8px 10px;
+      font-size: 12px; color: var(--text-soft); margin: 9px 0 10px; line-height: 1.4;
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px;
     }
     .media-drawer {
       margin: 8px 0 10px; background: #0b0d10; border: 1px solid #2a303b;
@@ -137,8 +161,8 @@
     .btn-media { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(96,165,250,.4); font-size: 11px; padding: 6px 8px; }
     .set {
       display: grid; grid-template-columns: 32px 1fr 1fr 34px 38px; gap: 5px;
-      align-items: center; margin-top: 6px; background: #111419;
-      padding: 6px 7px; border-radius: 10px; border: 1px solid #222731;
+      align-items: center; margin-top: 6px; background: var(--subcard);
+      padding: 6px 7px; border-radius: 10px; border: 1px solid var(--border);
     }
     .set.done { border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.06); }
     .set-controls { display: flex; gap: 6px; margin-top: 8px; }
@@ -163,8 +187,8 @@
     .chk.done { background: var(--green); color: #08120b; border-color: var(--green); }
     .timer {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 656px; background: #181d25;
-      border: 1px solid var(--gold); border-radius: 14px; padding: 9px 14px;
+      width: calc(100% - 24px); max-width: 656px; background: var(--card);
+      border: 1.5px solid var(--gold); border-radius: 14px; padding: 9px 14px;
       display: none; justify-content: space-between; align-items: center; z-index: 30;
       box-shadow: 0 8px 24px rgba(0,0,0,.55);
     }
@@ -172,7 +196,7 @@
     .t-num { font-size: 20px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
-      background: rgba(13,15,18,.97); border-top: 1px solid var(--border);
+      background: var(--nav-bg); border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
     }
     .nav-item {
@@ -184,7 +208,7 @@
     .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat-val { font-size: 19px; font-weight: 800; color: var(--gold); margin-top: 4px; }
-    .hist-item { background: #111419; border: 1px solid #222731; border-radius: 10px; padding: 10px; margin-top: 8px; }
+    .hist-item { background: var(--subcard); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; }
     .hist-actions { display: flex; gap: 5px; }
     .hist-actions button { padding: 3px 7px; font-size: 11px; }
     .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
@@ -199,16 +223,16 @@
     .chip { font-size: 11px; padding: 5px 9px; border-radius: 999px; }
     .chip.active { background: var(--gold); color: #111; border-color: var(--gold); }
     .body-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .body-pill { font-size: 11px; background: var(--elev); border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; color: #d1d5db; }
-    .note-box { width: 100%; min-height: 58px; resize: vertical; margin-top: 6px; font-size: 12px; font-weight: 500; padding: 9px 10px; background: #111419; }
-    .note-tag { font-size: 11px; color: #cbd5e1; background: #181d25; border-left: 2px solid var(--gold); padding: 5px 8px; border-radius: 6px; margin-top: 6px; }
+    .body-pill { font-size: 11px; background: var(--elev); border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; color: var(--text-soft); }
+    .note-box { width: 100%; min-height: 58px; resize: vertical; margin-top: 6px; font-size: 12px; font-weight: 500; padding: 9px 10px; background: var(--subcard); }
+    .note-tag { font-size: 11px; color: var(--text-soft); background: var(--elev); border-left: 2px solid var(--gold); padding: 5px 8px; border-radius: 6px; margin-top: 6px; }
     .backup-notice {
       font-size: 11px; padding: 9px 11px; border-radius: 10px; margin-top: 10px;
       background: var(--elev); border: 1px solid var(--border); color: var(--muted);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .backup-notice.warn { background: rgba(229,169,60,.12); border-color: rgba(229,169,60,.45); color: #fde68a; }
-    .search-input { width: 100%; padding: 10px 12px; background: #111419; border-radius: 10px; font-size: 13px; }
+    .search-input { width: 100%; padding: 10px 12px; background: var(--subcard); border-radius: 10px; font-size: 13px; }
     .edit-toolbar {
       display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
       padding-top: 10px; border-top: 1px dashed var(--border);
@@ -226,13 +250,13 @@
     }
     .pick-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: #111419; border: 1px solid #222731; border-radius: 10px;
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 10px;
       padding: 9px 10px; margin-top: 6px;
     }
     .tab small { display: block; font-size: 9px; margin-top: 2px; opacity: 0.85; font-weight: 700; }
     .tab.done-today { border-color: rgba(16,185,129,.55); }
     .tab.active.done-today { border-color: #111; }
-    .preset-card { background: #111419; border: 1px solid #222731; border-radius: 12px; padding: 11px; margin-top: 8px; }
+    .preset-card { background: var(--subcard); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-top: 8px; }
     .plate-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .plate-pill {
       background: var(--gold-bg); border: 1px solid rgba(229,169,60,.45);
@@ -240,7 +264,7 @@
     }
     .btn-icon-sm { padding: 5px 8px; font-size: 11px; background: var(--elev); }
     .fd-hero {
-      background: linear-gradient(145deg, #171c24 0%, #12151b 100%);
+      background: var(--hero-bg);
       border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -251,12 +275,38 @@
     .fd-mini { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 9px 8px; text-align: left; }
     .fd-mini .m-lbl { font-size: 10px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fd-mini .m-val { font-size: 14px; font-weight: 800; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .m-status {
+      font-size: 10px; font-weight: 800; margin-top: 3px;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .m-status::before {
+      content: "•"; font-size: 12px; line-height: 1;
+    }
+    .m-status.st-ok { color: var(--green); }
+    .m-status.st-warn { color: var(--gold); }
+    .m-status.st-high { color: var(--danger); }
+    .m-status.st-low { color: var(--blue); }
+
     .fd-mini .m-sub { font-size: 10px; color: var(--green); font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 
+
+    .period-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; align-items: center;
+    }
+    .period-btn {
+      font-size: 11px; padding: 5px 10px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      font-weight: 700;
+    }
+    .period-btn.active {
+      background: var(--gold); border-color: var(--gold); color: #111;
+    }
+
     /* ATIVIDADES / MULTI-ESPORTE (GARMIN, SAMSUNG, APPLE) */
     .act-card {
-      background: #111419; border: 1px solid #222731; border-radius: 12px;
+      background: var(--subcard); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; margin-top: 8px;
     }
     .act-metrics {
@@ -276,6 +326,181 @@
     .src-badge.samsung { color: #34d399; border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.12); }
     .src-badge.apple { color: #f87171; border-color: rgba(248,113,113,.4); background: rgba(248,113,113,.12); }
     .src-badge.manual { color: var(--gold); border-color: rgba(229,169,60,.4); background: var(--gold-bg); }
+
+
+
+    .box, .stat-card, .dash-kpi { box-shadow: var(--shadow); }
+    .ring-card {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .week-dots {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px;
+    }
+    .w-day {
+      text-align: center; padding: 6px 2px; border-radius: 10px;
+      background: var(--subcard); border: 1px solid var(--border);
+      font-size: 10px; font-weight: 700; color: var(--muted);
+    }
+    .w-day.hit {
+      background: var(--green-bg); border-color: var(--green); color: var(--green);
+    }
+    .w-day.today {
+      border-width: 1.5px; border-color: var(--gold);
+    }
+    .w-day span { display: block; font-size: 13px; margin-top: 2px; }
+    .hbar-row { margin-top: 9px; }
+    .hbar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .hbar-track { height: 8px; background: var(--bar-track); border-radius: 999px; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+    .seg-bar {
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      background: var(--bar-track); margin: 10px 0 6px; gap: 2px;
+    }
+    .seg-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--text-soft); font-weight: 600;
+    }
+    .dot-ind {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px;
+    }
+
+
+
+    .body-img-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+      background: var(--chart-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; margin-top: 8px;
+    }
+    .body-canvas-stage {
+      position: relative; width: 100%; max-width: 440px; margin: 0 auto;
+      border-radius: 10px; overflow: hidden; background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .body-canvas-stage img.base-sil {
+      width: 100%; height: auto; display: block; position: relative; z-index: 1;
+      mix-blend-mode: multiply;
+    }
+    .body-canvas-stage svg.heat-overlay {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 2; pointer-events: none;
+    }
+    .body-canvas-stage svg.heat-overlay .zone-tint {
+      transition: fill .28s ease, opacity .28s ease;
+      mix-blend-mode: multiply;
+    }
+    .body-canvas-stage svg.hit-zones {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 3;
+    }
+    .body-canvas-stage svg.hit-zones .hit-area {
+      fill: transparent; cursor: pointer;
+    }
+    .zone-quick-pills {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; justify-content: center;
+    }
+    .zone-pill {
+      font-size: 11px; padding: 4px 8px; border-radius: 999px;
+      background: var(--subcard); border: 1px solid var(--border);
+      color: var(--text-soft); font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer;
+    }
+
+    .body-map-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--chart-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 8px;
+    }
+    .body-view-box {
+      text-align: center;
+    }
+    .body-view-box svg {
+      width: 100%; max-width: 145px; height: auto; display: block; margin: 0 auto;
+    }
+    .muscle-part {
+      cursor: pointer; transition: fill .28s ease, opacity .2s ease;
+      stroke: var(--card); stroke-width: 1.5;
+    }
+    .muscle-part:hover { opacity: .82; }
+
+    .body-view-box svg {
+      width: 100%; max-width: 158px; height: auto; display: block; margin: 0 auto;
+      filter: drop-shadow(0 2px 4px rgba(15,23,42,.08));
+    }
+    .anat-outline {
+      fill: var(--elev); stroke: var(--border); stroke-width: 1.4;
+      stroke-linejoin: round; stroke-linecap: round;
+    }
+    .anat-detail {
+      fill: none; stroke: rgba(15,23,42,.16); stroke-width: 1.0; stroke-linecap: round;
+    }
+    body.dark .anat-detail {
+      stroke: rgba(255,255,255,.16);
+    }
+    .muscle-part {
+      cursor: pointer; transition: fill .28s ease, transform .18s ease, opacity .2s ease;
+      stroke: rgba(255,255,255,.55); stroke-width: 1.1; stroke-linejoin: round;
+    }
+    body.dark .muscle-part {
+      stroke: rgba(13,15,18,.65);
+    }
+
+    .grad-scale-bar {
+      height: 10px; border-radius: 999px; margin: 8px 0 4px;
+      background: linear-gradient(90deg, #2563eb 0%, #0891b2 28%, #d97706 62%, #991b1b 100%);
+    }
+    .grad-scale-labels {
+      display: flex; justify-content: space-between; font-size: 10px;
+      color: var(--muted); font-weight: 700;
+    }
+    .muscle-focus-info {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: var(--subcard); border: 1px solid var(--border);
+      font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    /* DASHBOARD INICIAL AMIGÁVEL */
+    .dash-hero {
+      background: var(--hero-bg);
+      border: 1px solid rgba(229,169,60,.38); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .onboard-banner {
+      background: rgba(96,165,250,.10); border: 1px solid rgba(96,165,250,.35);
+      border-radius: 12px; padding: 11px 12px; margin-top: 12px;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .onboard-banner input {
+      flex: 1; background: var(--card); border: 1px solid var(--border);
+      padding: 8px 10px; font-size: 13px; border-radius: 8px;
+    }
+    .cta-workout {
+      width: 100%; text-align: left; cursor: pointer;
+      background: var(--cta-bg);
+      border: 1px solid rgba(16,185,129,.55); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .cta-workout:active { transform: scale(0.99); }
+    .cta-badge {
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .5px; padding: 3px 8px; border-radius: 999px;
+      background: var(--green); color: #051b11; margin-bottom: 6px;
+    }
+    .dash-grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+    }
+    .dash-kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .dash-kpi .k-lbl { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .dash-kpi .k-val { font-size: 20px; font-weight: 900; color: var(--gold); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .dash-kpi .k-sub { font-size: 11px; color: #cbd5e1; margin-top: 3px; }
+    .tool-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .tool-grid button {
+      font-size: 11px; padding: 8px 6px; text-align: center;
+    }
 
     /* HUB / TELA INICIAL */
     .hub-hero {
@@ -309,7 +534,7 @@
     }
     .prog-pill.active { background: var(--green-bg); border-color: var(--green); color: var(--green); }
     .prompt-out {
-      width: 100%; min-height: 150px; background: #0b0d10; color: #e5e7eb;
+      width: 100%; min-height: 150px; background: var(--subcard); color: var(--text);
       border: 1px solid #2a303b; border-radius: 10px; padding: 10px;
       font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; line-height: 1.4;
     }
@@ -327,30 +552,6 @@
 </head>
 <body>
 
-  <!-- TELA DE CONTROLE DE USUÁRIO / ACESSO -->
-  <div id="authGate" class="auth-gate" style="display:none">
-    <div class="auth-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-        <div class="brand-icon" style="width:42px;height:42px;font-size:15px">TP</div>
-        <div>
-          <strong style="font-size:17px;display:block">TÁ PAGO • Acesso</strong>
-          <span class="meta">Treino &amp; Evolução Personalizada</span>
-        </div>
-      </div>
-      <p class="meta" style="line-height:1.45;color:#cbd5e1;margin:0 0 14px">
-        Informe seu nome e o código de acesso autorizado para liberar seu painel no dispositivo.
-      </p>
-      <div class="field" style="margin-bottom:10px">
-        <label>Seu Nome</label>
-        <input type="text" id="authUserName" placeholder="Ex.: Gabriel" />
-      </div>
-      <div class="field" style="margin-bottom:12px">
-        <label>Código de Acesso</label>
-        <input type="password" id="authAccessCode" placeholder="Digite o código de ativação" onkeydown="if(event.key==='Enter')submitAuthGate()" />
-      </div>
-      <button class="btn-finish" style="margin-top:4px" onclick="submitAuthGate()">🔓 Entrar no Tá Pago</button>
-      <div id="authError" class="meta" style="color:#fca5a5;margin-top:8px;display:none"></div>
-    </div>
   </div>
 
   <header>
@@ -362,6 +563,7 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="wake-pill" id="themeBtn" onclick="toggleAppTheme()" title="Alternar tema Claro / Escuro">🌙</button>
       <button class="wake-pill" id="wakeBtn" onclick="toggleWakeLock()" title="Manter tela ativa durante o treino">☀️ Tela</button>
       <button class="session-pill" id="sessTimerBtn" onclick="toggleSessionClock()" title="Toque para iniciar ou pausar o cronômetro do treino">▶ <span id="sessClock">00:00</span></button>
       <button class="wake-pill" onclick="openCalcModal()" title="Calculadora de Anilhas e Conversor kg/lb">🧮</button>
@@ -370,113 +572,113 @@
   </header>
 
   <div class="wrap">
-    <!-- ABA 0: TELA INICIAL (HUB) -->
+    <!-- ABA 0: INÍCIO (DASHBOARD AMIGÁVEL) -->
     <div id="viewInicio">
-      <div class="hub-hero">
+      <div class="dash-hero">
         <div class="top">
           <div>
-            <span class="tag angle" id="hubUserBadge">👤 Usuário Ativo</span>
-            <h2 style="margin:8px 0 4px;font-size:18px" id="hubGreeting">Bem-vindo ao Tá Pago</h2>
-            <p class="meta" style="margin:0;line-height:1.4" id="hubSummary">Gerencie seus programas de treino, monte fichas com IA e acompanhe sua evolução.</p>
+            <span class="meta" id="dashDateLabel">Hoje</span>
+            <h2 style="margin:4px 0 2px;font-size:19px" id="hubGreeting">Olá, Atleta!</h2>
+            <p class="meta" style="margin:0" id="hubSummary">Pronto para mais um treino?</p>
           </div>
-          <button style="font-size:11px;padding:5px 8px" onclick="logoutUser()" title="Bloquear / Trocar Usuário">🔒 Sair</button>
+          <button style="font-size:11px;padding:5px 9px" onclick="editUserProfileName()" title="Personalizar seu nome">✏️ Nome</button>
+        </div>
+
+        <!-- Boas-vindas leve apenas no primeiro acesso para personalizar nome e silhueta -->
+        <div id="firstAccessNameBox" class="onboard-banner" style="display:none;flex-wrap:wrap">
+          <input type="text" id="firstAccessNameInput" placeholder="Como podemos te chamar?" onkeydown="if(event.key==='Enter')saveFirstAccessName()" style="min-width:160px" />
+          <select id="firstAccessSexInput" style="padding:8px 10px;font-size:12px;border-radius:8px;background:var(--card);border:1px solid var(--border)">
+            <option value="M">Homem</option>
+            <option value="F">Mulher</option>
+          </select>
+          <button class="btn-gold" style="padding:8px 12px;font-size:12px;white-space:nowrap" onclick="saveFirstAccessName()">Salvar</button>
         </div>
       </div>
 
-      <button class="hub-card primary" onclick="switchNav('treino')">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="hub-icon" style="border-color:rgba(16,185,129,.45)">🏋️</div>
-          <div>
-            <strong style="font-size:15px;display:block;color:var(--text)">Meu Treino</strong>
-            <span class="meta" id="hubActiveTrainInfo">Acessar seus treinos ativos e registrar séries</span>
-          </div>
+      <!-- Acesso rápido e principal: MEU TREINO -->
+      <button class="cta-workout" onclick="openSuggestedWorkout()">
+        <div style="min-width:0">
+          <span class="cta-badge" id="dashNextBadge">⚡ Acesso Rápido</span>
+          <strong style="font-size:17px;display:block;color:var(--text)" id="dashMainTrainTitle">Meu Treino</strong>
+          <span class="meta" style="display:block;margin-top:3px;color:var(--cta-sub)" id="hubActiveTrainInfo">Toque para iniciar seu treino</span>
         </div>
-        <span style="color:var(--green);font-weight:800;font-size:16px">→</span>
+        <div style="width:42px;height:42px;border-radius:12px;background:var(--green);color:#051b11;display:grid;place-items:center;font-size:18px;font-weight:900;flex-shrink:0">▶</div>
       </button>
 
-      <button class="hub-card" onclick="openManualBuilderFlow()">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="hub-icon">🛠️</div>
-          <div>
-            <strong style="font-size:15px;display:block;color:var(--text)">Montar Meu Treino</strong>
-            <span class="meta">Criar programa do zero, escolher modelos prontos ou editar dias</span>
+      <!-- Progresso Visual da Semana (Anel SVG + Dias Ativos) -->
+      <div class="box">
+        <div class="ring-card">
+          <div id="dashWeekRingSvg" style="width:74px;height:74px;flex-shrink:0"></div>
+          <div style="flex:1;min-width:0">
+            <div class="top">
+              <strong style="font-size:14px">Constância (7 dias)</strong>
+              <button style="font-size:11px;padding:4px 8px" onclick="editWeeklyGoal()" title="Ajustar meta semanal">🎯 Meta</button>
+            </div>
+            <div class="meta" id="dashWeekGoalSub" style="margin-top:3px">0 de 4 sessões concluídas</div>
+            <div id="dashStreakBadge" style="margin-top:6px"></div>
           </div>
         </div>
-        <span style="color:var(--muted);font-weight:800;font-size:16px">→</span>
-      </button>
+        <div class="week-dots" id="dashWeekDots"></div>
+      </div>
 
-      <button class="hub-card ai" onclick="openAiWizardModal()">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="hub-icon" style="border-color:rgba(96,165,250,.45)">🤖</div>
-          <div>
-            <strong style="font-size:15px;display:block;color:var(--text)">Montar Treino com Ajuda da IA</strong>
-            <span class="meta">Responda o questionário e gere o prompt pronto para criar seu JSON</span>
-          </div>
+      <!-- Gráfico de Barras dos Últimos 7 Dias -->
+      <div class="box">
+        <div class="top" style="margin-bottom:6px">
+          <strong style="font-size:13px">📊 Ritmo dos Últimos 7 Dias</strong>
+          <span class="meta" id="dashChartLegend">Séries &amp; Minutos</span>
         </div>
-        <span style="color:var(--blue);font-weight:800;font-size:16px">→</span>
-      </button>
+        <div id="dash7dBarChart"></div>
+      </div>
 
-      <button class="hub-card" onclick="document.getElementById('impAiJsonFile').click()">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="hub-icon">📥</div>
-          <div>
-            <strong style="font-size:15px;display:block;color:var(--text)">Importar Treino da IA (.json)</strong>
-            <span class="meta">Carregar arquivo JSON gerado pela IA como novo treino ativo</span>
-          </div>
-        </div>
-        <span style="color:var(--gold);font-weight:800;font-size:16px">+</span>
-      </button>
-      <input type="file" id="impAiJsonFile" accept=".json,application/json" style="display:none" onchange="importAiWorkoutJson(event)" />
+      <!-- KPIs rápidos da semana -->
+      <div class="dash-grid-2" id="dashKpiGrid"></div>
 
-      <button class="hub-card" onclick="switchNav('evolucao');switchEvoTab('atividades');">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="hub-icon" style="border-color:rgba(96,165,250,.45)">🏃</div>
-          <div>
-            <strong style="font-size:15px;display:block;color:var(--text)">Atividades (Garmin • Samsung • Apple)</strong>
-            <span class="meta" id="hubActivitiesInfo">Importar corrida, bike, natação e outras atividades</span>
-          </div>
-        </div>
-        <span style="color:var(--blue);font-weight:800;font-size:16px">→</span>
-      </button>
-
-      <button class="hub-card evo" onclick="openEvolveModal()">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="hub-icon" style="border-color:rgba(229,169,60,.45)">🚀</div>
-          <div>
-            <strong style="font-size:15px;display:block;color:var(--text)">Evoluir Meu Treino (12 Semanas)</strong>
-            <span class="meta">Analisa as últimas 12 semanas + ajustes de objetivo ou equipamentos</span>
-          </div>
-        </div>
-        <span style="color:var(--gold);font-weight:800;font-size:16px">→</span>
-      </button>
-
-      <div class="box" style="margin-top:14px">
+      <!-- Resumo Última Sessão & Composição Corporal -->
+      <div class="box" style="cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('cargas');">
         <div class="top">
-          <strong style="font-size:13px">Treinos Ativos no Momento</strong>
-          <span class="meta" id="hubProgramsCount">0 programas</span>
+          <strong style="font-size:13px">🏋️ Último Treino Registrado</strong>
+          <span class="meta" style="color:var(--gold)">Ver histórico →</span>
         </div>
-        <div id="hubProgramsList" style="margin-top:8px"></div>
+        <div id="dashLastWorkoutBox" style="margin-top:6px"></div>
+      </div>
+
+      <div class="box" style="cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('corpo');">
+        <div class="top">
+          <strong style="font-size:13px">⚖️ Composição Corporal</strong>
+          <span class="meta" style="color:var(--gold)">Ver evolução →</span>
+        </div>
+        <div id="dashLastBodyBox" style="margin-top:6px"></div>
       </div>
     </div>
 
     <!-- ABA 1: MEU TREINO -->
     <div id="viewTreino" style="display:none">
-      <!-- Seletor de múltiplos treinos ativos -->
+      <!-- Seletor de múltiplos treinos ativos & Criação de Fichas -->
       <div class="box" style="padding:11px 12px">
         <div class="top" style="margin-bottom:8px">
-          <span class="meta">📂 TREINOS ATIVOS (ALTERNAR PROGRAMA)</span>
-          <div style="display:flex;gap:5px">
-            <button class="btn-green" style="font-size:11px;padding:4px 8px" onclick="createNewEmptyProgram()">+ Novo</button>
-            <button class="btn-blue" style="font-size:11px;padding:4px 8px" onclick="document.getElementById('impAiJsonFile').click()">📥 IA (.json)</button>
-          </div>
+          <span class="meta">📂 TREINOS ATIVOS</span>
+          <button class="btn-gold" style="font-size:11px;padding:4px 9px" onclick="toggleNewWorkoutMenu()">+ Criar / Importar Treino</button>
         </div>
         <div class="prog-switcher" id="progSwitcher"></div>
-        <div id="progManageBar" style="display:none;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #222731">
-          <button style="font-size:11px;padding:4px 8px" onclick="renameActiveProgram()">✏️ Renomear Programa</button>
-          <button style="font-size:11px;padding:4px 8px" onclick="duplicateActiveProgram()">📋 Duplicar Programa</button>
-          <button class="btn-danger" style="font-size:11px;padding:4px 8px" onclick="deleteActiveProgram()">🗑️ Excluir Programa</button>
+
+        <!-- Menu recolhível para montar treino manual, via IA, modelos prontos ou importar JSON -->
+        <div id="newWorkoutMenu" style="display:none;padding-top:8px;margin-top:6px;border-top:1px dashed var(--border)">
+          <div class="meta" style="margin-bottom:6px">Adicionar novo programa à sua lista de treinos ativos:</div>
+          <div class="tool-grid">
+            <button class="btn-green" onclick="toggleNewWorkoutMenu(false);createNewEmptyProgram()">🛠️ Montar do Zero</button>
+            <button class="btn-gold" onclick="toggleNewWorkoutMenu(false);openPresetsModal()">📋 Modelos Prontos</button>
+            <button class="btn-blue" onclick="toggleNewWorkoutMenu(false);openAiWizardModal()">🤖 Montar com IA</button>
+            <button onclick="toggleNewWorkoutMenu(false);openPasteJsonModal()">📥 Importar IA (.json)</button>
+          </div>
+        </div>
+
+        <div id="progManageBar" style="display:none;gap:6px;flex-wrap:wrap;padding-top:6px;margin-top:4px;border-top:1px solid #222731">
+          <button style="font-size:11px;padding:4px 8px" onclick="renameActiveProgram()">✏️ Renomear</button>
+          <button style="font-size:11px;padding:4px 8px" onclick="duplicateActiveProgram()">📋 Duplicar</button>
+          <button class="btn-danger" style="font-size:11px;padding:4px 8px" onclick="deleteActiveProgram()">🗑️ Excluir</button>
         </div>
       </div>
+      <input type="file" id="impAiJsonFile" accept=".json,application/json" style="display:none" onchange="importAiWorkoutJson(event)" />
 
       <!-- Estado vazio quando nenhum treino foi montado ainda -->
       <div id="emptyWorkoutState" class="box" style="display:none;text-align:center;padding:22px 16px">
@@ -489,7 +691,7 @@
           <button class="btn-green" style="padding:11px;font-size:13px" onclick="createNewEmptyProgram()">🛠️ Montar Meu Treino do Zero</button>
           <button class="btn-gold" style="padding:11px;font-size:13px" onclick="openPresetsModal()">📋 Escolher Modelo Pronto (Full Body / Upper-Lower / ABC)</button>
           <button class="btn-blue" style="padding:11px;font-size:13px" onclick="openAiWizardModal()">🤖 Montar Treino com Ajuda da IA</button>
-          <button style="padding:10px;font-size:12px" onclick="document.getElementById('impAiJsonFile').click()">📥 Importar Treino da IA (.json)</button>
+          <button style="padding:10px;font-size:12px" onclick="openPasteJsonModal()">📥 Importar Treino da IA (.json ou Colar)</button>
         </div>
       </div>
 
@@ -568,6 +770,9 @@
           <button id="cBtn2" onclick="setCycle(2)">Ciclo 2<br><span style="font-size:10px;font-weight:400">Ângulos</span></button>
           <button id="cBtn3" onclick="setCycle(3)">Ciclo 3<br><span style="font-size:10px;font-weight:400">Intensidade</span></button>
         </div>
+        <button class="btn-gold" style="width:100%;margin-top:12px;padding:11px;font-size:13px" onclick="openEvolveModal()">
+          🚀 Evoluir Meu Treino com IA (Últimas 12 Semanas)
+        </button>
       </div>
       <div id="ciclosList"></div>
     </div>
@@ -656,7 +861,45 @@
       </div>
 
       <div id="evoCargas">
+        <div class="period-row" id="cargasPeriodRow">
+          <span class="meta">📅 Período:</span>
+          <button class="period-btn" data-p="day" onclick="setEvolutionPeriod('day')">Dia</button>
+          <button class="period-btn" data-p="week" onclick="setEvolutionPeriod('week')">Semana</button>
+          <button class="period-btn" data-p="fortnight" onclick="setEvolutionPeriod('fortnight')">Quinzena</button>
+          <button class="period-btn" data-p="month" onclick="setEvolutionPeriod('month')">Mês</button>
+          <button class="period-btn" data-p="quarter" onclick="setEvolutionPeriod('quarter')">Trimestre</button>
+          <button class="period-btn" data-p="semester" onclick="setEvolutionPeriod('semester')">Semestre</button>
+          <button class="period-btn" data-p="year" onclick="setEvolutionPeriod('year')">Ano</button>
+          <button class="period-btn active" data-p="all" onclick="setEvolutionPeriod('all')">Tudo</button>
+        </div>
         <div class="stat-grid" id="statsGrid"></div>
+        <div class="box" id="bodyHeatmapBox">
+          <div class="top">
+            <div>
+              <strong style="font-size:15px;display:block">Mapa Muscular do Período</strong>
+              <div class="meta" id="bodyHeatmapSub">Azul = menor estímulo • Vermelho escuro = mais trabalhado</div>
+            </div>
+            <button style="font-size:11px;padding:4px 9px" id="heatmapSexBtn" onclick="toggleBodySex()">♂ Homem</button>
+          </div>
+          <div id="bodyHeatmapContainer"></div>
+          <div class="grad-scale-bar"></div>
+          <div class="grad-scale-labels">
+            <span>🔵 Menor volume</span>
+            <span>🟡 Moderado</span>
+            <span>🔴 Maior volume</span>
+          </div>
+          <div class="muscle-focus-info" id="muscleFocusInfo">
+            <span class="meta">Toque em um grupo muscular na silhueta para detalhar</span>
+          </div>
+        </div>
+
+        <div class="box" id="muscleDistBox" style="display:none">
+          <div class="top">
+            <strong style="font-size:15px;display:block">Distribuição por Grupo Muscular</strong>
+            <span class="meta">Séries concluídas no período</span>
+          </div>
+          <div id="muscleDistChart"></div>
+        </div>
         <div class="box">
           <strong style="font-size:15px;display:block">Recordes Pessoais (PRs) &amp; Evolução</strong>
           <div class="meta" style="margin-bottom:8px">Toque em um exercício para ver a curva de carga ao longo das sessões</div>
@@ -730,7 +973,26 @@
           <button class="chip" onclick="setActFilter('Outros', this)">🏅 Outros</button>
         </div>
 
+        <div class="period-row" id="actPeriodRow">
+          <span class="meta">📅 Período:</span>
+          <button class="period-btn" data-p="day" onclick="setActivityPeriod('day')">Dia</button>
+          <button class="period-btn" data-p="week" onclick="setActivityPeriod('week')">Semana</button>
+          <button class="period-btn" data-p="fortnight" onclick="setActivityPeriod('fortnight')">Quinzena</button>
+          <button class="period-btn" data-p="month" onclick="setActivityPeriod('month')">Mês</button>
+          <button class="period-btn" data-p="quarter" onclick="setActivityPeriod('quarter')">Trimestre</button>
+          <button class="period-btn" data-p="semester" onclick="setActivityPeriod('semester')">Semestre</button>
+          <button class="period-btn" data-p="year" onclick="setActivityPeriod('year')">Ano</button>
+          <button class="period-btn active" data-p="all" onclick="setActivityPeriod('all')">Tudo</button>
+        </div>
         <div class="stat-grid" id="actStatsGrid"></div>
+
+        <div class="box" id="actSportChartBox" style="display:none">
+          <div class="top">
+            <strong style="font-size:15px;display:block">Tempo &amp; Distância por Modalidade</strong>
+            <span class="meta">Comparativo visual</span>
+          </div>
+          <div id="actSportChart"></div>
+        </div>
 
         <div class="box">
           <div class="top">
@@ -787,17 +1049,29 @@
           <div id="goalProgress" style="margin-top:8px"></div>
         </div>
 
+        <div class="period-row" id="bioPeriodRow">
+          <span class="meta">📅 Período:</span>
+          <button class="period-btn" data-p="day" onclick="setBioPeriod('day')">Dia</button>
+          <button class="period-btn" data-p="week" onclick="setBioPeriod('week')">Semana</button>
+          <button class="period-btn" data-p="fortnight" onclick="setBioPeriod('fortnight')">Quinzena</button>
+          <button class="period-btn" data-p="month" onclick="setBioPeriod('month')">Mês</button>
+          <button class="period-btn" data-p="quarter" onclick="setBioPeriod('quarter')">Trimestre</button>
+          <button class="period-btn" data-p="semester" onclick="setBioPeriod('semester')">Semestre</button>
+          <button class="period-btn" data-p="year" onclick="setBioPeriod('year')">Ano</button>
+          <button class="period-btn active" data-p="all" onclick="setBioPeriod('all')">Tudo</button>
+        </div>
+
         <div class="stat-grid" id="bodyCards"></div>
 
         <div class="box" id="chartBox" style="display:none">
           <strong style="font-size:15px;display:block">Curva de Evolução</strong>
           <div class="chip-row">
-            <button class="chip active" id="m_weight" onclick="setMetric('weight')">Peso (kg)</button>
+            <button class="chip active" id="m_weight" onclick="setMetric('weight')">Peso</button>
             <button class="chip" id="m_fat" onclick="setMetric('fat')">Gordura (%)</button>
-            <button class="chip" id="m_lean" onclick="setMetric('lean')">Massa Livre (kg)</button>
-            <button class="chip" id="m_muscleMass" onclick="setMetric('muscleMass')">Músculo (kg)</button>
-            <button class="chip" id="m_sub" onclick="setMetric('sub')">Subcutânea (%)</button>
-            <button class="chip" id="m_visceral" onclick="setMetric('visceral')">Visceral</button>
+            <button class="chip" id="m_muscleMass" onclick="setMetric('muscleMass')">Massa Muscular</button>
+            <button class="chip" id="m_sub" onclick="setMetric('sub')">Gord. Subcutânea</button>
+            <button class="chip" id="m_waterPct" onclick="setMetric('waterPct')">Água Corporal</button>
+            <button class="chip" id="m_visceral" onclick="setMetric('visceral')">Gordura Visceral</button>
             <button class="chip" id="m_imc" onclick="setMetric('imc')">IMC</button>
           </div>
           <div id="bodyChart"></div>
@@ -809,20 +1083,29 @@
         </div>
       </div>
 
-      <div id="backupStatus" class="backup-notice"></div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button class="btn-gold" onclick="backup()">💾 Exportar Backup Total</button>
-        <button onclick="document.getElementById('impFile').click()">📥 Importar Backup Total</button>
-        <input type="file" id="impFile" accept=".json" style="display:none" onchange="importBackup(event)" />
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button class="btn-green" onclick="exportRoutineTemplate()">📤 Compartilhar Só Ficha</button>
-        <button onclick="document.getElementById('impTemplateFile').click()">📋 Importar Ficha (.json)</button>
-        <input type="file" id="impTemplateFile" accept=".json" style="display:none" onchange="importRoutineTemplate(event)" />
-      </div>
-      <div style="margin-top:8px;">
-        <button style="width:100%" onclick="openManualModal()">📖 Manual de Uso do App (Guia Rápido)</button>
+      <div class="box" style="margin-top:12px">
+        <div class="top" style="cursor:pointer" onclick="toggleBackupDrawer()">
+          <div>
+            <strong style="font-size:13px;display:block">⚙️ Dados, Backup &amp; Compartilhamento</strong>
+            <div class="meta" id="backupMiniSummary">Exportar/restaurar backup ou compartilhar ficha</div>
+          </div>
+          <span class="meta" id="backupToggleArrow">▼</span>
+        </div>
+        <div id="backupDrawerBody" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div id="backupStatus" class="backup-notice" style="margin-top:0"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <button class="btn-gold" onclick="backup()">💾 Exportar Backup</button>
+            <button onclick="document.getElementById('impFile').click()">📥 Restaurar Backup</button>
+            <input type="file" id="impFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <button class="btn-green" onclick="exportRoutineTemplate()">📤 Compartilhar Ficha</button>
+            <button onclick="openPasteJsonModal()">📋 Importar Ficha</button>
+          </div>
+          <div style="margin-top:8px;">
+            <button style="width:100%" onclick="openManualModal()">📖 Manual de Uso do App (Guia Rápido)</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -920,7 +1203,7 @@
           2. Salve o arquivo <code>.json</code> gerado (ou copie o JSON para um arquivo <code>treino.json</code>).<br>
           3. Clique abaixo para importar direto para <b>Meu Treino</b>:
         </div>
-        <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="document.getElementById('impAiJsonFile').click()">📥 Importar Arquivo JSON da IA</button>
+        <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="closeAiWizardModal();openPasteJsonModal()">📥 Importar JSON da IA (Arquivo ou Colar)</button>
       </div>
     </div>
   </div>
@@ -971,8 +1254,32 @@
           <button class="btn-gold" style="font-size:11px;padding:5px 9px" onclick="copyTextFromEl('evoPromptText')">📋 Copiar Prompt</button>
         </div>
         <textarea id="evoPromptText" class="prompt-out" readonly></textarea>
-        <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="document.getElementById('impAiJsonFile').click()">📥 Importar Novo Ciclo (.json)</button>
+        <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="closeEvolveModal();openPasteJsonModal()">📥 Importar Novo Ciclo (Arquivo ou Colar)</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: IMPORTAR TREINO DA IA (ARQUIVO .JSON OU COLAR TEXTO) -->
+  <div class="modal-bg" id="pasteJsonModal" onclick="if(event.target===this)closePasteJsonModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:15px;display:block">📥 Importar Treino (.json)</strong>
+          <div class="meta">Selecione um arquivo .json ou cole o código gerado pela IA</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closePasteJsonModal()">✕</button>
+      </div>
+
+      <button class="btn-blue" style="width:100%;padding:11px;font-size:13px" onclick="closePasteJsonModal();document.getElementById('impAiJsonFile').click()">
+        📂 Escolher Arquivo .json do Aparelho
+      </button>
+
+      <div class="meta" style="text-align:center;margin:10px 0">— OU COLE O CÓDIGO JSON ABAIXO —</div>
+
+      <textarea id="pastedJsonInput" class="prompt-out" style="min-height:160px" placeholder='Cole aqui a resposta JSON gerada pela IA (começando com { e terminando com })...'></textarea>
+
+      <button class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" onclick="importPastedJsonText()">✓ Importar Treino Colado</button>
     </div>
   </div>
 
@@ -1020,36 +1327,37 @@
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">1. Tela Inicial e Múltiplos Treinos Ativos</strong>
+        <strong style="font-size:13px;color:var(--gold)">1. Dashboard Inicial e Acesso Rápido ao Treino</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • O app inicia sem uma ficha engessada. Na tela <b>Início</b>, você escolhe entre montar sua ficha manualmente, usar a ajuda da IA ou importar um <code>.json</code>.<br>
-          • Você pode manter <b>vários treinos ativos simultaneamente</b> (ex.: <i>Casa Halteres</i> e <i>Academia</i>) e alternar entre eles no topo de <b>Meu Treino</b>.
+          • A tela <b>Início</b> mostra sua meta semanal, volume, atividades recentes, composição corporal e um botão direto para o próximo dia de <b>Meu Treino</b>.<br>
+          • Na aba <b>Meu Treino</b>, você alterna entre vários programas ativos e usa <b>+ Criar / Importar Treino</b> para montar do zero, escolher modelos prontos ou gerar com IA.
         </div>
       </div>
 
       <div class="hist-item">
         <strong style="font-size:13px;color:var(--gold)">2. Montando e Evoluindo com IA (Sem API Key)</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • Em <b>Montar Treino com Ajuda da IA</b>, responda o questionário e clique em <b>Copiar Prompt</b>.<br>
-          • Cole o prompt na sua IA preferida (ChatGPT, Gemini, Claude) e salve a resposta JSON em um arquivo <code>.json</code>.<br>
-          • Use <b>Importar Treino da IA (.json)</b> para adicionar o programa à sua lista de treinos ativos.<br>
-          • Após treinar, use <b>Evoluir Meu Treino (12 Semanas)</b> para gerar um prompt já alimentado com seu volume, cargas e recordes das últimas 12 semanas.
+          • Em <b>Meu Treino &gt; + Criar / Importar &gt; Montar com IA</b>, responda o questionário, copie o prompt e cole na sua IA preferida.<br>
+          • Depois, importe o arquivo <code>.json</code> ou cole o código direto em <b>Importar IA (.json)</b>.<br>
+          • Na aba <b>🔄 Ciclos</b>, use <b>🚀 Evoluir Meu Treino com IA (12 Semanas)</b> para gerar o próximo ciclo com base nas últimas 12 semanas.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">3. Executando Séries e Descanso</strong>
+        <strong style="font-size:13px;color:var(--gold)">3. Executando Séries, Descanso e Períodos</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • Toque em <b>▶ 00:00</b> no topo para cronometrar a duração total da sessão.<br>
-          • Ao marcar <b>✓</b> em uma série, o descanso inicia automaticamente com alerta sonoro.<br>
-          • Ao finalizar, toque em <b>✓ Concluir e Salvar Treino</b> para registrar no histórico e alimentar as análises de 12 semanas.
+          • Use <b>▶ 00:00</b> no topo para cronometrar a sessão, <b>🧮</b> para anilhas/conversor kg↔lb e <b>📈</b> em cada exercício para ver a curva de carga.<br>
+          • Marcar <b>✓</b> dispara o cronômetro de descanso com alerta sonoro; ao terminar, toque em <b>✓ Concluir e Salvar Treino</b>.<br>
+          • Em <b>Evolução</b>, use os filtros de período (<b>Semana</b>, <b>Mês</b>, <b>Ano</b> ou <b>Tudo</b>) para consultar estatísticas e históricos.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">4. Bioimpedância e Backup</strong>
+        <strong style="font-size:13px;color:var(--gold)">4. Atividades (Garmin, Samsung, Apple), Bioimpedância e Backup</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
-          • Em <b>Evolução &gt; Composição Corporal</b>, use <b>📊 Importar Bioimpedância</b> para importar planilhas <code>.xlsx</code> ou <code>.csv</code> da sua balança.
+          • Em <b>Evolução &gt; 🏃 Atividades</b>, importe arquivos <code>.csv</code> (Samsung Health / Garmin), <code>.gpx</code> / <code>.tcx</code> e <code>.xml</code> (<code>export.xml</code> do Apple Saúde) ou registre manualmente com métricas por esporte (ritmo/pace, velocidade média, elevação, potência, FC e calorias).<br>
+          • Em <b>Evolução &gt; ⚖️ Bioimpedância</b>, importe planilhas <code>.xlsx</code>, <code>.xls</code> ou <code>.csv</code> da sua balança.<br>
+          • Seus dados são salvos automaticamente em armazenamento duplo no dispositivo (sobrevivendo a atualizações do app). Use <b>Exportar Backup Total</b> periodicamente para guardar uma cópia externa.
         </div>
       </div>
 
@@ -1083,6 +1391,65 @@
         <button style="padding:5px 9px;font-size:12px" onclick="closePresetsModal()">✕</button>
       </div>
       <div id="presetsList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ESCALAS, REFERÊNCIAS E RESSALVAS DE BIOIMPEDÂNCIA -->
+  <div class="modal-bg" id="bodyRefModal" onclick="if(event.target===this)closeBodyRefModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:16px;display:block">ℹ️ Escalas &amp; Referências de Bioimpedância</strong>
+          <div class="meta">Critérios usados na classificação de status e avisos importantes</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeBodyRefModal()">✕</button>
+      </div>
+
+      <div class="hist-item" style="border-color:rgba(229,169,60,.45)">
+        <strong style="font-size:13px;color:var(--gold);display:block">⚠️ Aviso &amp; Ressalva Importante</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          As faixas exibidas no aplicativo são <b>referências gerais de acompanhamento visual</b> baseadas em padrões populacionais/clínicos usuais e na organização de rótulos de balanças domésticas de bioimpedância (como o Fitdays).<br>
+          Eles <b>não substituem avaliação médica, clínica ou nutricional individualizada</b>, nem diagnóstico de saúde. Fatores como hidratação, horário do dia, ciclo menstrual, treino recente, ingestão de sódio/carboidratos e margem de erro do sensor alteram os valores pontuais.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--text);display:block">1. IMC (OMS) &amp; Peso por Altura</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • <b>IMC:</b> &lt; 18,5 (Abaixo do peso) • 18,5–24,9 (Normal) • 25,0–29,9 (Sobrepeso) • ≥ 30,0 (Obesidade).<br>
+          • <b>Peso (kg):</b> quando a altura está cadastrada, compara com a faixa equivalente ao IMC 18,5–24,9 (Abaixo / Padrão / Alto / Muito alto).
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--text);display:block">2. Gordura Corporal (%) &amp; Gordura Subcutânea (%)</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • <b>Gordura Corporal (Homem):</b> &lt; 6% (Baixo) • 6–17% (Padrão) • 17,1–24% (Alto) • &gt; 24% (Muito alto).<br>
+          • <b>Gordura Corporal (Mulher):</b> &lt; 14% (Baixo) • 14–24% (Padrão) • 24,1–31% (Alto) • &gt; 31% (Muito alto).<br>
+          • <b>Gordura Subcutânea (Homem):</b> &lt; 8% (Baixo) • 8–16% (Padrão) • 16,1–22% (Alto) • &gt; 22% (Muito alto).<br>
+          • <b>Gordura Subcutânea (Mulher):</b> &lt; 16% (Baixo) • 16–26% (Padrão) • 26,1–32% (Alto) • &gt; 32% (Muito alto).
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--text);display:block">3. Gordura Visceral, Água Corporal, Massa Muscular &amp; Idade</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • <b>Gordura Visceral (índice):</b> &lt; 10 (Padrão) • 10–14 (Alto risco) • &gt; 14 (Muito alto).<br>
+          • <b>Água Corporal:</b> Homem 50–65% (Hidratado) • Mulher 45–60% (Hidratado) • abaixo = Baixo • acima = Alto.<br>
+          • <b>Massa Muscular / Taxa Muscular:</b> referências gerais por sexo (Baixo / Padrão / Excelente).<br>
+          • <b>Idade Corporal:</b> compara a estimativa da balança com a idade de referência cadastrada (Ideal / Alto / Elevado).
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--text);display:block">Referências Consultadas</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • Organização Mundial da Saúde (OMS / WHO) — Classificação de IMC em adultos.<br>
+          • Tabelas de referência de composição corporal por bioimpedância (BIA) e diretrizes gerais de avaliação antropométrica, adaptadas aos rótulos de status de balanças de bioimpedância (Fitdays).
+        </div>
+      </div>
+
+      <button class="btn-gold" style="width:100%;margin-top:12px;padding:11px" onclick="closeBodyRefModal()">Fechar</button>
     </div>
   </div>
 
@@ -1173,48 +1540,102 @@
 
   <script>
     /* ==========================================================================
-       CONTROLE DE ACESSO / USUÁRIOS AUTORIZADOS
-       Edite a lista abaixo para gerenciar os códigos permitidos no app.
+       PERFIL DO USUÁRIO & PERSISTÊNCIA BLINDADA (LOCALSTORAGE + INDEXEDDB)
        ========================================================================== */
-    const ACCESS_CONTROL_ENABLED = true;
-    const VALID_ACCESS_CODES = ["TAPAGO2026", "VIP-B3", "ALUNO-TP", "ADMIN-TP"];
 
-    function checkAuthGate() {
-      if (!ACCESS_CONTROL_ENABLED) return true;
-      const auth = db.authUser;
-      const gate = document.getElementById("authGate");
-      if (auth && auth.code && VALID_ACCESS_CODES.includes(String(auth.code).trim().toUpperCase())) {
-        if (gate) gate.style.display = "none";
-        return true;
+    /* ==========================================================================
+       TEMA CLARO / ESCURO (CLARO POR PADRÃO)
+       ========================================================================== */
+    function applyAppTheme() {
+      const isDark = db.theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeBtn");
+      if (btn) {
+        btn.textContent = isDark ? "☀️" : "🌙";
+        btn.title = isDark ? "Mudar para Tema Claro" : "Mudar para Tema Escuro";
       }
-      if (gate) gate.style.display = "flex";
-      return false;
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", isDark ? "#0d0f12" : "#f4f6fa");
     }
 
-    function submitAuthGate() {
-      const nameIn = (document.getElementById("authUserName")?.value || "").trim() || "Atleta";
-      const codeIn = (document.getElementById("authAccessCode")?.value || "").trim().toUpperCase();
-      const errEl = document.getElementById("authError");
-      if (!VALID_ACCESS_CODES.includes(codeIn)) {
-        if (errEl) {
-          errEl.textContent = "Código de acesso inválido. Verifique com o administrador do Tá Pago.";
-          errEl.style.display = "block";
-        }
-        return;
-      }
-      if (errEl) errEl.style.display = "none";
-      db.authUser = { name: nameIn, code: codeIn, activatedAt: new Date().toISOString() };
+    function toggleAppTheme() {
+      db.theme = db.theme === "dark" ? "light" : "dark";
       save();
-      checkAuthGate();
+      applyAppTheme();
+    }
+
+    function editUserProfileName() {
+      const curName = db.authUser?.name || "Atleta";
+      const curSex = getUserSex();
+      const nextName = prompt("Como você gostaria de ser chamado no app?", curName);
+      if (nextName === null) return;
+      const askSex = confirm(`Silhueta corporal atual: ${curSex === "F" ? "Mulher" : "Homem"}.\n\nDeseja usar silhueta de MULHER?\n• OK = Mulher\n• Cancelar = Homem`);
+      const nextSex = askSex ? "F" : "M";
+      db.authUser = { ...(db.authUser || {}), name: nextName.trim() || "Atleta", sex: nextSex, onboarded: true, updatedAt: new Date().toISOString() };
+      save();
       renderHub();
+      renderEvolucao();
     }
 
-    function logoutUser() {
-      if (!confirm("Bloquear o aplicativo e trocar de usuário?")) return;
-      db.authUser = null;
-      save();
-      document.getElementById("authAccessCode").value = "";
-      checkAuthGate();
+    function mirrorSaveToIndexedDB(jsonStr) {
+      try {
+        if (!("indexedDB" in window)) return;
+        const req = indexedDB.open("TaPagoSafeStorage", 1);
+        req.onupgradeneeded = (ev) => {
+          const idb = ev.target.result;
+          if (!idb.objectStoreNames.contains("kv")) {
+            idb.createObjectStore("kv");
+          }
+        };
+        req.onsuccess = (ev) => {
+          try {
+            const idb = ev.target.result;
+            const tx = idb.transaction("kv", "readwrite");
+            tx.objectStore("kv").put(jsonStr, "hg_b3_v4_mirror");
+          } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
+    function restoreFromIndexedDBIfNeeded() {
+      try {
+        if (!("indexedDB" in window)) return;
+        const req = indexedDB.open("TaPagoSafeStorage", 1);
+        req.onupgradeneeded = (ev) => {
+          const idb = ev.target.result;
+          if (!idb.objectStoreNames.contains("kv")) {
+            idb.createObjectStore("kv");
+          }
+        };
+        req.onsuccess = (ev) => {
+          try {
+            const idb = ev.target.result;
+            const tx = idb.transaction("kv", "readonly");
+            const getReq = tx.objectStore("kv").get("hg_b3_v4_mirror");
+            getReq.onsuccess = () => {
+              const mirrorStr = getReq.result;
+              if (!mirrorStr) return;
+              const mirrorDb = JSON.parse(mirrorStr);
+              const curHasPrograms = Array.isArray(db.programs) && db.programs.length > 0;
+              const mirrorHasPrograms = Array.isArray(mirrorDb?.programs) && mirrorDb.programs.length > 0;
+              const curHasHist = Array.isArray(db.hist) && db.hist.length > 0;
+              const mirrorHasHist = Array.isArray(mirrorDb?.hist) && mirrorDb.hist.length > 0;
+
+              if ((!curHasPrograms && mirrorHasPrograms) || (!curHasHist && mirrorHasHist)) {
+                db = { ...db, ...mirrorDb };
+                localStorage.setItem("hg_b3_v4", JSON.stringify(db));
+                applyAppTheme();
+            renderHub();
+                renderProgramSwitcher();
+                renderDayTabs();
+                render();
+                renderCiclos();
+                renderEvolucao();
+              }
+            };
+          } catch (e) {}
+        };
+      } catch (e) {}
     }
 
     const PESOS_REGULAVEL_24 = [0,2.5,3.5,4.5,5.5,6.5,8,9,10,11.5,13.5,16,18,20.5,22.5,24];
@@ -1614,20 +2035,37 @@
     if (typeof db.sessElapsed !== "number") db.sessElapsed = 0;
     if (typeof db.sessRunning !== "boolean") db.sessRunning = false;
 
-    /* Migração automática de versões antigas que tinham customTreinos */
-    if (db.programs.length === 0 && Array.isArray(db.customTreinos) && db.customTreinos.length > 0) {
-      const migId = "prog_" + Date.now();
-      db.programs.push({
-        id: migId,
-        name: "Meu Treino Principal",
-        dumbbellMode: db.dumbbellMode || "regulavel",
-        days: db.customTreinos
-      });
-      db.activeProgramId = migId;
-      delete db.customTreinos;
+    /* Migração automática de versões antigas (customTreinos ou histórico/cargas anteriores) */
+    if (db.programs.length === 0) {
+      if (Array.isArray(db.customTreinos) && db.customTreinos.length > 0) {
+        const migId = "prog_" + Date.now();
+        db.programs.push({
+          id: migId,
+          name: "Meu Treino Principal",
+          dumbbellMode: db.dumbbellMode || "regulavel",
+          days: db.customTreinos
+        });
+        db.activeProgramId = migId;
+        delete db.customTreinos;
+        save();
+      } else if ((db.hist && db.hist.length > 0) || (db.lastPerf && Object.keys(db.lastPerf).length > 0) || (db.s && Object.keys(db.s).length > 0)) {
+        const recId = "prog_rec_" + Date.now();
+        db.programs.push({
+          id: recId,
+          name: "Full Body 3x (Recuperado)",
+          dumbbellMode: db.dumbbellMode || "regulavel",
+          days: JSON.parse(JSON.stringify(DEFAULT_FULLBODY_TEMPLATE))
+        });
+        db.activeProgramId = recId;
+        save();
+      }
     }
 
-    function save() { localStorage.setItem("hg_b3_v4", JSON.stringify(db)); }
+    function save() {
+      const serialized = JSON.stringify(db);
+      localStorage.setItem("hg_b3_v4", serialized);
+      mirrorSaveToIndexedDB(serialized);
+    }
 
     function getActiveProgram() {
       if (!db.programs.length) return null;
@@ -1778,51 +2216,347 @@
     }
 
     /* ==========================================================================
-       TELA INICIAL (HUB)
+       DASHBOARD INICIAL (INÍCIO) & HELPERS DE USABILIDADE
        ========================================================================== */
-    function renderHub() {
-      const userName = db.authUser?.name || "Atleta";
-      const badge = document.getElementById("hubUserBadge");
-      const greet = document.getElementById("hubGreeting");
-      const summary = document.getElementById("hubSummary");
-      const infoEl = document.getElementById("hubActiveTrainInfo");
-      const countEl = document.getElementById("hubProgramsCount");
-      const listEl = document.getElementById("hubProgramsList");
+    function getUserSex() {
+      return db.authUser?.sex === "F" ? "F" : "M";
+    }
 
-      if (badge) badge.textContent = `👤 ${userName}`;
-      if (greet) greet.textContent = `Olá, ${userName}!`;
+    function toggleBodySex() {
+      const nextSex = getUserSex() === "F" ? "M" : "F";
+      db.authUser = { ...(db.authUser || {}), name: db.authUser?.name || "Atleta", sex: nextSex, onboarded: true };
+      save();
+      renderEvolucao();
+      renderHub();
+    }
 
-      const totalProgs = db.programs.length;
-      const activeProg = getActiveProgram();
+    function saveFirstAccessName() {
+      const inp = document.getElementById("firstAccessNameInput");
+      const sexSel = document.getElementById("firstAccessSexInput");
+      const val = (inp?.value || "").trim();
+      const sexVal = sexSel?.value === "F" ? "F" : "M";
+      db.authUser = { ...(db.authUser || {}), name: val || "Atleta", sex: sexVal, onboarded: true, updatedAt: new Date().toISOString() };
+      save();
+      renderHub();
+      renderEvolucao();
+    }
 
-      if (countEl) countEl.textContent = `${totalProgs} ${totalProgs === 1 ? "programa ativo" : "programas ativos"}`;
-      const actInfoEl = document.getElementById("hubActivitiesInfo");
-      if (actInfoEl) {
-        const totActs = (db.activities || []).length;
-        actInfoEl.textContent = totActs > 0
-          ? `${totActs} ${totActs === 1 ? "atividade importada" : "atividades importadas"} (Garmin, Samsung, Apple)`
-          : "Importar corrida, bike, natação e outras atividades";
+    function editWeeklyGoal() {
+      const cur = Number(db.weeklyGoal) || 4;
+      const val = prompt("Quantos treinos por semana você deseja definir como meta?", cur);
+      if (val === null) return;
+      const parsed = parseInt(val, 10);
+      if (!isNaN(parsed) && parsed >= 1 && parsed <= 14) {
+        db.weeklyGoal = parsed;
+        save();
+        renderHub();
+      }
+    }
+
+    function toggleNewWorkoutMenu(force) {
+      const el = document.getElementById("newWorkoutMenu");
+      if (!el) return;
+      el.style.display = typeof force === "boolean" ? (force ? "block" : "none") : (el.style.display === "none" ? "block" : "none");
+    }
+
+    function toggleBackupDrawer() {
+      const body = document.getElementById("backupDrawerBody");
+      const arr = document.getElementById("backupToggleArrow");
+      if (!body) return;
+      const open = body.style.display === "none";
+      body.style.display = open ? "block" : "none";
+      if (arr) arr.textContent = open ? "▲" : "▼";
+    }
+
+    function openPasteJsonModal() {
+      const inp = document.getElementById("pastedJsonInput");
+      if (inp) inp.value = "";
+      document.getElementById("pasteJsonModal").classList.add("open");
+    }
+    function closePasteJsonModal() {
+      document.getElementById("pasteJsonModal").classList.remove("open");
+    }
+
+    function processRawAiJsonString(rawText, fallbackName = "Treino IA") {
+      let rawTxt = (rawText || "").trim();
+      rawTxt = rawTxt.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+      const parsed = JSON.parse(rawTxt);
+      const daysIn = parsed?.customTreinos || parsed?.days || (Array.isArray(parsed) ? parsed : null);
+      if (!Array.isArray(daysIn) || daysIn.length < 1) {
+        alert("O JSON não contém uma estrutura de dias de treino válida (customTreinos).");
+        return false;
       }
 
-      if (totalProgs === 0) {
-        if (summary) summary.textContent = "Você ainda não tem um treino configurado. Escolha abaixo como deseja começar.";
-        if (infoEl) infoEl.textContent = "Nenhum treino configurado • Toque para criar ou importar";
-        if (listEl) listEl.innerHTML = `<div class="meta">Nenhum programa ativo. Use "Montar Meu Treino", "Montar com Ajuda da IA" ou "Importar Treino da IA".</div>`;
+      const stamp = Date.now();
+      const normalizedDays = daysIn.map((d, dIdx) => ({
+        t: d.t || `Dia ${dIdx + 1}: Treino`,
+        s: d.s || "Treino IA",
+        base: (d.base || []).map((ex, eIdx) => normalizeImportedExercise(ex, `ia_${stamp}_d${dIdx}_b${eIdx}`)),
+        opt: (d.opt || []).map((ex, eIdx) => normalizeImportedExercise(ex, `ia_${stamp}_d${dIdx}_o${eIdx}`))
+      }));
+
+      const progName = (parsed.programName || parsed.name || fallbackName || `Treino IA ${db.programs.length + 1}`).trim();
+      const dbMode = parsed.dumbbellMode === "convencional" ? "convencional" : "regulavel";
+
+      let replaceExisting = false;
+      if (db.programs.length > 0) {
+        replaceExisting = !confirm(
+          `Deseja ADICIONAR "${progName}" como um novo treino ativo (mantendo os ${db.programs.length} atuais)?\n\n• OK = Adicionar como novo treino ativo\n• Cancelar = Substituir o treino ativo atual`
+        );
+      }
+
+      if (replaceExisting && getActiveProgram()) {
+        const cur = getActiveProgram();
+        cur.name = progName;
+        cur.dumbbellMode = dbMode;
+        cur.days = normalizedDays;
       } else {
-        if (summary) summary.textContent = `Você possui ${totalProgs} ${totalProgs === 1 ? "treino ativo" : "treinos ativos"}. Programa selecionado: ${activeProg.name}.`;
-        if (infoEl) infoEl.textContent = `Ativo: ${activeProg.name} (${activeProg.days.length} dias)`;
-        if (listEl) {
-          listEl.innerHTML = db.programs.map(p => `
-            <div class="pick-row">
-              <div>
-                <strong style="font-size:13px;color:${p.id === activeProg.id ? 'var(--green)' : 'var(--text)'}">${p.name}</strong>
-                <div class="meta">${p.days.length} ${p.days.length === 1 ? "dia" : "dias"} • ${p.dumbbellMode === "convencional" ? "Halteres Conv." : "Dumbbell 24kg"}</div>
-              </div>
-              <button class="${p.id === activeProg.id ? "btn-green" : "btn-gold"}" style="font-size:11px;padding:6px 10px" onclick="selectProgram('${p.id}');switchNav('treino');">
-                ${p.id === activeProg.id ? "Abrir Ativo" : "Selecionar"}
-              </button>
-            </div>
-          `).join("");
+        const newId = "prog_" + stamp;
+        db.programs.push({
+          id: newId,
+          name: progName,
+          dumbbellMode: dbMode,
+          days: normalizedDays
+        });
+        db.activeProgramId = newId;
+      }
+
+      if (Array.isArray(parsed.customEx) && parsed.customEx.length) {
+        const existingNames = new Set((db.customEx || []).map(x => x.n.toLowerCase()));
+        parsed.customEx.forEach(item => {
+          if (item.n && !existingNames.has(item.n.toLowerCase())) {
+            db.customEx.push(item);
+          }
+        });
+      }
+
+      day = 0;
+      save();
+      closePasteJsonModal();
+      closeAiWizardModal();
+      closeEvolveModal();
+      renderHub();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderCiclos();
+      switchNav("treino");
+      alert(`Treino "${progName}" importado com sucesso (${normalizedDays.length} dias)!`);
+      return true;
+    }
+
+    function importPastedJsonText() {
+      const txt = document.getElementById("pastedJsonInput")?.value || "";
+      if (!txt.trim()) {
+        alert("Cole o código JSON gerado pela IA antes de importar.");
+        return;
+      }
+      try {
+        processRawAiJsonString(txt, `Treino IA ${db.programs.length + 1}`);
+      } catch (err) {
+        alert("Não foi possível ler o JSON colado. Verifique se copiou desde { até }.");
+      }
+    }
+
+    function getSuggestedNextDayIndex(prog) {
+      if (!prog || !Array.isArray(prog.days) || !prog.days.length) return 0;
+      const lastHist = (db.hist || []).find(h =>
+        (!h.programName || h.programName === prog.name) &&
+        prog.days.some(d => d.t === h.day)
+      );
+      if (!lastHist) return 0;
+      const lastIdx = prog.days.findIndex(d => d.t === lastHist.day);
+      if (lastIdx < 0) return 0;
+      return (lastIdx + 1) % prog.days.length;
+    }
+
+    function openSuggestedWorkout() {
+      const prog = getActiveProgram();
+      if (prog && prog.days.length) {
+        day = getSuggestedNextDayIndex(prog);
+      }
+      switchNav("treino");
+    }
+
+    function renderHub() {
+      const hasName = Boolean(db.authUser && db.authUser.name && db.authUser.name !== "Atleta");
+      const userName = db.authUser?.name || "Atleta";
+      const greet = document.getElementById("hubGreeting");
+      const summary = document.getElementById("hubSummary");
+      const dateLbl = document.getElementById("dashDateLabel");
+      const onboardBox = document.getElementById("firstAccessNameBox");
+
+      if (dateLbl) {
+        const now = new Date();
+        dateLbl.textContent = now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "short" }).toUpperCase();
+      }
+      if (greet) greet.textContent = hasName ? `Olá, ${userName}!` : "Bem-vindo ao Tá Pago!";
+      if (onboardBox) {
+        onboardBox.style.display = (!hasName && !db.authUser?.onboarded) ? "flex" : "none";
+      }
+
+      const activeProg = getActiveProgram();
+      const mainTitleEl = document.getElementById("dashMainTrainTitle");
+      const infoEl = document.getElementById("hubActiveTrainInfo");
+      const badgeEl = document.getElementById("dashNextBadge");
+
+      if (!activeProg || !activeProg.days.length) {
+        if (summary) summary.textContent = "Configure sua primeira ficha para começar.";
+        if (badgeEl) badgeEl.textContent = "🛠️ Começar";
+        if (mainTitleEl) mainTitleEl.textContent = "Montar Meu Treino";
+        if (infoEl) infoEl.textContent = "Toque para criar sua ficha manual, com IA ou modelo pronto";
+      } else {
+        const nextIdx = getSuggestedNextDayIndex(activeProg);
+        const nextDay = activeProg.days[nextIdx] || activeProg.days[0];
+        if (summary) summary.textContent = `Programa ativo: ${activeProg.name} (${db.programs.length} ${db.programs.length === 1 ? "ativo" : "ativos"})`;
+        if (badgeEl) badgeEl.textContent = `⚡ Próximo: Dia ${nextIdx + 1}`;
+        if (mainTitleEl) mainTitleEl.textContent = nextDay.t;
+        if (infoEl) infoEl.textContent = `${nextDay.s} • Toque para iniciar`;
+      }
+
+      // Meta semanal (últimos 7 dias: musculação + atividades) + Anel SVG + Bolinhas dos 7 dias
+      const weekGoal = Number(db.weeklyGoal) || 4;
+      const weekMusc = (db.hist || []).filter(h => isDateInPeriod(h.date, "week"));
+      const weekActs = (db.activities || []).filter(a => isDateInPeriod(a.date, "week"));
+      const weekDoneCount = weekMusc.length + weekActs.length;
+      const pctGoal = Math.min(100, Math.round((weekDoneCount / weekGoal) * 100));
+
+      const goalSub = document.getElementById("dashWeekGoalSub");
+      if (goalSub) goalSub.textContent = `${weekDoneCount} de ${weekGoal} sessões (${weekMusc.length} treino, ${weekActs.length} cardio)`;
+
+      const ringEl = document.getElementById("dashWeekRingSvg");
+      if (ringEl) {
+        const r = 30, circ = 2 * Math.PI * r;
+        const offset = circ - (pctGoal / 100) * circ;
+        ringEl.innerHTML = `
+          <svg viewBox="0 0 74 74" style="width:74px;height:74px;display:block">
+            <circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--bar-track)" stroke-width="7" />
+            <circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--green)" stroke-width="7"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+              stroke-linecap="round" transform="rotate(-90 37 37)" />
+            <text x="37" y="36" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="900">${pctGoal}%</text>
+            <text x="37" y="48" text-anchor="middle" fill="var(--muted)" font-size="8" font-weight="700">${weekDoneCount}/${weekGoal}</text>
+          </svg>`;
+      }
+
+      const streakNow = computeWeeklyStreak();
+      const streakBadgeEl = document.getElementById("dashStreakBadge");
+      if (streakBadgeEl) {
+        streakBadgeEl.innerHTML = `<span class="tag angle">🔥 ${streakNow} ${streakNow === 1 ? "semana seguida" : "semanas seguidas"}</span>`;
+      }
+
+      // Bolinhas e Gráfico de Barras dos últimos 7 dias
+      const dayLetters = ["D", "S", "T", "Q", "Q", "S", "S"];
+      const last7Days = [];
+      const nowDt = new Date();
+      for (let offset = 6; offset >= 0; offset--) {
+        const dObj = new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate() - offset);
+        const brStr = dObj.toLocaleDateString("pt-BR");
+        const mDay = (db.hist || []).filter(h => h.date === brStr);
+        const aDay = (db.activities || []).filter(a => a.date === brStr);
+        const mSets = mDay.reduce((s, x) => s + (Number(x.sets) || 0), 0);
+        const aMin = aDay.reduce((s, x) => s + (Number(x.durMin) || 0), 0);
+        last7Days.push({
+          label: dayLetters[dObj.getDay()],
+          shortDate: brStr.slice(0, 5),
+          isToday: offset === 0,
+          hasMusc: mDay.length > 0,
+          hasAct: aDay.length > 0,
+          score: mSets * 3 + aMin,
+          mSets,
+          aMin: Math.round(aMin)
+        });
+      }
+
+      const dotsEl = document.getElementById("dashWeekDots");
+      if (dotsEl) {
+        dotsEl.innerHTML = last7Days.map(d => {
+          const hit = d.hasMusc || d.hasAct;
+          const icon = (d.hasMusc && d.hasAct) ? "💪🏃" : (d.hasMusc ? "✓" : (d.hasAct ? "🏃" : "·"));
+          return `<div class="w-day ${hit ? "hit" : ""} ${d.isToday ? "today" : ""}">${d.label}<span>${icon}</span></div>`;
+        }).join("");
+      }
+
+      const bar7El = document.getElementById("dash7dBarChart");
+      if (bar7El) {
+        const maxScore = Math.max(30, ...last7Days.map(d => d.score));
+        const W = 320, H = 96, padB = 18, padT = 14;
+        const barW = 24;
+        const step = W / 7;
+        bar7El.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--chart-bg);border-radius:10px;border:1px solid var(--border);display:block">
+            ${last7Days.map((d, idx) => {
+              const cx = idx * step + step / 2;
+              const usableH = H - padB - padT;
+              const hVal = d.score > 0 ? Math.max(8, (d.score / maxScore) * usableH) : 4;
+              const y = H - padB - hVal;
+              const fill = d.hasMusc && d.hasAct ? "var(--gold)" : (d.hasMusc ? "var(--green)" : (d.hasAct ? "var(--blue)" : "var(--bar-track)"));
+              const topTxt = d.mSets > 0 ? `${d.mSets}s` : (d.aMin > 0 ? `${d.aMin}m` : "");
+              return `
+                <rect x="${(cx - barW/2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${hVal.toFixed(1)}" rx="6" fill="${fill}" />
+                ${topTxt ? `<text x="${cx.toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="8.5" font-weight="800">${topTxt}</text>` : ""}
+                <text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="${d.isToday ? "var(--gold)" : "var(--muted)"}" font-size="9" font-weight="700">${d.label}</text>
+              `;
+            }).join("")}
+          </svg>
+          <div class="seg-legend" style="margin-top:6px">
+            <span><i class="dot-ind" style="background:var(--green)"></i>Musculação (séries)</span>
+            <span><i class="dot-ind" style="background:var(--blue)"></i>Cardio (min)</span>
+            <span><i class="dot-ind" style="background:var(--gold)"></i>Ambos</span>
+          </div>`;
+      }
+
+      // KPIs rápidos
+      const weekVol = weekMusc.reduce((s, h) => s + (Number(h.vol) || 0), 0);
+      const weekDist = weekActs.reduce((s, a) => s + (Number(a.distKm) || 0), 0);
+      const streak = computeWeeklyStreak();
+      const kpiEl = document.getElementById("dashKpiGrid");
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="dash-kpi">
+            <div class="k-lbl">Volume (7 dias)</div>
+            <div class="k-val">${weekVol.toLocaleString("pt-BR")} kg</div>
+            <div class="k-sub">${weekMusc.reduce((s,h)=>s+(h.sets||0),0)} séries concluídas</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="k-lbl">Cardio &amp; Sequência</div>
+            <div class="k-val">${weekDist > 0 ? weekDist.toFixed(1) + " km" : streak + (streak === 1 ? " sem 🔥" : " sems 🔥")}</div>
+            <div class="k-sub">${weekDist > 0 ? `Sequência: ${streak} ${streak === 1 ? "sem" : "sems"} 🔥` : `${weekActs.length} atividades na semana`}</div>
+          </div>
+        `;
+      }
+
+      // Último treino
+      const lastWBox = document.getElementById("dashLastWorkoutBox");
+      if (lastWBox) {
+        const lastH = (db.hist || [])[0];
+        const lastA = (db.activities || [])[0];
+        if (lastH) {
+          lastWBox.innerHTML = `
+            <div style="font-size:13px;font-weight:700">${lastH.day}</div>
+            <div class="meta">${lastH.date} • ${lastH.sets} séries • ${lastH.vol} kg${lastH.dur ? ` • ${lastH.dur} min` : ""}</div>
+          `;
+        } else if (lastA) {
+          lastWBox.innerHTML = `
+            <div style="font-size:13px;font-weight:700">${lastA.title} (${lastA.source})</div>
+            <div class="meta">${lastA.date} • ${lastA.distKm > 0 ? lastA.distKm + " km • " : ""}${formatDurationHm(lastA.durMin)}</div>
+          `;
+        } else {
+          lastWBox.innerHTML = `<div class="meta">Nenhum treino concluído ainda. Comece hoje!</div>`;
+        }
+      }
+
+      // Última bioimpedância
+      const lastBBox = document.getElementById("dashLastBodyBox");
+      if (lastBBox) {
+        const latestB = (db.body || [])[0];
+        if (latestB) {
+          lastBBox.innerHTML = `
+            <div style="font-size:13px;font-weight:700">${latestB.weight} kg ${latestB.fat != null ? `• ${latestB.fat}% gordura` : ""}</div>
+            <div class="meta">Registrado em ${latestB.date}${latestB.lean != null ? ` • Massa livre: ${latestB.lean} kg` : ""}</div>
+          `;
+        } else {
+          lastBBox.innerHTML = `<div class="meta">Toque para registrar ou importar sua bioimpedância.</div>`;
         }
       }
     }
@@ -1941,73 +2675,7 @@ ${getJsonSchemaInstructions()}`;
       const reader = new FileReader();
       reader.onload = ev => {
         try {
-          let rawTxt = (ev.target.result || "").trim();
-          rawTxt = rawTxt.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
-          const parsed = JSON.parse(rawTxt);
-          const daysIn = parsed?.customTreinos || parsed?.days || (Array.isArray(parsed) ? parsed : null);
-          if (!Array.isArray(daysIn) || daysIn.length < 1) {
-            alert("O arquivo JSON não contém uma estrutura de dias de treino válida (customTreinos).");
-            return;
-          }
-
-          /* Normaliza os dias para garantir ids únicos e 3 variações em cada exercício */
-          const stamp = Date.now();
-          const normalizedDays = daysIn.map((d, dIdx) => ({
-            t: d.t || `Dia ${dIdx + 1}: Treino`,
-            s: d.s || "Treino IA",
-            base: (d.base || []).map((ex, eIdx) => normalizeImportedExercise(ex, `ia_${stamp}_d${dIdx}_b${eIdx}`)),
-            opt: (d.opt || []).map((ex, eIdx) => normalizeImportedExercise(ex, `ia_${stamp}_d${dIdx}_o${eIdx}`))
-          }));
-
-          const progName = (parsed.programName || parsed.name || file.name.replace(/\.json$/i, "") || `Treino IA ${db.programs.length + 1}`).trim();
-          const dbMode = parsed.dumbbellMode === "convencional" ? "convencional" : "regulavel";
-
-          let replaceExisting = false;
-          if (db.programs.length > 0) {
-            replaceExisting = !confirm(
-              `Deseja ADICIONAR "${progName}" como um novo treino ativo (mantendo os ${db.programs.length} atuais)?
-
-• OK = Adicionar como novo treino ativo
-• Cancelar = Substituir o treino ativo atual`
-            );
-          }
-
-          if (replaceExisting && getActiveProgram()) {
-            const cur = getActiveProgram();
-            cur.name = progName;
-            cur.dumbbellMode = dbMode;
-            cur.days = normalizedDays;
-          } else {
-            const newId = "prog_" + stamp;
-            db.programs.push({
-              id: newId,
-              name: progName,
-              dumbbellMode: dbMode,
-              days: normalizedDays
-            });
-            db.activeProgramId = newId;
-          }
-
-          if (Array.isArray(parsed.customEx) && parsed.customEx.length) {
-            const existingNames = new Set((db.customEx || []).map(x => x.n.toLowerCase()));
-            parsed.customEx.forEach(item => {
-              if (item.n && !existingNames.has(item.n.toLowerCase())) {
-                db.customEx.push(item);
-              }
-            });
-          }
-
-          day = 0;
-          save();
-          closeAiWizardModal();
-          closeEvolveModal();
-          renderHub();
-          renderProgramSwitcher();
-          renderDayTabs();
-          render();
-          renderCiclos();
-          switchNav("treino");
-          alert(`Treino "${progName}" importado com sucesso (${normalizedDays.length} dias)!`);
+          processRawAiJsonString(ev.target.result || "", file.name.replace(/\.json$/i, ""));
         } catch (err) {
           alert("Erro ao ler o JSON da IA. Verifique se o conteúdo do arquivo é um JSON válido.");
         }
@@ -2537,12 +3205,12 @@ ${getJsonSchemaInstructions()}`;
           date: r.date.slice(0, 5)
         }));
         chartEl.innerHTML = `
-          <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;background:#111419;border-radius:10px;border:1px solid #222731;">
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;background:var(--chart-bg);border-radius:10px;border:1px solid var(--border);">
             <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />
             ${pts.map(p => `
               <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#10b981" />
-              <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="#f3f4f6" font-size="9" text-anchor="middle" font-weight="bold">${p.val}kg</text>
-              <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="#9ca3af" font-size="8" text-anchor="middle">${p.date}</text>
+              <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="var(--text)" font-size="9" text-anchor="middle" font-weight="bold">${p.val}kg</text>
+              <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="var(--muted)" font-size="8" text-anchor="middle">${p.date}</text>
             `).join("")}
           </svg>`;
       } else {
@@ -3011,7 +3679,7 @@ ${getJsonSchemaInstructions()}`;
       if (tab === "treino") { renderProgramSwitcher(); renderDayTabs(); render(); }
       if (tab === "ciclos") renderCiclos();
       if (tab === "exercicios") renderExercicios();
-      if (tab === "evolucao") { renderEvolucao(); renderBody(); renderBackupNotice(); }
+      if (tab === "evolucao") { renderEvolucao(); renderBody(); renderActivities(); renderBackupNotice(); }
     }
 
     function setDay(i) {
@@ -3458,53 +4126,393 @@ ${getJsonSchemaInstructions()}`;
       document.getElementById("ciclosList").innerHTML = html;
     }
 
+
+    /* ==========================================================================
+       SELETOR DE PERÍODO (SEMANA, MÊS, ANO, TUDO)
+       ========================================================================== */
+    let evoPeriod = "all";
+    let actPeriod = "all";
+
+    function isDateInPeriod(brDateStr, periodKey) {
+      if (!periodKey || periodKey === "all") return true;
+      const dt = parseBrDate(brDateStr);
+      if (!dt) return true;
+      const now = new Date();
+      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      if (dt.getTime() > todayEnd.getTime()) return true;
+
+      if (periodKey === "day") {
+        const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+        return dt.getTime() >= startOfDay.getTime();
+      }
+      if (periodKey === "week") {
+        const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6, 0, 0, 0, 0);
+        return dt.getTime() >= startOfWeek.getTime();
+      }
+      if (periodKey === "fortnight") {
+        const startOfFortnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 14, 0, 0, 0, 0);
+        return dt.getTime() >= startOfFortnight.getTime();
+      }
+      if (periodKey === "month") {
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29, 0, 0, 0, 0);
+        return dt.getTime() >= startOfMonth.getTime();
+      }
+      if (periodKey === "quarter") {
+        const startOfQuarter = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 89, 0, 0, 0, 0);
+        return dt.getTime() >= startOfQuarter.getTime();
+      }
+      if (periodKey === "semester") {
+        const startOfSemester = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 179, 0, 0, 0, 0);
+        return dt.getTime() >= startOfSemester.getTime();
+      }
+      if (periodKey === "year") {
+        const startOfYear = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
+        return dt.getTime() >= startOfYear.getTime();
+      }
+      return true;
+    }
+
+    function syncPeriodButtons(containerId, activeKey) {
+      const row = document.getElementById(containerId);
+      if (!row) return;
+      row.querySelectorAll(".period-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-p") === activeKey);
+      });
+    }
+
+    function setEvolutionPeriod(p) {
+      evoPeriod = p;
+      syncPeriodButtons("cargasPeriodRow", p);
+      renderEvolucao();
+    }
+
+    function setActivityPeriod(p) {
+      actPeriod = p;
+      syncPeriodButtons("actPeriodRow", p);
+      renderActivities();
+    }
+
+
+    /* ==========================================================================
+       MAPA CORPORAL ESTILIZADO (GRADIENTE AZUL -> VERMELHO ESCURO)
+       ========================================================================== */
+    let selectedBodyMuscle = null;
+    let latestGroupSetsMap = {};
+
+    // Interpolação RGB: 0.0 -> Azul (#2563eb), 0.35 -> Ciano (#0891b2), 0.7 -> Laranja/Âmbar (#d97706), 1.0 -> Vermelho Escuro (#7f1d1d)
+    function getHeatColorBlueToDarkRed(ratio) {
+      if (ratio <= 0) return "var(--bar-track)";
+      const stops = [
+        { t: 0.0,  r: 37,  g: 99,  b: 235 }, // Azul (#2563eb)
+        { t: 0.35, r: 8,   g: 145, b: 178 }, // Azul petróleo / ciano (#0891b2)
+        { t: 0.70, r: 217, g: 119, b: 6   }, // Âmbar / Laranja (#d97706)
+        { t: 1.0,  r: 127, g: 29,  b: 29  }  // Vermelho escuro (#7f1d1d)
+      ];
+      const clamped = Math.max(0, Math.min(1, ratio));
+      let a = stops[0], b = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (clamped >= stops[i].t && clamped <= stops[i + 1].t) {
+          a = stops[i];
+          b = stops[i + 1];
+          break;
+        }
+      }
+      const localT = (b.t - a.t) > 0 ? (clamped - a.t) / (b.t - a.t) : 0;
+      const r = Math.round(a.r + (b.r - a.r) * localT);
+      const g = Math.round(a.g + (b.g - a.g) * localT);
+      const bl = Math.round(a.b + (b.b - a.b) * localT);
+      return `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function selectMuscleDetails(grp) {
+      selectedBodyMuscle = grp;
+      const infoEl = document.getElementById("muscleFocusInfo");
+      if (!infoEl) return;
+      const sets = latestGroupSetsMap[grp] || 0;
+      const maxSets = Math.max(1, ...Object.values(latestGroupSetsMap));
+      const pct = Math.round((sets / maxSets) * 100);
+      const col = getHeatColorBlueToDarkRed(sets > 0 ? sets / maxSets : 0);
+      infoEl.innerHTML = `
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <i class="dot-ind" style="background:${col};width:10px;height:10px"></i>
+          <strong>${grp}</strong>
+        </span>
+        <span class="meta"><b>${sets}</b> séries (${pct}% do pico)</span>
+      `;
+    }
+
+    function renderBodyHeatmap(groupSetsObj, includeTodayChecks = false) {
+      const container = document.getElementById("bodyHeatmapContainer");
+      if (!container) return;
+
+      const sex = getUserSex();
+      const isFemale = sex === "F";
+      const sexBtn = document.getElementById("heatmapSexBtn");
+      if (sexBtn) sexBtn.textContent = isFemale ? "♀ Mulher" : "♂ Homem";
+
+      const groups = ["Peito", "Costas", "Ombros", "Pernas", "Braços", "Core"];
+      const counts = {};
+      groups.forEach(g => { counts[g] = Number(groupSetsObj[g]) || 0; });
+
+      if (includeTodayChecks) {
+        const tr = getTreinos();
+        if (tr.length && tr[day]) {
+          [...tr[day].base, ...tr[day].opt, ...getDayExtras()].forEach(ex => {
+            const totalSets = getTotalSets(ex);
+            let doneCount = 0;
+            for (let s = 0; s < totalSets; s++) {
+              if (db.s[ex.id + "_" + s]?.d) doneCount++;
+            }
+            if (doneCount > 0) {
+              const idx = db.alt[ex.id] ?? (db.cyc - 1);
+              const exName = (ex.a[idx] || ex.a[0])?.n || "";
+              const g = getExerciseGroup(exName);
+              if (g && counts[g] !== undefined) counts[g] += doneCount;
+            }
+          });
+        }
+      }
+
+      latestGroupSetsMap = counts;
+      const maxVal = Math.max(0, ...Object.values(counts));
+      const colorFor = (g) => {
+        if (maxVal <= 0 || counts[g] <= 0) return "transparent";
+        return getHeatColorBlueToDarkRed(counts[g] / maxVal);
+      };
+      const opFor = (g) => (maxVal > 0 && counts[g] > 0) ? 0.58 : 0;
+
+      const imgSrc = isFemale ? "silhueta feminina.png" : "silhueta masculina.png";
+      const imgAlt = isFemale ? "Silhueta anatômica feminina (frente e costas)" : "Silhueta anatômica masculina (frente e costas)";
+
+      const tintShapes = isFemale
+        ? `
+          <!-- Ombros (Frente & Costas) -->
+          <ellipse class="zone-tint" cx="195" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <ellipse class="zone-tint" cx="385" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <ellipse class="zone-tint" cx="630" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <ellipse class="zone-tint" cx="820" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+
+          <!-- Peito (Frente) -->
+          <ellipse class="zone-tint" cx="255" cy="305" rx="32" ry="36" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
+          <ellipse class="zone-tint" cx="325" cy="305" rx="32" ry="36" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
+
+          <!-- Core / Abdômen (Frente & Lombar) -->
+          <rect class="zone-tint" x="255" y="345" width="70" height="115" rx="22" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+          <rect class="zone-tint" x="690" y="365" width="70" height="85" rx="18" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+
+          <!-- Costas (Dorsais & Trapézio - Costas) -->
+          <path class="zone-tint" d="M665 185 L785 185 L765 365 L685 365 Z" fill="${colorFor("Costas")}" opacity="${opFor("Costas")}" />
+
+          <!-- Braços (Bíceps / Tríceps - Frente & Costas) -->
+          <path class="zone-tint" d="M168 265 L198 265 L176 410 L146 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M412 265 L382 265 L404 410 L434 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M603 265 L633 265 L611 410 L581 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M847 265 L817 265 L839 410 L869 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+
+          <!-- Pernas (Glúteos, Coxas & Panturrilhas - Frente & Costas) -->
+          <rect class="zone-tint" x="235" y="510" width="52" height="185" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="293" y="510" width="52" height="185" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="243" y="725" width="40" height="150" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="297" y="725" width="40" height="150" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+
+          <ellipse class="zone-tint" cx="688" cy="495" rx="42" ry="44" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <ellipse class="zone-tint" cx="762" cy="495" rx="42" ry="44" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="670" y="535" width="48" height="165" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="732" y="535" width="48" height="165" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="676" y="725" width="38" height="150" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="736" y="725" width="38" height="150" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+        `
+        : `
+          <!-- Ombros (Frente & Costas) -->
+          <ellipse class="zone-tint" cx="180" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <ellipse class="zone-tint" cx="400" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <ellipse class="zone-tint" cx="615" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <ellipse class="zone-tint" cx="835" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+
+          <!-- Peito (Frente) -->
+          <path class="zone-tint" d="M220 232 L288 235 L288 320 L222 315 Z" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
+          <path class="zone-tint" d="M360 232 L292 235 L292 320 L358 315 Z" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
+
+          <!-- Core / Abdômen (Frente & Lombar) -->
+          <rect class="zone-tint" x="246" y="325" width="88" height="145" rx="22" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+          <rect class="zone-tint" x="682" y="365" width="86" height="85" rx="18" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+
+          <!-- Costas (Dorsais & Trapézio - Costas) -->
+          <path class="zone-tint" d="M655 180 L795 180 L772 365 L678 365 Z" fill="${colorFor("Costas")}" opacity="${opFor("Costas")}" />
+
+          <!-- Braços (Bíceps / Tríceps - Frente & Costas) -->
+          <path class="zone-tint" d="M150 262 L185 262 L162 420 L128 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M430 262 L395 262 L418 420 L452 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M585 262 L620 262 L597 420 L563 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M865 262 L830 262 L853 420 L887 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+
+          <!-- Pernas (Glúteos, Coxas & Panturrilhas - Frente & Costas) -->
+          <rect class="zone-tint" x="228" y="510" width="56" height="190" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="296" y="510" width="56" height="190" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="236" y="725" width="42" height="155" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="302" y="725" width="42" height="155" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+
+          <ellipse class="zone-tint" cx="684" cy="495" rx="44" ry="42" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <ellipse class="zone-tint" cx="766" cy="495" rx="44" ry="42" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="664" y="535" width="52" height="170" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="734" y="535" width="52" height="170" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="672" y="725" width="40" height="155" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <rect class="zone-tint" x="738" y="725" width="40" height="155" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+        `;
+
+      const hitAreas = `
+        <rect class="hit-area" x="215" y="220" width="150" height="105" onclick="selectMuscleDetails('Peito')" />
+        <rect class="hit-area" x="645" y="175" width="160" height="190" onclick="selectMuscleDetails('Costas')" />
+        <rect class="hit-area" x="140" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="355" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="575" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="790" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="240" y="325" width="100" height="150" onclick="selectMuscleDetails('Core')" />
+        <rect class="hit-area" x="120" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="385" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="555" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="820" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="220" y="505" width="140" height="390" onclick="selectMuscleDetails('Pernas')" />
+        <rect class="hit-area" x="655" y="455" width="145" height="440" onclick="selectMuscleDetails('Pernas')" />
+      `;
+
+      const quickPills = groups.map(g => {
+        const c = getHeatColorBlueToDarkRed(maxVal > 0 && counts[g] > 0 ? counts[g] / maxVal : 0);
+        return `<button class="zone-pill" onclick="selectMuscleDetails('${g}')"><i class="dot-ind" style="background:${c};width:9px;height:9px"></i>${g}: <b>${counts[g]}</b></button>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="body-img-grid">
+          <div class="body-canvas-stage">
+            <img class="base-sil" src="${imgSrc}" alt="${imgAlt}" />
+            <svg class="heat-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+              ${tintShapes}
+            </svg>
+            <svg class="hit-zones" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+              ${hitAreas}
+            </svg>
+          </div>
+          <div class="zone-quick-pills">${quickPills}</div>
+        </div>`;
+
+      if (selectedBodyMuscle) {
+        selectMuscleDetails(selectedBodyMuscle);
+      } else {
+        const topEntry = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        const infoEl = document.getElementById("muscleFocusInfo");
+        if (infoEl) {
+          if (topEntry && topEntry[1] > 0) {
+            infoEl.innerHTML = `<span>🏆 Mais trabalhado: <strong>${topEntry[0]}</strong> (${topEntry[1]} séries)</span><span class="meta">Toque no corpo</span>`;
+          } else {
+            infoEl.innerHTML = `<span class="meta">Sem séries registradas neste período</span>`;
+          }
+        }
+      }
+    }
+
     function renderEvolucao() {
-      const totalTreinos = db.hist.length;
-      const totalSeries = db.hist.reduce((acc, h) => acc + (h.sets || 0), 0);
-      const totalVol = db.hist.reduce((acc, h) => acc + (h.vol || 0), 0);
+      syncPeriodButtons("cargasPeriodRow", evoPeriod);
+      const filteredHist = (db.hist || []).filter(h => isDateInPeriod(h.date, evoPeriod));
+      const totalTreinos = filteredHist.length;
+      const totalSeries = filteredHist.reduce((acc, h) => acc + (h.sets || 0), 0);
+      const totalVol = filteredHist.reduce((acc, h) => acc + (h.vol || 0), 0);
 
       const weekStreak = computeWeeklyStreak();
       document.getElementById("statsGrid").innerHTML = `
-        <div class="stat-card"><div class="meta">TREINOS CONCLUÍDOS</div><div class="stat-val">${totalTreinos}</div></div>
+        <div class="stat-card"><div class="meta">TREINOS NO PERÍODO</div><div class="stat-val">${totalTreinos}</div></div>
         <div class="stat-card"><div class="meta">SEQUÊNCIA SEMANAL</div><div class="stat-val">${weekStreak} ${weekStreak === 1 ? "sem" : "sems"} 🔥</div></div>
         <div class="stat-card"><div class="meta">SÉRIES TOTAIS</div><div class="stat-val">${totalSeries}</div></div>
         <div class="stat-card"><div class="meta">VOLUME ACUMULADO</div><div class="stat-val">${totalVol.toLocaleString("pt-BR")} kg</div></div>
       `;
 
       const prs = {};
-      db.hist.forEach(h => {
+      filteredHist.forEach(h => {
         (h.items || []).forEach(it => {
           if (!prs[it.name] || it.maxW > prs[it.name]) prs[it.name] = it.maxW;
         });
       });
 
+      // Gráfico de barras por grupo muscular no período
+      const groupSets = {};
+      const prHistorySeries = {};
+      [...filteredHist].reverse().forEach(h => {
+        (h.items || []).forEach(it => {
+          const g = getExerciseGroup(it.name) || "Outros";
+          groupSets[g] = (groupSets[g] || 0) + (Number(it.sets) || 0);
+          if (!prHistorySeries[it.name]) prHistorySeries[it.name] = [];
+          prHistorySeries[it.name].push(Number(it.maxW) || 0);
+        });
+      });
+
+      renderBodyHeatmap(groupSets, evoPeriod === "day");
+      const mDistBox = document.getElementById("muscleDistBox");
+      const mDistChart = document.getElementById("muscleDistChart");
+      const gEntries = Object.entries(groupSets).sort((a, b) => b[1] - a[1]);
+      if (mDistBox && mDistChart) {
+        if (gEntries.length) {
+          mDistBox.style.display = "block";
+          const maxGSets = Math.max(1, ...gEntries.map(x => x[1]));
+          const gColors = { "Peito": "#2563eb", "Costas": "#059669", "Ombros": "#d97706", "Pernas": "#7c3aed", "Braços": "#db2777", "Core": "#0891b2", "Outros": "#64748b" };
+          mDistChart.innerHTML = gEntries.map(([grp, cnt]) => {
+            const pct = Math.round((cnt / maxGSets) * 100);
+            const col = gColors[grp] || "var(--gold)";
+            return `
+              <div class="hbar-row">
+                <div class="hbar-top"><span>${grp}</span><span class="meta">${cnt} séries</span></div>
+                <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${col}"></div></div>
+              </div>`;
+          }).join("");
+        } else {
+          mDistBox.style.display = "none";
+        }
+      }
+
+      const buildSparkline = (arr) => {
+        if (!arr || arr.length < 2) return "";
+        const min = Math.min(...arr), max = Math.max(...arr), span = (max - min) || 1;
+        const w = 54, h = 18, pad = 2;
+        const pts = arr.map((v, i) => {
+          const x = pad + (i / (arr.length - 1)) * (w - pad * 2);
+          const y = (h - pad) - ((v - min) / span) * (h - pad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        return `<svg viewBox="0 0 ${w} ${h}" style="width:54px;height:18px;vertical-align:middle;margin-right:6px"><polyline fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" points="${pts}" /></svg>`;
+      };
+
       const prKeys = Object.keys(prs);
       document.getElementById("prsList").innerHTML = prKeys.length
         ? prKeys.map(k => {
-            const escK = k.replace(/'/g, "\'");
+            const escK = k.replace(/'/g, "\\'");
             const eq = getExerciseEquip(k);
             const isMax = Number(prs[k]) === 24 && (!eq || eq === "Halteres & Banco") && getActiveDumbbellMode() === "regulavel";
-            return `<div class="top" style="padding:7px 0;border-bottom:1px solid #222731;font-size:13px;cursor:pointer" onclick="openExHistory('${escK}')">
-              <span>${k} <span class="meta">📈</span></span>
-              <strong style="color:${isMax ? '#fca5a5' : 'var(--gold)'}">${prs[k]} kg ${isMax ? '🔥' : ''}</strong>
+            const spark = buildSparkline(prHistorySeries[k]);
+            return `<div class="top" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer" onclick="openExHistory('${escK}')">
+              <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${k}</span>
+              <span style="display:inline-flex;align-items:center;flex-shrink:0">
+                ${spark}
+                <strong style="color:${isMax ? 'var(--danger)' : 'var(--gold)'}">${prs[k]} kg ${isMax ? '🔥' : ''}</strong>
+              </span>
             </div>`;
           }).join("")
-        : `<div class="meta">Conclua seu primeiro treino para registrar seus recordes.</div>`;
+        : `<div class="meta">Nenhum treino registrado neste período.</div>`;
 
-      document.getElementById("histList").innerHTML = db.hist.length
-        ? db.hist.map((h, idx) => `
+      document.getElementById("histList").innerHTML = filteredHist.length
+        ? filteredHist.map(h => {
+            const realIdx = db.hist.indexOf(h);
+            return `
           <div class="hist-item">
             <div class="top">
               <strong style="font-size:13px">${h.day}${h.programName ? ` <span class="meta">(${h.programName})</span>` : ""}</strong>
               <div class="hist-actions">
-                <button onclick="editHistoryItem(${idx})">Editar</button>
-                <button class="btn-danger" onclick="deleteHistoryItem(${idx})">Excluir</button>
+                <button onclick="editHistoryItem(${realIdx})">Editar</button>
+                <button class="btn-danger" onclick="deleteHistoryItem(${realIdx})">Excluir</button>
               </div>
             </div>
             <div class="meta" style="margin-top:4px">${h.date} • Ciclo ${h.cycle}${h.dur ? ` • ${h.dur} min` : ""} • ${h.sets} séries • ${h.vol} kg</div>
             ${h.note ? `<div class="note-tag">📝 ${h.note}</div>` : ""}
-          </div>`).join("")
-        : `<div class="meta" style="margin-top:6px">Nenhuma sessão concluída ainda.</div>`;
+          </div>`;
+          }).join("")
+        : `<div class="meta" style="margin-top:6px">Nenhuma sessão concluída neste período.</div>`;
     }
 
     let currentMetric = "weight";
@@ -3743,66 +4751,248 @@ ${getJsonSchemaInstructions()}`;
 
     function setMetric(m) {
       currentMetric = m;
-      ["weight", "fat", "lean", "muscleMass", "sub", "visceral", "imc"].forEach(k => {
+      ["weight", "fat", "muscleMass", "sub", "waterPct", "visceral", "imc"].forEach(k => {
         const el = document.getElementById("m_" + k);
         if (el) el.classList.toggle("active", k === m);
       });
       renderBodyChart();
     }
 
+    let bioPeriod = "all";
+
+    function setBioPeriod(p) {
+      bioPeriod = p;
+      syncPeriodButtons("bioPeriodRow", p);
+      renderBody();
+    }
+
+    function openBodyRefModal() {
+      const m = document.getElementById("bodyRefModal");
+      if (m) m.classList.add("open");
+    }
+    function closeBodyRefModal() {
+      const m = document.getElementById("bodyRefModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function getBodyMetricStatus(key, val, sex = "M", heightCm = 0) {
+      if (val == null || isNaN(Number(val))) return null;
+      const v = Number(val);
+      const isF = sex === "F";
+      const hM = Number(heightCm) > 100 ? Number(heightCm) / 100 : 0;
+
+      if (key === "weight") {
+        if (hM > 0) {
+          const minW = 18.5 * hM * hM;
+          const maxW = 24.9 * hM * hM;
+          const highW = 29.9 * hM * hM;
+          if (v < minW) return { label: "Abaixo", cls: "st-low" };
+          if (v <= maxW) return { label: "Padrão", cls: "st-ok" };
+          if (v <= highW) return { label: "Alto", cls: "st-warn" };
+          return { label: "Muito alto", cls: "st-high" };
+        }
+        return { label: "Registrado", cls: "st-ok" };
+      }
+
+      if (key === "imc") {
+        if (v < 18.5) return { label: "Abaixo do peso", cls: "st-low" };
+        if (v < 25.0) return { label: "Normal", cls: "st-ok" };
+        if (v < 30.0) return { label: "Sobrepeso", cls: "st-warn" };
+        return { label: "Obesidade", cls: "st-high" };
+      }
+
+      if (key === "fat") {
+        if (isF) {
+          if (v < 14) return { label: "Baixo", cls: "st-low" };
+          if (v <= 24) return { label: "Padrão", cls: "st-ok" };
+          if (v <= 31) return { label: "Alto", cls: "st-warn" };
+          return { label: "Muito alto", cls: "st-high" };
+        } else {
+          if (v < 6) return { label: "Baixo", cls: "st-low" };
+          if (v <= 17) return { label: "Padrão", cls: "st-ok" };
+          if (v <= 24) return { label: "Alto", cls: "st-warn" };
+          return { label: "Muito alto", cls: "st-high" };
+        }
+      }
+
+      if (key === "lean") {
+        if (v <= 0) return null;
+        return { label: "Massa magra", cls: "st-ok" };
+      }
+
+      if (key === "muscleMass") {
+        if (isF) {
+          if (v < 36) return { label: "Baixo", cls: "st-low" };
+          if (v <= 48) return { label: "Padrão", cls: "st-ok" };
+          return { label: "Excelente", cls: "st-ok" };
+        } else {
+          if (v < 48) return { label: "Baixo", cls: "st-low" };
+          if (v <= 63) return { label: "Padrão", cls: "st-ok" };
+          return { label: "Excelente", cls: "st-ok" };
+        }
+      }
+
+      if (key === "muscleRate") {
+        if (isF) {
+          if (v < 62) return { label: "Baixo", cls: "st-low" };
+          if (v <= 72) return { label: "Padrão", cls: "st-ok" };
+          return { label: "Excelente", cls: "st-ok" };
+        } else {
+          if (v < 68) return { label: "Baixo", cls: "st-low" };
+          if (v <= 79) return { label: "Padrão", cls: "st-ok" };
+          return { label: "Excelente", cls: "st-ok" };
+        }
+      }
+
+      if (key === "sub") {
+        if (isF) {
+          if (v < 16) return { label: "Baixo", cls: "st-low" };
+          if (v <= 26) return { label: "Padrão", cls: "st-ok" };
+          if (v <= 32) return { label: "Alto", cls: "st-warn" };
+          return { label: "Muito alto", cls: "st-high" };
+        } else {
+          if (v < 8) return { label: "Baixo", cls: "st-low" };
+          if (v <= 16) return { label: "Padrão", cls: "st-ok" };
+          if (v <= 22) return { label: "Alto", cls: "st-warn" };
+          return { label: "Muito alto", cls: "st-high" };
+        }
+      }
+
+      if (key === "visceral") {
+        if (v < 10) return { label: "Padrão", cls: "st-ok" };
+        if (v <= 14) return { label: "Alto risco", cls: "st-warn" };
+        return { label: "Muito alto", cls: "st-high" };
+      }
+
+      if (key === "waterPct") {
+        if (isF) {
+          if (v < 45) return { label: "Baixo", cls: "st-low" };
+          if (v <= 60) return { label: "Hidratado", cls: "st-ok" };
+          return { label: "Alto", cls: "st-warn" };
+        } else {
+          if (v < 50) return { label: "Baixo", cls: "st-low" };
+          if (v <= 65) return { label: "Hidratado", cls: "st-ok" };
+          return { label: "Alto", cls: "st-warn" };
+        }
+      }
+
+      if (key === "bodyAge") {
+        const refAge = db.authUser?.age || 40;
+        if (v <= refAge) return { label: "Ideal", cls: "st-ok" };
+        if (v <= refAge + 6) return { label: "Alto", cls: "st-warn" };
+        return { label: "Elevado", cls: "st-high" };
+      }
+
+      return null;
+    }
+
+    function renderStatusBadge(key, val, sex, heightCm) {
+      const st = getBodyMetricStatus(key, val, sex, heightCm);
+      if (!st) return "";
+      return `<div class="m-status ${st.cls}">${st.label}</div>`;
+    }
+
     function renderBody() {
+      syncPeriodButtons("bioPeriodRow", bioPeriod);
       const dateInput = document.getElementById("inData");
-      if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+      if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
       if (db.height) document.getElementById("inAltura").value = db.height;
       if (db.goals.weight) document.getElementById("gWeight").value = db.goals.weight;
       if (db.goals.fat) document.getElementById("gFat").value = db.goals.fat;
       if (db.goals.lean) document.getElementById("gLean").value = db.goals.lean;
 
-      const latest = db.body[0], prev = db.body[1];
+      const allBody = db.body || [];
+      const filteredBody = allBody.filter(b => isDateInPeriod(b.date, bioPeriod));
+
+      // Mais recente do período (ou geral se vazio no recorte) e medição inicial do período para comparar o intervalo
+      const latest = filteredBody[0] || allBody[0];
+      const prev = filteredBody[1] || allBody[1];
+      const oldestInPeriod = filteredBody.length > 1 ? filteredBody[filteredBody.length - 1] : null;
+
       const wDiffPrev = (latest && prev && latest.weight != null && prev.weight != null)
         ? Number((latest.weight - prev.weight).toFixed(1)) : null;
+      const wDiffPeriod = (latest && oldestInPeriod && latest.weight != null && oldestInPeriod.weight != null && oldestInPeriod.id !== prev?.id)
+        ? Number((latest.weight - oldestInPeriod.weight).toFixed(1)) : null;
+
+      const fatDiffPeriod = (latest && oldestInPeriod && latest.fat != null && oldestInPeriod.fat != null)
+        ? Number((latest.fat - oldestInPeriod.fat).toFixed(1)) : null;
+      const leanDiffPeriod = (latest && oldestInPeriod && latest.lean != null && oldestInPeriod.lean != null)
+        ? Number((latest.lean - oldestInPeriod.lean).toFixed(1)) : null;
+      const subDiffPeriod = (latest && oldestInPeriod && latest.sub != null && oldestInPeriod.sub != null)
+        ? Number((latest.sub - oldestInPeriod.sub).toFixed(1)) : null;
+
+      const sexNow = getUserSex();
+      const hNow = Number(db.height) || 0;
 
       document.getElementById("bodyCards").innerHTML = latest ? `
         <div class="fd-hero" style="grid-column:span 2;margin-bottom:2px">
           <div>
-            <div class="meta">ÚLTIMA MEDIÇÃO • ${latest.date}</div>
+            <div class="meta">ÚLTIMA MEDIÇÃO • ${latest.date} (${filteredBody.length} no período)</div>
             <div class="fd-hero-weight">${latest.weight} <span>kg</span></div>
+            ${renderStatusBadge("weight", latest.weight, sexNow, hNow)}
           </div>
           <div style="text-align:right">
-            <div class="meta">IMC: <strong style="color:var(--text)">${latest.imc ?? "—"}</strong></div>
-            <div class="meta" style="margin-top:3px">Gordura: <strong style="color:var(--gold)">${latest.fat != null ? latest.fat + "%" : "—"}</strong></div>
+            <div class="meta">IMC: <strong style="color:var(--text)">${latest.imc ?? "—"}</strong> ${latest.imc != null ? renderStatusBadge("imc", latest.imc, sexNow, hNow) : ""}</div>
+            <div class="meta" style="margin-top:3px">Gordura: <strong style="color:var(--gold)">${latest.fat != null ? latest.fat + "%" : "—"}</strong> ${latest.fat != null ? renderStatusBadge("fat", latest.fat, sexNow, hNow) : ""}</div>
             ${wDiffPrev != null ? `<div class="delta">${wDiffPrev === 0 ? "Igual à anterior" : `${wDiffPrev > 0 ? "+" : ""}${wDiffPrev} kg vs anterior`}</div>` : ""}
+            ${wDiffPeriod != null ? `<div class="delta total">${wDiffPeriod === 0 ? "0 kg no período" : `${wDiffPeriod > 0 ? "+" : ""}${wDiffPeriod} kg no período (${oldestInPeriod.date})`}</div>` : ""}
           </div>
+        </div>
+        ${latest.fat != null ? (() => {
+          const fatPct = Math.max(2, Math.min(70, Number(latest.fat)));
+          const leanPct = Number((100 - fatPct).toFixed(1));
+          return `
+          <div style="grid-column:span 2;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:2px">
+            <div class="top"><span class="meta">PROPORÇÃO CORPORAL ATUAL</span><span class="meta">${leanPct}% Magra / ${fatPct}% Gordura</span></div>
+            <div class="seg-bar">
+              <div style="width:${leanPct}%;background:var(--green)"></div>
+              <div style="width:${fatPct}%;background:var(--gold)"></div>
+            </div>
+            <div class="seg-legend">
+              <span><i class="dot-ind" style="background:var(--green)"></i>Massa Livre (${latest.lean != null ? latest.lean + " kg" : leanPct + "%"})</span>
+              <span><i class="dot-ind" style="background:var(--gold)"></i>Gordura (${fatPct}%)</span>
+            </div>
+          </div>`;
+        })() : ""}
+        <div style="grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 4px;padding:0 2px">
+          <span class="meta">AVALIAÇÃO DE REFERÊNCIA</span>
+          <button type="button" class="wake-pill" style="padding:3px 8px;font-size:11px" onclick="openBodyRefModal()" title="Consultar escalas, referências e ressalvas de bioimpedância">ℹ️ Escalas &amp; Avisos</button>
         </div>
         <div class="fd-grid-3" style="grid-column:span 2;margin-bottom:2px">
           <div class="fd-mini">
-            <div class="m-lbl">Massa Livre</div>
-            <div class="m-val">${latest.lean != null ? latest.lean + " kg" : "—"}</div>
-            <div class="m-sub">${prev?.lean != null && latest.lean != null ? `${(latest.lean - prev.lean) >= 0 ? "+" : ""}${(latest.lean - prev.lean).toFixed(1)}kg` : "Sem gordura"}</div>
-          </div>
-          <div class="fd-mini">
             <div class="m-lbl">Massa Muscular</div>
             <div class="m-val">${latest.muscleMass != null ? latest.muscleMass + " kg" : "—"}</div>
+            ${renderStatusBadge("muscleMass", latest.muscleMass, sexNow, hNow)}
             <div class="m-sub">${latest.muscleRate != null ? `Taxa ${latest.muscleRate}%` : "Músculo"}</div>
           </div>
           <div class="fd-mini">
             <div class="m-lbl">Gord. Subcutânea</div>
             <div class="m-val">${latest.sub != null ? latest.sub + "%" : "—"}</div>
-            <div class="m-sub">${prev?.sub != null && latest.sub != null ? `${(latest.sub - prev.sub) >= 0 ? "+" : ""}${(latest.sub - prev.sub).toFixed(1)}%` : "Subcutânea"}</div>
+            ${renderStatusBadge("sub", latest.sub, sexNow, hNow)}
+            <div class="m-sub">${subDiffPeriod != null ? `${subDiffPeriod >= 0 ? "+" : ""}${subDiffPeriod}% período` : "Subcutânea"}</div>
           </div>
           <div class="fd-mini">
-            <div class="m-lbl">Gord. Visceral</div>
+            <div class="m-lbl">Gordura Visceral</div>
             <div class="m-val">${latest.visceral ?? "—"}</div>
+            ${renderStatusBadge("visceral", latest.visceral, sexNow, hNow)}
             <div class="m-sub">Índice visceral</div>
           </div>
           <div class="fd-mini">
             <div class="m-lbl">Água Corporal</div>
             <div class="m-val">${latest.waterPct != null ? latest.waterPct + "%" : "—"}</div>
+            ${renderStatusBadge("waterPct", latest.waterPct, sexNow, hNow)}
             <div class="m-sub">Hidratação</div>
+          </div>
+          <div class="fd-mini">
+            <div class="m-lbl">Gordura (%)</div>
+            <div class="m-val">${latest.fat != null ? latest.fat + "%" : "—"}</div>
+            ${renderStatusBadge("fat", latest.fat, sexNow, hNow)}
+            <div class="m-sub">${fatDiffPeriod != null ? `${fatDiffPeriod >= 0 ? "+" : ""}${fatDiffPeriod}% período` : "BF%"}</div>
           </div>
           <div class="fd-mini">
             <div class="m-lbl">Idade / TMB</div>
             <div class="m-val">${latest.bodyAge != null ? latest.bodyAge + "a" : "—"}</div>
+            ${renderStatusBadge("bodyAge", latest.bodyAge, sexNow, hNow)}
             <div class="m-sub">${latest.bmr != null ? latest.bmr + " kcal" : "Metabolismo"}</div>
           </div>
         </div>
@@ -3825,8 +5015,8 @@ ${getJsonSchemaInstructions()}`;
       }
       document.getElementById("goalProgress").innerHTML = gHtml;
 
-      renderBodyChart();
-      document.getElementById("bodyHistList").innerHTML = db.body.length ? db.body.map(b => `
+      renderBodyChart(filteredBody);
+      document.getElementById("bodyHistList").innerHTML = filteredBody.length ? filteredBody.map(b => `
         <div class="hist-item">
           <div class="top">
             <strong style="font-size:13px">${b.date} • ${b.weight} kg</strong>
@@ -3843,15 +5033,16 @@ ${getJsonSchemaInstructions()}`;
             ${b.bodyAge != null ? `<span class="body-pill">Idade Corp.: <strong>${b.bodyAge}</strong></span>` : ""}
             ${b.bmr != null ? `<span class="body-pill">TMB: <strong>${b.bmr} kcal</strong></span>` : ""}
           </div>
-        </div>`).join("") : `<div class="meta" style="margin-top:6px">Nenhuma medição registrada ainda.</div>`;
+        </div>`).join("") : `<div class="meta" style="margin-top:6px">Nenhuma medição registrada neste período.</div>`;
     }
 
-    function renderBodyChart() {
+    function renderBodyChart(sourceList = null) {
       const box = document.getElementById("chartBox");
-      const series = [...db.body].reverse().filter(item => item[currentMetric] != null);
+      const baseArr = Array.isArray(sourceList) ? sourceList : (db.body || []).filter(b => isDateInPeriod(b.date, bioPeriod));
+      const series = [...baseArr].reverse().filter(item => item[currentMetric] != null);
       if (series.length < 2) {
         box.style.display = series.length === 1 ? "block" : "none";
-        document.getElementById("bodyChart").innerHTML = `<div class="meta">Adicione pelo menos 2 medições para visualizar a linha de tendência.</div>`;
+        document.getElementById("bodyChart").innerHTML = `<div class="meta">Adicione pelo menos 2 medições no período para visualizar a linha de tendência.</div>`;
         return;
       }
       box.style.display = "block";
@@ -3866,6 +5057,9 @@ ${getJsonSchemaInstructions()}`;
         val: s[currentMetric], date: s.date.slice(0, 5)
       }));
 
+      const deltaTotal = Number((series[series.length - 1][currentMetric] - series[0][currentMetric]).toFixed(1));
+      const deltaBadge = `<div class="meta" style="margin-bottom:6px">Variação no período: <strong style="color:${deltaTotal <= 0 ? 'var(--green)' : 'var(--gold)'}">${deltaTotal > 0 ? "+" : ""}${deltaTotal}</strong> (${series[0].date.slice(0,5)} → ${series[series.length - 1].date.slice(0,5)})</div>`;
+
       let goalLine = "";
       if (goalVal != null) {
         const gy = (h - padY) - ((Number(goalVal) - min) / span) * (h - padY * 2);
@@ -3876,13 +5070,14 @@ ${getJsonSchemaInstructions()}`;
       }
 
       document.getElementById("bodyChart").innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;background:#111419;border-radius:10px;border:1px solid #222731;">
+        ${deltaBadge}
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;background:var(--chart-bg);border-radius:10px;border:1px solid var(--border);">
           ${goalLine}
           <polyline fill="none" stroke="#e5a93c" stroke-width="2.5" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />
           ${pts.map(p => `
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#e5a93c" />
-            <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="#f3f4f6" font-size="9" text-anchor="middle" font-weight="bold">${p.val}</text>
-            <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="#9ca3af" font-size="8" text-anchor="middle">${p.date}</text>
+            <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="var(--text)" font-size="9" text-anchor="middle" font-weight="bold">${p.val}</text>
+            <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="var(--muted)" font-size="8" text-anchor="middle">${p.date}</text>
           `).join("")}
         </svg>`;
     }
@@ -4376,7 +5571,9 @@ ${getJsonSchemaInstructions()}`;
 
     function renderActivities() {
       const all = db.activities || [];
+      syncPeriodButtons("actPeriodRow", actPeriod);
       const filtered = all.filter(a => {
+        if (!isDateInPeriod(a.date, actPeriod)) return false;
         if (actFilter === "Todos") return true;
         if (actFilter === "Outros") return !["Corrida", "Ciclismo", "Caminhada", "Natação"].includes(a.type);
         return a.type === actFilter;
@@ -4399,6 +5596,37 @@ ${getJsonSchemaInstructions()}`;
 
       const countLbl = document.getElementById("actCountLabel");
       if (countLbl) countLbl.textContent = `${filtered.length} ${filtered.length === 1 ? "registro" : "registros"}`;
+
+      const sportChartBox = document.getElementById("actSportChartBox");
+      const sportChartEl = document.getElementById("actSportChart");
+      if (sportChartBox && sportChartEl) {
+        const bySport = {};
+        filtered.forEach(a => {
+          const sp = a.type || "Outros";
+          if (!bySport[sp]) bySport[sp] = { dur: 0, dist: 0, count: 0 };
+          bySport[sp].dur += Number(a.durMin) || 0;
+          bySport[sp].dist += Number(a.distKm) || 0;
+          bySport[sp].count += 1;
+        });
+        const spEntries = Object.entries(bySport).sort((a, b) => b[1].dur - a[1].dur);
+        if (spEntries.length) {
+          sportChartBox.style.display = "block";
+          const maxDur = Math.max(1, ...spEntries.map(x => x[1].dur));
+          const spColors = { "Corrida": "#059669", "Ciclismo": "#2563eb", "Caminhada": "#0891b2", "Natação": "#0284c7", "Funcional / HIIT": "#d97706", "Outros": "#64748b" };
+          sportChartEl.innerHTML = spEntries.map(([sp, info]) => {
+            const pct = Math.round((info.dur / maxDur) * 100);
+            const col = spColors[sp] || "var(--blue)";
+            const detail = `${formatDurationHm(info.dur)}${info.dist > 0 ? ` • ${info.dist.toFixed(1)} km` : ""} (${info.count}x)`;
+            return `
+              <div class="hbar-row">
+                <div class="hbar-top"><span>${sp}</span><span class="meta">${detail}</span></div>
+                <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${col}"></div></div>
+              </div>`;
+          }).join("");
+        } else {
+          sportChartBox.style.display = "none";
+        }
+      }
 
       const listEl = document.getElementById("actHistList");
       if (!listEl) return;
@@ -4474,7 +5702,8 @@ ${getJsonSchemaInstructions()}`;
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
     }
-    checkAuthGate();
+    applyAppTheme();
+    restoreFromIndexedDBIfNeeded();
     updateSessionClock();
     renderHub();
     renderProgramSwitcher();
