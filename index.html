@@ -551,34 +551,37 @@
 
     /* AJUSTES RESPONSIVOS PARA TELAS DE CELULAR (MOBILE FIRST) */
     @media (max-width: 640px) {
-      body { padding-bottom: 118px; }
-      header { padding: 8px 10px; gap: 6px; }
+      body { padding-bottom: 112px; font-size: 13px; }
+      header { padding: 7px 10px; gap: 6px; }
       .brand { gap: 7px; min-width: 0; }
-      .brand-icon { width: 30px; height: 30px; font-size: 12px; flex-shrink: 0; }
-      .brand h1 { font-size: 13px; }
-      .brand p { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 115px; }
+      .brand-icon { width: 28px; height: 28px; font-size: 11px; flex-shrink: 0; }
+      .brand h1 { font-size: 13px; white-space: nowrap; }
+      .brand p { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 105px; }
       .header-actions { gap: 4px; flex-shrink: 0; }
-      .session-pill, .wake-pill { padding: 4px 6px; font-size: 10px; }
+      .session-pill, .wake-pill { padding: 4px 6px; font-size: 10px; white-space: nowrap; }
 
       .wrap { padding: 10px 10px; }
-      .box { padding: 11px; border-radius: 12px; margin-bottom: 10px; }
+      .box { padding: 10px 11px; border-radius: 12px; margin-bottom: 10px; }
+      .sub-tab { font-size: 11px; padding: 8px 4px; white-space: nowrap; }
       .tabs { gap: 5px; margin-bottom: 10px; }
-      .tab { flex: 1 0 68px; padding: 8px 4px; border-radius: 10px; }
+      .tab { flex: 1 0 68px; padding: 7px 4px; border-radius: 10px; }
       .tab strong { font-size: 11px; }
       .tab span { font-size: 9.5px; }
       .tab small { font-size: 8px; }
 
       .form-grid { grid-template-columns: 1fr; gap: 8px; }
       .stat-grid { gap: 6px; }
-      .stat-card { padding: 10px; }
-      .stat-val { font-size: 16px; }
+      .stat-card { padding: 9px 10px; }
+      .stat-val { font-size: 15px; }
 
-      .fd-hero { padding: 11px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .fd-hero { padding: 10px 11px; flex-direction: column; align-items: flex-start; gap: 6px; }
       .fd-hero > div[style*="text-align:right"] { text-align: left !important; width: 100%; }
-      .fd-hero-weight { font-size: 24px; }
+      .fd-hero-weight { font-size: 22px; }
       .fd-grid-3 { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .fd-mini { padding: 8px; }
+      .fd-mini { padding: 8px 9px; }
+      .fd-mini .m-lbl { font-size: 10px; }
       .fd-mini .m-val { font-size: 13px; }
+      .m-status { font-size: 10px; }
 
       .period-row { gap: 4px; }
       .period-btn { padding: 4px 8px; font-size: 10px; }
@@ -587,8 +590,8 @@
       .set select, .set input { font-size: 12px; padding: 6px 4px; }
       .act-metrics { grid-template-columns: repeat(2, 1fr); }
       .bottom-nav { padding: 5px 2px; }
-      .nav-item { font-size: 9px; padding: 6px 1px; }
-      .nav-item span:first-child { font-size: 14px; }
+      .nav-item { font-size: 9.5px; padding: 6px 1px; white-space: nowrap; }
+      .nav-item span:first-child { font-size: 13px; }
     }
 
   </style>
@@ -905,14 +908,11 @@
 
       <div id="evoCargas">
         <div class="period-row" id="cargasPeriodRow">
-          <span class="meta">📅 Período:</span>
-          <button class="period-btn" data-p="day" onclick="setEvolutionPeriod('day')">Dia</button>
-          <button class="period-btn" data-p="week" onclick="setEvolutionPeriod('week')">Semana</button>
-          <button class="period-btn" data-p="fortnight" onclick="setEvolutionPeriod('fortnight')">Quinzena</button>
-          <button class="period-btn" data-p="month" onclick="setEvolutionPeriod('month')">Mês</button>
-          <button class="period-btn" data-p="quarter" onclick="setEvolutionPeriod('quarter')">Trimestre</button>
-          <button class="period-btn" data-p="semester" onclick="setEvolutionPeriod('semester')">Semestre</button>
-          <button class="period-btn" data-p="year" onclick="setEvolutionPeriod('year')">Ano</button>
+          <span class="meta">Período:</span>
+          <button class="period-btn" data-p="week" onclick="setEvolutionPeriod('week')">7d</button>
+          <button class="period-btn" data-p="month" onclick="setEvolutionPeriod('month')">30d</button>
+          <button class="period-btn" data-p="quarter" onclick="setEvolutionPeriod('quarter')">90d</button>
+          <button class="period-btn" data-p="year" onclick="setEvolutionPeriod('year')">1a</button>
           <button class="period-btn active" data-p="all" onclick="setEvolutionPeriod('all')">Tudo</button>
         </div>
         <div class="stat-grid" id="statsGrid"></div>
@@ -920,7 +920,7 @@
           <div class="top">
             <div>
               <strong style="font-size:15px;display:block">Mapa Muscular do Período</strong>
-              <div class="meta" id="bodyHeatmapSub">Azul = menor estímulo • Vermelho escuro = mais trabalhado</div>
+              <div class="meta" id="bodyHeatmapSub">Menor para maior volume de séries</div>
             </div>
             <button style="font-size:11px;padding:4px 9px" id="heatmapSexBtn" onclick="toggleBodySex()">♂ Homem</button>
           </div>
@@ -1017,14 +1017,11 @@
         </div>
 
         <div class="period-row" id="actPeriodRow">
-          <span class="meta">📅 Período:</span>
-          <button class="period-btn" data-p="day" onclick="setActivityPeriod('day')">Dia</button>
-          <button class="period-btn" data-p="week" onclick="setActivityPeriod('week')">Semana</button>
-          <button class="period-btn" data-p="fortnight" onclick="setActivityPeriod('fortnight')">Quinzena</button>
-          <button class="period-btn" data-p="month" onclick="setActivityPeriod('month')">Mês</button>
-          <button class="period-btn" data-p="quarter" onclick="setActivityPeriod('quarter')">Trimestre</button>
-          <button class="period-btn" data-p="semester" onclick="setActivityPeriod('semester')">Semestre</button>
-          <button class="period-btn" data-p="year" onclick="setActivityPeriod('year')">Ano</button>
+          <span class="meta">Período:</span>
+          <button class="period-btn" data-p="week" onclick="setActivityPeriod('week')">7d</button>
+          <button class="period-btn" data-p="month" onclick="setActivityPeriod('month')">30d</button>
+          <button class="period-btn" data-p="quarter" onclick="setActivityPeriod('quarter')">90d</button>
+          <button class="period-btn" data-p="year" onclick="setActivityPeriod('year')">1a</button>
           <button class="period-btn active" data-p="all" onclick="setActivityPeriod('all')">Tudo</button>
         </div>
         <div class="stat-grid" id="actStatsGrid"></div>
@@ -1093,14 +1090,11 @@
         </div>
 
         <div class="period-row" id="bioPeriodRow">
-          <span class="meta">📅 Período:</span>
-          <button class="period-btn" data-p="day" onclick="setBioPeriod('day')">Dia</button>
-          <button class="period-btn" data-p="week" onclick="setBioPeriod('week')">Semana</button>
-          <button class="period-btn" data-p="fortnight" onclick="setBioPeriod('fortnight')">Quinzena</button>
-          <button class="period-btn" data-p="month" onclick="setBioPeriod('month')">Mês</button>
-          <button class="period-btn" data-p="quarter" onclick="setBioPeriod('quarter')">Trimestre</button>
-          <button class="period-btn" data-p="semester" onclick="setBioPeriod('semester')">Semestre</button>
-          <button class="period-btn" data-p="year" onclick="setBioPeriod('year')">Ano</button>
+          <span class="meta">Período:</span>
+          <button class="period-btn" data-p="week" onclick="setBioPeriod('week')">7d</button>
+          <button class="period-btn" data-p="month" onclick="setBioPeriod('month')">30d</button>
+          <button class="period-btn" data-p="quarter" onclick="setBioPeriod('quarter')">90d</button>
+          <button class="period-btn" data-p="year" onclick="setBioPeriod('year')">1a</button>
           <button class="period-btn active" data-p="all" onclick="setBioPeriod('all')">Tudo</button>
         </div>
 
@@ -5025,13 +5019,13 @@ ${getJsonSchemaInstructions()}`;
             <div class="m-lbl">Gordura Visceral</div>
             <div class="m-val">${latest.visceral ?? "—"}</div>
             ${renderStatusBadge("visceral", latest.visceral, sexNow, hNow)}
-            <div class="m-sub">Índice visceral</div>
+            
           </div>
           <div class="fd-mini">
             <div class="m-lbl">Água Corporal</div>
             <div class="m-val">${latest.waterPct != null ? latest.waterPct + "%" : "—"}</div>
             ${renderStatusBadge("waterPct", latest.waterPct, sexNow, hNow)}
-            <div class="m-sub">Hidratação</div>
+            
           </div>
           <div class="fd-mini">
             <div class="m-lbl">Gordura (%)</div>
