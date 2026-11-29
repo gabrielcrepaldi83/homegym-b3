@@ -4384,7 +4384,14 @@ ${getJsonSchemaInstructions()}`;
       container.innerHTML = `
         <div class="body-img-grid">
           <div class="body-canvas-stage">
-            <img class="base-sil" src="${imgSrc}" alt="${imgAlt}" />
+            <img class="base-sil" src="${imgSrc}" alt="${imgAlt}" onerror="this.style.display='none';const fb=this.parentElement.querySelector('.sil-fallback');if(fb)fb.style.display='block';" />
+
+            <svg class="sil-fallback" viewBox="0 0 1000 1000" style="display:none;width:100%;height:auto;background:#ffffff">
+              <rect x="0" y="0" width="1000" height="1000" fill="#ffffff" />
+              <text x="500" y="470" text-anchor="middle" fill="#334155" font-size="26" font-weight="700">Imagem não encontrada no diretório</text>
+              <text x="500" y="510" text-anchor="middle" fill="#64748b" font-size="20">Verifique se "${imgSrc}" está na mesma pasta do index.html</text>
+              <text x="500" y="545" text-anchor="middle" fill="#64748b" font-size="18">(no GitHub Pages, o nome do arquivo deve ser exatamente igual)</text>
+            </svg>
             <svg class="heat-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
               ${tintShapes}
             </svg>
