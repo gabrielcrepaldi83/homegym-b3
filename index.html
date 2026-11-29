@@ -253,6 +253,30 @@
     .fd-mini .m-val { font-size: 14px; font-weight: 800; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
     .fd-mini .m-sub { font-size: 10px; color: var(--green); font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+
+    /* ATIVIDADES / MULTI-ESPORTE (GARMIN, SAMSUNG, APPLE) */
+    .act-card {
+      background: #111419; border: 1px solid #222731; border-radius: 12px;
+      padding: 12px; margin-top: 8px;
+    }
+    .act-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .act-m {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 8px;
+    }
+    .act-m .lbl { font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .act-m .val { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .src-badge {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700;
+      background: var(--elev); border: 1px solid var(--border); color: var(--muted);
+    }
+    .src-badge.garmin { color: #60a5fa; border-color: rgba(96,165,250,.4); background: rgba(96,165,250,.12); }
+    .src-badge.samsung { color: #34d399; border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.12); }
+    .src-badge.apple { color: #f87171; border-color: rgba(248,113,113,.4); background: rgba(248,113,113,.12); }
+    .src-badge.manual { color: var(--gold); border-color: rgba(229,169,60,.4); background: var(--gold-bg); }
+
     /* HUB / TELA INICIAL */
     .hub-hero {
       background: linear-gradient(145deg, #1a202a 0%, #12151b 100%);
@@ -403,6 +427,17 @@
         <span style="color:var(--gold);font-weight:800;font-size:16px">+</span>
       </button>
       <input type="file" id="impAiJsonFile" accept=".json,application/json" style="display:none" onchange="importAiWorkoutJson(event)" />
+
+      <button class="hub-card" onclick="switchNav('evolucao');switchEvoTab('atividades');">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="hub-icon" style="border-color:rgba(96,165,250,.45)">🏃</div>
+          <div>
+            <strong style="font-size:15px;display:block;color:var(--text)">Atividades (Garmin • Samsung • Apple)</strong>
+            <span class="meta" id="hubActivitiesInfo">Importar corrida, bike, natação e outras atividades</span>
+          </div>
+        </div>
+        <span style="color:var(--blue);font-weight:800;font-size:16px">→</span>
+      </button>
 
       <button class="hub-card evo" onclick="openEvolveModal()">
         <div style="display:flex;align-items:center;gap:12px">
@@ -614,9 +649,10 @@
 
     <!-- ABA 4: EVOLUÇÃO -->
     <div id="viewEvolucao" style="display:none">
-      <div class="sub-tabs">
-        <button class="sub-tab active" id="subCargas" onclick="switchEvoTab('cargas')">🏋️ Cargas &amp; Treinos</button>
-        <button class="sub-tab" id="subCorpo" onclick="switchEvoTab('corpo')">⚖️ Composição Corporal</button>
+      <div class="sub-tabs" style="grid-template-columns:repeat(3,1fr)">
+        <button class="sub-tab active" id="subCargas" onclick="switchEvoTab('cargas')">🏋️ Musculação</button>
+        <button class="sub-tab" id="subAtividades" onclick="switchEvoTab('atividades')">🏃 Atividades</button>
+        <button class="sub-tab" id="subCorpo" onclick="switchEvoTab('corpo')">⚖️ Bioimpedância</button>
       </div>
 
       <div id="evoCargas">
@@ -630,6 +666,78 @@
           <strong style="font-size:15px;display:block">Histórico de Sessões</strong>
           <div class="meta" style="margin-bottom:4px">Toque em Editar para ajustar data/duração/nota ou Excluir</div>
           <div id="histList"></div>
+        </div>
+      </div>
+
+
+      <div id="evoAtividades" style="display:none">
+        <div class="box">
+          <div class="top">
+            <div>
+              <strong style="font-size:15px;display:block">Atividades &amp; Cardio Consolidado</strong>
+              <div class="meta">Importe de Garmin Connect, Samsung Health e Apple Saúde ou registre manualmente</div>
+            </div>
+            <button class="btn-gold" style="font-size:11px;padding:6px 10px" onclick="toggleManualActForm()">+ Manual</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px">
+            <button class="btn-blue" style="padding:11px;font-size:13px" onclick="document.getElementById('multiActFile').click()">
+              ⌚ Importar Atividades (Garmin / Samsung / Apple)
+            </button>
+            <input type="file" id="multiActFile" accept=".csv,.gpx,.tcx,.xml,.txt" multiple style="display:none" onchange="importMultiPlatformActivities(event)" />
+          </div>
+          <div class="meta" style="margin-top:7px;line-height:1.4">
+            Formatos aceitos: <b>.csv</b> (Samsung Health / Garmin Connect), <b>.gpx</b> e <b>.tcx</b> (Garmin / Apple Rotas) e <b>.xml</b> (export.xml do Apple Saúde).
+          </div>
+
+          <!-- Formulário rápido para lançamento manual de atividade -->
+          <div id="manualActForm" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+            <div class="form-grid">
+              <div class="field">
+                <label>Modalidade</label>
+                <select id="maType" onchange="updateManualActLabels()">
+                  <option value="Corrida">🏃 Corrida</option>
+                  <option value="Ciclismo">🚴 Ciclismo / Bike</option>
+                  <option value="Caminhada">🚶 Caminhada</option>
+                  <option value="Natação">🏊 Natação</option>
+                  <option value="Funcional / HIIT">⚡ Funcional / HIIT</option>
+                  <option value="Outro">🏅 Outra Atividade</option>
+                </select>
+              </div>
+              <div class="field"><label>Data</label><input type="date" id="maDate" /></div>
+              <div class="field"><label id="maDistLabel">Distância (km)</label><input type="number" step="0.01" id="maDist" placeholder="Ex: 5.2" /></div>
+              <div class="field"><label>Duração (min)</label><input type="number" step="1" id="maDur" placeholder="Ex: 32" /></div>
+              <div class="field"><label>FC Média (bpm)</label><input type="number" step="1" id="maHrAvg" placeholder="Ex: 148" /></div>
+              <div class="field"><label>FC Máxima (bpm)</label><input type="number" step="1" id="maHrMax" placeholder="Ex: 172" /></div>
+              <div class="field"><label>Calorias (kcal)</label><input type="number" step="1" id="maCal" placeholder="Ex: 380" /></div>
+              <div class="field"><label>Elevação / Ganho (m)</label><input type="number" step="1" id="maElev" placeholder="Ex: 65" /></div>
+              <div class="field"><label>Cadência / RPM (opc.)</label><input type="number" step="1" id="maCad" placeholder="Ex: 168 spm ou 85 rpm" /></div>
+              <div class="field"><label>Potência Média (W - opc.)</label><input type="number" step="1" id="maPower" placeholder="Ex: 195" /></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn-finish" style="margin-top:0;padding:10px;font-size:13px" onclick="saveManualActivity()">Salvar Atividade</button>
+              <button style="padding:10px" onclick="toggleManualActForm(false)">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="actFilterChips">
+          <button class="chip active" onclick="setActFilter('Todos', this)">Todas</button>
+          <button class="chip" onclick="setActFilter('Corrida', this)">🏃 Corrida</button>
+          <button class="chip" onclick="setActFilter('Ciclismo', this)">🚴 Bike</button>
+          <button class="chip" onclick="setActFilter('Caminhada', this)">🚶 Caminhada</button>
+          <button class="chip" onclick="setActFilter('Natação', this)">🏊 Natação</button>
+          <button class="chip" onclick="setActFilter('Outros', this)">🏅 Outros</button>
+        </div>
+
+        <div class="stat-grid" id="actStatsGrid"></div>
+
+        <div class="box">
+          <div class="top">
+            <strong style="font-size:15px;display:block">Histórico de Atividades</strong>
+            <span class="meta" id="actCountLabel">0 registros</span>
+          </div>
+          <div id="actHistList"></div>
         </div>
       </div>
 
@@ -1487,12 +1595,13 @@
       programs: [],
       activeProgramId: null,
       cyc: 1, alt: {}, s: {}, lastPerf: {}, extraSets: {}, rests: {}, videos: {},
-      customEx: [], dayExtras: {}, hist: [], body: [], height: 0,
+      customEx: [], dayExtras: {}, hist: [], activities: [], body: [], height: 0,
       notes: {}, goals: {}, lastBackup: 0, sessStart: 0, sessElapsed: 0, sessRunning: false
     };
 
     if (!db.rests) db.rests = {};
     if (!db.hist) db.hist = [];
+    if (!Array.isArray(db.activities)) db.activities = [];
     if (!db.body) db.body = [];
     if (!db.notes) db.notes = {};
     if (!db.goals) db.goals = {};
@@ -1687,6 +1796,13 @@
       const activeProg = getActiveProgram();
 
       if (countEl) countEl.textContent = `${totalProgs} ${totalProgs === 1 ? "programa ativo" : "programas ativos"}`;
+      const actInfoEl = document.getElementById("hubActivitiesInfo");
+      if (actInfoEl) {
+        const totActs = (db.activities || []).length;
+        actInfoEl.textContent = totActs > 0
+          ? `${totActs} ${totActs === 1 ? "atividade importada" : "atividades importadas"} (Garmin, Samsung, Apple)`
+          : "Importar corrida, bike, natação e outras atividades";
+      }
 
       if (totalProgs === 0) {
         if (summary) summary.textContent = "Você ainda não tem um treino configurado. Escolha abaixo como deseja começar.";
@@ -1946,8 +2062,15 @@ ${getJsonSchemaInstructions()}`;
         });
       });
 
+      const recentActs = (db.activities || []).filter(a => {
+        const dt = parseBrDate(a.date);
+        return dt ? dt.getTime() >= cutoff : true;
+      });
+      const cardioSummary = recentActs.length
+        ? `${recentActs.length} atividades aeróbicas/esportivas (${recentActs.reduce((s,a)=>s+(Number(a.distKm)||0),0).toFixed(1)} km totais, ${Math.round(recentActs.reduce((s,a)=>s+(Number(a.durMin)||0),0))} min)`
+        : "Nenhuma atividade aeróbica importada no período";
       const notesRecent = recent.filter(h => h.note).slice(0, 8).map(h => `${h.date} (${h.day}): ${h.note}`);
-      return { totalSessions, totalSets, totalVol, exStats, notesRecent };
+      return { totalSessions, totalSets, totalVol, exStats, notesRecent, cardioSummary };
     }
 
     function openEvolveModal() {
@@ -2017,6 +2140,9 @@ ${progSummary}
 - Volume acumulado: ${stats.totalVol} kg
 Desempenho por exercício:
 ${perfLines}
+
+Atividades aeróbicas/complementares (Garmin/Samsung/Apple) nas últimas 12 semanas:
+- ${stats.cardioSummary}
 
 Observações das sessões recentes:
 ${notesText}
@@ -3385,9 +3511,12 @@ ${getJsonSchemaInstructions()}`;
 
     function switchEvoTab(sub) {
       document.getElementById("evoCargas").style.display = sub === "cargas" ? "block" : "none";
+      document.getElementById("evoAtividades").style.display = sub === "atividades" ? "block" : "none";
       document.getElementById("evoCorpo").style.display = sub === "corpo" ? "block" : "none";
       document.getElementById("subCargas").classList.toggle("active", sub === "cargas");
+      document.getElementById("subAtividades").classList.toggle("active", sub === "atividades");
       document.getElementById("subCorpo").classList.toggle("active", sub === "corpo");
+      if (sub === "atividades") renderActivities();
       if (sub === "corpo") renderBody();
     }
 
@@ -3756,6 +3885,590 @@ ${getJsonSchemaInstructions()}`;
             <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="#9ca3af" font-size="8" text-anchor="middle">${p.date}</text>
           `).join("")}
         </svg>`;
+    }
+
+
+    /* ==========================================================================
+       ATIVIDADES MULTI-ESPORTE (GARMIN CONNECT, SAMSUNG HEALTH, APPLE SAÚDE)
+       ========================================================================== */
+    let actFilter = "Todos";
+
+    function toggleManualActForm(force) {
+      const el = document.getElementById("manualActForm");
+      if (!el) return;
+      const show = typeof force === "boolean" ? force : (el.style.display === "none");
+      el.style.display = show ? "block" : "none";
+      if (show) {
+        const dIn = document.getElementById("maDate");
+        if (dIn && !dIn.value) dIn.value = new Date().toISOString().slice(0, 10);
+        updateManualActLabels();
+      }
+    }
+
+    function updateManualActLabels() {
+      const t = document.getElementById("maType")?.value || "Corrida";
+      const lbl = document.getElementById("maDistLabel");
+      if (lbl) lbl.textContent = t === "Natação" ? "Distância (metros)" : "Distância (km)";
+    }
+
+    function normalizeSportCategory(rawType) {
+      const s = String(rawType || "").toLowerCase();
+      if (/run|corrida|treadmill|esteira|trail|jog/.test(s)) return "Corrida";
+      if (/cycl|bike|biking|ciclismo|pedal|mtb|spinning|indoor_cycling|11007/.test(s)) return "Ciclismo";
+      if (/walk|caminhada|hiking|trilha|1001/.test(s)) return "Caminhada";
+      if (/swim|nata[çc][ãa]o|pool|open_water|14001/.test(s)) return "Natação";
+      if (/hiit|functional|funcional|cross|elliptical|el[íi]ptico|rowing|remo|yoga|pilates|tennis|soccer|futebol/.test(s)) return "Funcional / HIIT";
+      return "Outros";
+    }
+
+    function formatPaceMinKm(durMin, distKm) {
+      if (!durMin || !distKm || distKm <= 0) return null;
+      const pace = durMin / distKm;
+      if (!isFinite(pace) || pace <= 0 || pace > 60) return null;
+      const mins = Math.floor(pace);
+      const secs = Math.round((pace - mins) * 60);
+      return `${mins}:${String(secs === 60 ? 59 : secs).padStart(2, "0")} /km`;
+    }
+
+    function formatSwimPace100m(durMin, distMeters) {
+      if (!durMin || !distMeters || distMeters <= 0) return null;
+      const pace100 = durMin / (distMeters / 100);
+      if (!isFinite(pace100) || pace100 <= 0) return null;
+      const mins = Math.floor(pace100);
+      const secs = Math.round((pace100 - mins) * 60);
+      return `${mins}:${String(secs === 60 ? 59 : secs).padStart(2, "0")} /100m`;
+    }
+
+    function formatDurationHm(durMin) {
+      const tot = Math.round(Number(durMin) || 0);
+      if (tot < 60) return `${tot} min`;
+      const h = Math.floor(tot / 60);
+      const m = tot % 60;
+      return `${h}h ${String(m).padStart(2, "0")}m`;
+    }
+
+    function parseDurationToMinutes(val) {
+      if (val == null) return 0;
+      const str = String(val).trim();
+      if (!str) return 0;
+      // HH:MM:SS ou MM:SS
+      if (str.includes(":")) {
+        const parts = str.split(":").map(x => parseFloat(x.replace(",", ".")) || 0);
+        if (parts.length === 3) return parts[0] * 60 + parts[1] + parts[2] / 60;
+        if (parts.length === 2) return parts[0] + parts[1] / 60;
+      }
+      const num = parseFloat(str.replace(",", "."));
+      if (isNaN(num)) return 0;
+      // Samsung Health duration geralmente vem em milissegundos se > 10000
+      if (num > 10000) return num / 60000;
+      return num;
+    }
+
+    function parseAnyDateToIso(val) {
+      if (!val) return new Date().toISOString().slice(0, 10);
+      const s = String(val).trim();
+      // Epoch ms
+      if (/^\d{12,13}$/.test(s)) {
+        const dt = new Date(Number(s));
+        if (!isNaN(dt.getTime())) return dt.toISOString().slice(0, 10);
+      }
+      // YYYY-MM-DD
+      const isoM = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (isoM) return `${isoM[1]}-${isoM[2]}-${isoM[3]}`;
+      // DD/MM/YYYY
+      const brM = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (brM) return `${brM[3]}-${brM[2].padStart(2, "0")}-${brM[1].padStart(2, "0")}`;
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function addActivityIfUnique(actObj) {
+      const iso = actObj.iso || new Date().toISOString().slice(0, 10);
+      const [y, m, d] = iso.split("-");
+      const cleanAct = {
+        id: Date.now() + Math.floor(Math.random() * 100000),
+        iso,
+        date: `${d}/${m}/${y}`,
+        type: normalizeSportCategory(actObj.type),
+        title: (actObj.title || actObj.type || "Atividade").trim(),
+        source: actObj.source || "Manual",
+        durMin: Number((Number(actObj.durMin) || 0).toFixed(1)),
+        distKm: Number((Number(actObj.distKm) || 0).toFixed(2)),
+        distMeters: Number((Number(actObj.distMeters) || ((Number(actObj.distKm) || 0) * 1000)).toFixed(0)),
+        cal: actObj.cal != null && actObj.cal > 0 ? Math.round(actObj.cal) : null,
+        hrAvg: actObj.hrAvg != null && actObj.hrAvg > 0 ? Math.round(actObj.hrAvg) : null,
+        hrMax: actObj.hrMax != null && actObj.hrMax > 0 ? Math.round(actObj.hrMax) : null,
+        elev: actObj.elev != null && actObj.elev > 0 ? Math.round(actObj.elev) : null,
+        cadence: actObj.cadence != null && actObj.cadence > 0 ? Math.round(actObj.cadence) : null,
+        power: actObj.power != null && actObj.power > 0 ? Math.round(actObj.power) : null
+      };
+
+      // Evita duplicar se já existe atividade na mesma data, mesma categoria e duração/distância muito próximas
+      const isDup = db.activities.some(a =>
+        a.iso === cleanAct.iso &&
+        a.type === cleanAct.type &&
+        Math.abs((Number(a.durMin) || 0) - cleanAct.durMin) < 1.5 &&
+        Math.abs((Number(a.distKm) || 0) - cleanAct.distKm) < 0.15
+      );
+      if (isDup) return false;
+      db.activities.unshift(cleanAct);
+      return true;
+    }
+
+    function saveManualActivity() {
+      const type = document.getElementById("maType").value;
+      const iso = document.getElementById("maDate").value || new Date().toISOString().slice(0, 10);
+      const rawDist = parseFloat(document.getElementById("maDist").value) || 0;
+      const durMin = parseFloat(document.getElementById("maDur").value) || 0;
+      const hrAvg = parseFloat(document.getElementById("maHrAvg").value) || null;
+      const hrMax = parseFloat(document.getElementById("maHrMax").value) || null;
+      const cal = parseFloat(document.getElementById("maCal").value) || null;
+      const elev = parseFloat(document.getElementById("maElev").value) || null;
+      const cadence = parseFloat(document.getElementById("maCad").value) || null;
+      const power = parseFloat(document.getElementById("maPower").value) || null;
+
+      if (durMin <= 0 && rawDist <= 0) {
+        alert("Informe pelo menos a duração ou a distância da atividade.");
+        return;
+      }
+
+      const isSwim = type === "Natação";
+      const distKm = isSwim ? (rawDist / 1000) : rawDist;
+      const distMeters = isSwim ? rawDist : (rawDist * 1000);
+
+      addActivityIfUnique({
+        iso, type, title: type, source: "Manual",
+        durMin, distKm, distMeters, cal, hrAvg, hrMax, elev, cadence, power
+      });
+
+      db.activities.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
+      save();
+      ["maDist", "maDur", "maHrAvg", "maHrMax", "maCal", "maElev", "maCad", "maPower"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      toggleManualActForm(false);
+      renderActivities();
+      renderHub();
+    }
+
+    function deleteActivityEntry(id) {
+      if (!confirm("Excluir esta atividade do histórico?")) return;
+      db.activities = db.activities.filter(x => x.id !== id);
+      save();
+      renderActivities();
+      renderHub();
+    }
+
+    function setActFilter(f, btnEl) {
+      actFilter = f;
+      document.querySelectorAll("#actFilterChips .chip").forEach(c => c.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderActivities();
+    }
+
+    function splitCsvLine(line, sep) {
+      const res = [];
+      let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; continue; }
+        if (ch === sep && !inQ) { res.push(cur.trim()); cur = ""; continue; }
+        cur += ch;
+      }
+      res.push(cur.trim());
+      return res;
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function parseGpxText(xmlText, fileName) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const trks = Array.from(doc.querySelectorAll("trk"));
+      let added = 0;
+      const items = trks.length ? trks : [doc];
+      items.forEach(trk => {
+        const nameEl = trk.querySelector("name");
+        const typeEl = trk.querySelector("type");
+        const pts = Array.from(trk.querySelectorAll("trkpt"));
+        if (!pts.length) return;
+        let distKm = 0, elev = 0, hrSum = 0, hrCnt = 0, hrMax = 0, cadSum = 0, cadCnt = 0;
+        let prevLat = null, prevLon = null, prevEle = null, firstTime = null, lastTime = null;
+
+        pts.forEach(pt => {
+          const lat = parseFloat(pt.getAttribute("lat"));
+          const lon = parseFloat(pt.getAttribute("lon"));
+          if (!isNaN(lat) && !isNaN(lon)) {
+            if (prevLat !== null) distKm += haversineKm(prevLat, prevLon, lat, lon);
+            prevLat = lat; prevLon = lon;
+          }
+          const eleEl = pt.querySelector("ele");
+          if (eleEl) {
+            const eVal = parseFloat(eleEl.textContent);
+            if (!isNaN(eVal)) {
+              if (prevEle !== null && eVal > prevEle) elev += (eVal - prevEle);
+              prevEle = eVal;
+            }
+          }
+          const tEl = pt.querySelector("time");
+          if (tEl && tEl.textContent) {
+            const ms = Date.parse(tEl.textContent);
+            if (!isNaN(ms)) {
+              if (firstTime === null) firstTime = ms;
+              lastTime = ms;
+            }
+          }
+          const hrEl = pt.querySelector("hr, gpxtpx\\:hr");
+          if (hrEl) {
+            const hVal = parseFloat(hrEl.textContent);
+            if (!isNaN(hVal) && hVal > 30) { hrSum += hVal; hrCnt++; if (hVal > hrMax) hrMax = hVal; }
+          }
+          const cadEl = pt.querySelector("cad, gpxtpx\\:cad");
+          if (cadEl) {
+            const cVal = parseFloat(cadEl.textContent);
+            if (!isNaN(cVal) && cVal > 0) { cadSum += cVal; cadCnt++; }
+          }
+        });
+
+        const durMin = (firstTime && lastTime && lastTime > firstTime) ? (lastTime - firstTime) / 60000 : 0;
+        const iso = firstTime ? new Date(firstTime).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+        const rawTitle = (nameEl?.textContent || typeEl?.textContent || fileName.replace(/\.gpx$/i, "")).trim();
+        const isApple = /apple|health|workout/i.test(xmlText.slice(0, 400) + fileName);
+        if (addActivityIfUnique({
+          iso,
+          type: rawTitle,
+          title: rawTitle,
+          source: isApple ? "Apple Saúde" : "Garmin",
+          durMin,
+          distKm,
+          elev,
+          hrAvg: hrCnt ? hrSum / hrCnt : null,
+          hrMax: hrMax || null,
+          cadence: cadCnt ? cadSum / cadCnt : null
+        })) added++;
+      });
+      return added;
+    }
+
+    function parseTcxText(xmlText, fileName) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const acts = Array.from(doc.querySelectorAll("Activity"));
+      let added = 0;
+      acts.forEach(act => {
+        const sport = act.getAttribute("Sport") || fileName;
+        const idEl = act.querySelector("Id");
+        const iso = parseAnyDateToIso(idEl?.textContent || "");
+        const laps = Array.from(act.querySelectorAll("Lap"));
+        let totSec = 0, totMeters = 0, totCal = 0, hrSum = 0, hrCnt = 0, hrMax = 0, powSum = 0, powCnt = 0;
+        laps.forEach(lap => {
+          totSec += parseFloat(lap.querySelector("TotalTimeSeconds")?.textContent || 0) || 0;
+          totMeters += parseFloat(lap.querySelector("DistanceMeters")?.textContent || 0) || 0;
+          totCal += parseFloat(lap.querySelector("Calories")?.textContent || 0) || 0;
+          const avgHr = parseFloat(lap.querySelector("AverageHeartRateBpm > Value")?.textContent || 0);
+          if (avgHr > 0) { hrSum += avgHr; hrCnt++; }
+          const maxHr = parseFloat(lap.querySelector("MaximumHeartRateBpm > Value")?.textContent || 0);
+          if (maxHr > hrMax) hrMax = maxHr;
+          const watts = parseFloat(lap.querySelector("AvgWatts, ns3\\:AvgWatts")?.textContent || 0);
+          if (watts > 0) { powSum += watts; powCnt++; }
+        });
+        if (addActivityIfUnique({
+          iso,
+          type: sport,
+          title: sport,
+          source: "Garmin",
+          durMin: totSec / 60,
+          distKm: totMeters / 1000,
+          distMeters: totMeters,
+          cal: totCal || null,
+          hrAvg: hrCnt ? hrSum / hrCnt : null,
+          hrMax: hrMax || null,
+          power: powCnt ? powSum / powCnt : null
+        })) added++;
+      });
+      return added;
+    }
+
+    function parseAppleHealthXmlText(xmlText) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const workouts = Array.from(doc.querySelectorAll("Workout"));
+      let added = 0;
+      workouts.forEach(w => {
+        const rawType = (w.getAttribute("workoutActivityType") || "").replace("HKWorkoutActivityType", "");
+        const start = w.getAttribute("startDate") || "";
+        const iso = parseAnyDateToIso(start);
+        const dur = parseFloat(w.getAttribute("duration") || 0) || 0;
+        const durUnit = (w.getAttribute("durationUnit") || "min").toLowerCase();
+        const durMin = durUnit.startsWith("s") ? dur / 60 : (durUnit.startsWith("h") ? dur * 60 : dur);
+
+        let dist = parseFloat(w.getAttribute("totalDistance") || 0) || 0;
+        let distUnit = (w.getAttribute("totalDistanceUnit") || "km").toLowerCase();
+        let cal = parseFloat(w.getAttribute("totalEnergyBurned") || 0) || 0;
+        let hrAvg = null, hrMax = null, elev = null, power = null;
+
+        Array.from(w.querySelectorAll("WorkoutStatistics")).forEach(st => {
+          const stType = st.getAttribute("type") || "";
+          if (stType.includes("HeartRate")) {
+            hrAvg = parseFloat(st.getAttribute("average")) || hrAvg;
+            hrMax = parseFloat(st.getAttribute("maximum")) || hrMax;
+          } else if (stType.includes("ActiveEnergyBurned") && !cal) {
+            cal = parseFloat(st.getAttribute("sum")) || cal;
+          } else if ((stType.includes("DistanceWalkingRunning") || stType.includes("DistanceCycling") || stType.includes("DistanceSwimming")) && !dist) {
+            dist = parseFloat(st.getAttribute("sum")) || dist;
+            distUnit = (st.getAttribute("unit") || "km").toLowerCase();
+          } else if (stType.includes("CyclingPower")) {
+            power = parseFloat(st.getAttribute("average")) || power;
+          }
+        });
+
+        Array.from(w.querySelectorAll("MetadataEntry")).forEach(md => {
+          const k = md.getAttribute("key") || "";
+          if (k.includes("ElevationAscended")) {
+            elev = parseNumClean(md.getAttribute("value")) || elev;
+          }
+        });
+
+        const distKm = distUnit === "m" ? dist / 1000 : (distUnit === "mi" ? dist * 1.60934 : dist);
+        const distMeters = distUnit === "m" ? dist : distKm * 1000;
+
+        if (addActivityIfUnique({
+          iso,
+          type: rawType,
+          title: rawType || "Apple Workout",
+          source: "Apple Saúde",
+          durMin,
+          distKm,
+          distMeters,
+          cal: cal || null,
+          hrAvg,
+          hrMax,
+          elev,
+          power
+        })) added++;
+      });
+      return added;
+    }
+
+    function parseCsvActivities(csvText, fileName) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return 0;
+
+      // Samsung Health às vezes inclui uma linha de metadados antes do cabeçalho real
+      let headerIdx = 0;
+      if (lines[0].toLowerCase().includes("com.samsung.health") || lines[0].split(",").length < 3 && lines.length > 2) {
+        headerIdx = 1;
+      }
+      const sep = lines[headerIdx].includes(";") ? ";" : ",";
+      const headers = splitCsvLine(lines[headerIdx], sep).map(h => h.replace(/^\uFEFF/, "").trim());
+      const hLower = headers.map(h => h.toLowerCase());
+
+      const isSamsung = fileName.toLowerCase().includes("samsung") || fileName.toLowerCase().includes("shealth") || hLower.some(h => h.includes("exercise_type") || h.includes("start_time"));
+      const sourceName = isSamsung ? "Samsung Health" : "Garmin";
+
+      const findCol = (patterns) => {
+        for (const pat of patterns) {
+          const idx = hLower.findIndex(h => h === pat || h.includes(pat));
+          if (idx >= 0) return idx;
+        }
+        return -1;
+      };
+
+      const cType = findCol(["tipo de atividade", "activity type", "exercise_type", "modalidade", "sport", "título", "title"]);
+      const cTitle = findCol(["título", "title", "nome", "name", "tipo de atividade", "activity type"]);
+      const cDate = findCol(["data", "date", "start_time", "início", "start time", "tempo"]);
+      const cDur = findCol(["tempo", "duration", "duração", "moving time", "tempo em movimento"]);
+      const cDist = findCol(["distância", "distance"]);
+      const cCal = findCol(["calorias", "calories", "calorie"]);
+      const cHrAvg = findCol(["fc média", "avg hr", "mean_heart_rate", "average heart rate", "frequência cardíaca média"]);
+      const cHrMax = findCol(["fc máxima", "max hr", "max_heart_rate", "max heart rate", "frequência cardíaca máxima"]);
+      const cElev = findCol(["ganho de elevação", "elevação", "total ascent", "elevation gain", "altitude_gain"]);
+      const cCad = findCol(["cadência média", "avg cadence", "cadence", "mean_cadence"]);
+      const cPow = findCol(["potência média", "avg power", "power", "mean_power"]);
+
+      let added = 0;
+      for (let i = headerIdx + 1; i < lines.length; i++) {
+        const cols = splitCsvLine(lines[i], sep);
+        if (cols.length < 2) continue;
+
+        const rawType = cType >= 0 ? cols[cType] : (cTitle >= 0 ? cols[cTitle] : "Atividade");
+        if (!rawType || rawType.toLowerCase() === "resumo" || rawType.toLowerCase() === "summary") continue;
+
+        const rawTitle = cTitle >= 0 && cols[cTitle] ? cols[cTitle] : rawType;
+        const iso = parseAnyDateToIso(cDate >= 0 ? cols[cDate] : "");
+        const durMin = parseDurationToMinutes(cDur >= 0 ? cols[cDur] : 0);
+
+        let distVal = cDist >= 0 ? (parseNumClean(cols[cDist]) || 0) : 0;
+        const distHeader = cDist >= 0 ? hLower[cDist] : "";
+        // Se cabeçalho indicar metros ou Samsung Health (que exporta distância em metros)
+        let distKm = (distHeader.includes("(m)") || distHeader.includes("meter") || (isSamsung && distVal > 100))
+          ? distVal / 1000
+          : distVal;
+        if (normalizeSportCategory(rawType) === "Natação" && distVal > 50 && !distHeader.includes("km")) {
+          distKm = distVal / 1000;
+        }
+
+        const cal = cCal >= 0 ? parseNumClean(cols[cCal]) : null;
+        const hrAvg = cHrAvg >= 0 ? parseNumClean(cols[cHrAvg]) : null;
+        const hrMax = cHrMax >= 0 ? parseNumClean(cols[cHrMax]) : null;
+        const elev = cElev >= 0 ? parseNumClean(cols[cElev]) : null;
+        const cad = cCad >= 0 ? parseNumClean(cols[cCad]) : null;
+        const pow = cPow >= 0 ? parseNumClean(cols[cPow]) : null;
+
+        if (durMin <= 0 && distKm <= 0 && !cal) continue;
+
+        if (addActivityIfUnique({
+          iso,
+          type: rawType,
+          title: rawTitle,
+          source: sourceName,
+          durMin,
+          distKm,
+          distMeters: distKm * 1000,
+          cal,
+          hrAvg,
+          hrMax,
+          elev,
+          cadence: cad,
+          power: pow
+        })) added++;
+      }
+      return added;
+    }
+
+    async function importMultiPlatformActivities(e) {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!files.length) return;
+
+      let totalImported = 0;
+      for (const file of files) {
+        const nameLower = file.name.toLowerCase();
+        const text = await file.text();
+        if (nameLower.endsWith(".gpx")) {
+          totalImported += parseGpxText(text, file.name);
+        } else if (nameLower.endsWith(".tcx")) {
+          totalImported += parseTcxText(text, file.name);
+        } else if (nameLower.endsWith(".xml")) {
+          if (text.includes("<Workout")) {
+            totalImported += parseAppleHealthXmlText(text);
+          } else if (text.includes("<TrainingCenterDatabase")) {
+            totalImported += parseTcxText(text, file.name);
+          } else if (text.includes("<gpx")) {
+            totalImported += parseGpxText(text, file.name);
+          }
+        } else {
+          totalImported += parseCsvActivities(text, file.name);
+        }
+      }
+
+      db.activities.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
+      save();
+      renderActivities();
+      renderHub();
+      alert(totalImported > 0
+        ? `${totalImported} ${totalImported === 1 ? "atividade importada" : "atividades importadas"} com sucesso!`
+        : "Nenhuma atividade nova encontrada (ou todas já estavam importadas no histórico).");
+    }
+
+    function renderActivities() {
+      const all = db.activities || [];
+      const filtered = all.filter(a => {
+        if (actFilter === "Todos") return true;
+        if (actFilter === "Outros") return !["Corrida", "Ciclismo", "Caminhada", "Natação"].includes(a.type);
+        return a.type === actFilter;
+      });
+
+      const totCount = filtered.length;
+      const totDist = filtered.reduce((s, a) => s + (Number(a.distKm) || 0), 0);
+      const totDur = filtered.reduce((s, a) => s + (Number(a.durMin) || 0), 0);
+      const totCal = filtered.reduce((s, a) => s + (Number(a.cal) || 0), 0);
+
+      const statsEl = document.getElementById("actStatsGrid");
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="stat-card"><div class="meta">ATIVIDADES</div><div class="stat-val">${totCount}</div></div>
+          <div class="stat-card"><div class="meta">DISTÂNCIA TOTAL</div><div class="stat-val">${totDist.toFixed(1)} km</div></div>
+          <div class="stat-card"><div class="meta">TEMPO ACUMULADO</div><div class="stat-val">${formatDurationHm(totDur)}</div></div>
+          <div class="stat-card"><div class="meta">CALORIAS TOTAIS</div><div class="stat-val">${totCal.toLocaleString("pt-BR")} kcal</div></div>
+        `;
+      }
+
+      const countLbl = document.getElementById("actCountLabel");
+      if (countLbl) countLbl.textContent = `${filtered.length} ${filtered.length === 1 ? "registro" : "registros"}`;
+
+      const listEl = document.getElementById("actHistList");
+      if (!listEl) return;
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="meta" style="margin-top:8px">Nenhuma atividade registrada nesta categoria ainda. Importe arquivos do Garmin, Samsung Health ou Apple Saúde acima.</div>`;
+        return;
+      }
+
+      const sportIcons = { "Corrida": "🏃", "Ciclismo": "🚴", "Caminhada": "🚶", "Natação": "🏊", "Funcional / HIIT": "⚡", "Outros": "🏅" };
+
+      listEl.innerHTML = filtered.map(a => {
+        const icon = sportIcons[a.type] || "🏅";
+        const srcCls = a.source === "Garmin" ? "garmin" : (a.source === "Samsung Health" ? "samsung" : (a.source === "Apple Saúde" ? "apple" : "manual"));
+        const metrics = [];
+
+        if (a.type === "Corrida" || a.type === "Caminhada") {
+          if (a.distKm > 0) metrics.push({ l: "Distância", v: `${a.distKm.toFixed(2)} km` });
+          if (a.durMin > 0) metrics.push({ l: "Tempo", v: formatDurationHm(a.durMin) });
+          const pace = formatPaceMinKm(a.durMin, a.distKm);
+          if (pace) metrics.push({ l: "Ritmo Médio", v: pace });
+          if (a.hrAvg) metrics.push({ l: "FC Média", v: `${a.hrAvg} bpm` });
+          if (a.elev) metrics.push({ l: "Elevação", v: `${a.elev} m` });
+          if (a.cadence) metrics.push({ l: "Cadência", v: `${a.cadence} spm` });
+          if (a.cal) metrics.push({ l: "Calorias", v: `${a.cal} kcal` });
+        } else if (a.type === "Ciclismo") {
+          if (a.distKm > 0) metrics.push({ l: "Distância", v: `${a.distKm.toFixed(2)} km` });
+          if (a.durMin > 0) metrics.push({ l: "Tempo", v: formatDurationHm(a.durMin) });
+          if (a.distKm > 0 && a.durMin > 0) {
+            const spd = a.distKm / (a.durMin / 60);
+            metrics.push({ l: "Vel. Média", v: `${spd.toFixed(1)} km/h` });
+          }
+          if (a.elev) metrics.push({ l: "Altimetria", v: `${a.elev} m` });
+          if (a.power) metrics.push({ l: "Potência", v: `${a.power} W` });
+          if (a.cadence) metrics.push({ l: "Cadência", v: `${a.cadence} rpm` });
+          if (a.hrAvg) metrics.push({ l: "FC Média", v: `${a.hrAvg} bpm` });
+          if (a.cal) metrics.push({ l: "Calorias", v: `${a.cal} kcal` });
+        } else if (a.type === "Natação") {
+          const mDist = a.distMeters || Math.round((a.distKm || 0) * 1000);
+          if (mDist > 0) metrics.push({ l: "Distância", v: `${mDist} m` });
+          if (a.durMin > 0) metrics.push({ l: "Tempo", v: formatDurationHm(a.durMin) });
+          const swPace = formatSwimPace100m(a.durMin, mDist);
+          if (swPace) metrics.push({ l: "Pace /100m", v: swPace });
+          if (a.hrAvg) metrics.push({ l: "FC Média", v: `${a.hrAvg} bpm` });
+          if (a.cal) metrics.push({ l: "Calorias", v: `${a.cal} kcal` });
+        } else {
+          if (a.durMin > 0) metrics.push({ l: "Duração", v: formatDurationHm(a.durMin) });
+          if (a.hrAvg) metrics.push({ l: "FC Média", v: `${a.hrAvg} bpm` });
+          if (a.hrMax) metrics.push({ l: "FC Máxima", v: `${a.hrMax} bpm` });
+          if (a.cal) metrics.push({ l: "Calorias", v: `${a.cal} kcal` });
+          if (a.distKm > 0) metrics.push({ l: "Distância", v: `${a.distKm.toFixed(2)} km` });
+        }
+
+        return `
+          <div class="act-card">
+            <div class="top">
+              <div>
+                <strong style="font-size:14px">${icon} ${a.title}</strong>
+                <div class="meta" style="margin-top:2px">${a.date} • <span class="src-badge ${srcCls}">${a.source}</span></div>
+              </div>
+              <button class="btn-danger" style="padding:3px 8px;font-size:11px" onclick="deleteActivityEntry(${a.id})">Excluir</button>
+            </div>
+            <div class="act-metrics">
+              ${metrics.slice(0, 6).map(m => `
+                <div class="act-m">
+                  <div class="lbl">${m.l}</div>
+                  <div class="val">${m.v}</div>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }).join("");
     }
 
     if ("serviceWorker" in navigator) {
