@@ -3149,10 +3149,6 @@ ${getJsonSchemaInstructions()}`;
       return `
         <div class="media-drawer">
           ${player}
-          <div class="media-bar">
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:68%">${src ? `Arquivo: ${src}` : "Use pasta midia/... ou URL"}</span>
-            <button style="padding:4px 8px;font-size:11px" onclick="${onEditCall}">Alterar link</button>
-          </div>
         </div>`;
     }
     function renderMediaBlock(exName, exId) {
