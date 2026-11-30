@@ -4576,7 +4576,6 @@ ${getJsonSchemaInstructions()}`;
     function selectMuscleDetails(grp) {
       selectedBodyMuscle = (selectedBodyMuscle === grp) ? null : grp;
       const infoEl = document.getElementById("muscleFocusInfo");
-      // Atualiza destaque visual nas pílulas e no SVG
       document.querySelectorAll(".zone-pill").forEach(btn => {
         btn.classList.toggle("active-zone", btn.getAttribute("data-grp") === selectedBodyMuscle);
       });
@@ -4587,36 +4586,36 @@ ${getJsonSchemaInstructions()}`;
           layer.style.filter = "none";
         } else if (lGrp === selectedBodyMuscle) {
           layer.style.opacity = "1";
-          layer.style.filter = "drop-shadow(0 0 6px rgba(15,23,42,0.45))";
+          layer.style.filter = "none";
         } else {
-          layer.style.opacity = "0.28";
+          layer.style.opacity = "0.24";
           layer.style.filter = "none";
         }
       });
 
-      if (!infoEl) return;
-      if (!selectedBodyMuscle) {
-        const topEntry = Object.entries(latestGroupSetsMap).sort((a, b) => b[1] - a[1])[0];
-        if (topEntry && topEntry[1] > 0) {
-          infoEl.innerHTML = `<span>🏆 Mais trabalhado: <strong>${topEntry[0]}</strong> (${topEntry[1]} séries)</span><span class="meta">Toque no músculo para isolar</span>`;
+      if (infoEl) {
+        if (!selectedBodyMuscle) {
+          const topEntry = Object.entries(latestGroupSetsMap).sort((a, b) => b[1] - a[1])[0];
+          if (topEntry && topEntry[1] > 0) {
+            infoEl.innerHTML = `<span>🏆 Mais trabalhado: <strong>${topEntry[0]}</strong> (${topEntry[1]} séries)</span><span class="meta">Toque no grupo para filtrar PRs</span>`;
+          } else {
+            infoEl.innerHTML = `<span class="meta">Toque em um grupo muscular para filtrar os PRs</span>`;
+          }
         } else {
-          infoEl.innerHTML = `<span class="meta">Toque em um grupo muscular na silhueta para detalhar</span>`;
+          const sets = latestGroupSetsMap[selectedBodyMuscle] || 0;
+          const maxSets = Math.max(1, ...Object.values(latestGroupSetsMap));
+          const pctPeak = Math.round((sets / maxSets) * 100);
+          const col = getHeatColorBlueToDarkRed(sets > 0 ? sets / maxSets : 0);
+          infoEl.innerHTML = `
+            <span style="display:inline-flex;align-items:center;gap:6px">
+              <i class="dot-ind" style="background:${col};width:10px;height:10px"></i>
+              <strong>${selectedBodyMuscle}</strong> <span class="meta">(${sets} séries • ${pctPeak}% do pico)</span>
+            </span>
+            <button style="padding:3px 8px;font-size:11px" onclick="selectMuscleDetails('${selectedBodyMuscle}')">Mostrar todos</button>
+          `;
         }
-        return;
       }
-      const sets = latestGroupSetsMap[selectedBodyMuscle] || 0;
-      const maxSets = Math.max(1, ...Object.values(latestGroupSetsMap));
-      const totalAll = Object.values(latestGroupSetsMap).reduce((a, b) => a + b, 0) || 1;
-      const pctPeak = Math.round((sets / maxSets) * 100);
-      const pctShare = Math.round((sets / totalAll) * 100);
-      const col = getHeatColorBlueToDarkRed(sets > 0 ? sets / maxSets : 0);
-      infoEl.innerHTML = `
-        <span style="display:inline-flex;align-items:center;gap:6px">
-          <i class="dot-ind" style="background:${col};width:10px;height:10px"></i>
-          <strong>${selectedBodyMuscle}</strong>
-        </span>
-        <span class="meta"><b>${sets}</b> séries (${pctShare}% do total • ${pctPeak}% do pico)</span>
-      `;
+      renderEvolucao();
     }
 
     function renderBodyHeatmap(groupSetsObj, includeTodayChecks = false) {
@@ -4657,169 +4656,131 @@ ${getJsonSchemaInstructions()}`;
         if (maxVal <= 0 || counts[g] <= 0) return "transparent";
         return getHeatColorBlueToDarkRed(counts[g] / maxVal);
       };
-      const hasVol = (g) => maxVal > 0 && counts[g] > 0;
+      const opFor = (g) => (maxVal > 0 && counts[g] > 0) ? 0.56 : 0;
 
       const imgSrc = isFemale ? "silhueta feminina.png" : "silhueta masculina.png";
       const imgAlt = isFemale ? "Silhueta anatômica feminina (frente e costas)" : "Silhueta anatômica masculina (frente e costas)";
 
-      // Definições de filtros de suavização orgânica + gradientes anatômicos 3D
-      const svgDefs = `
-        <defs>
-          <filter id="muscleFeather" x="-12%" y="-12%" width="124%" height="124%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <radialGradient id="gradOmbros" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="${colorFor("Ombros")}" stop-opacity="0.88" />
-            <stop offset="65%" stop-color="${colorFor("Ombros")}" stop-opacity="0.62" />
-            <stop offset="100%" stop-color="${colorFor("Ombros")}" stop-opacity="0.18" />
-          </radialGradient>
-          <linearGradient id="gradPeito" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="${colorFor("Peito")}" stop-opacity="0.52" />
-            <stop offset="55%" stop-color="${colorFor("Peito")}" stop-opacity="0.78" />
-            <stop offset="100%" stop-color="${colorFor("Peito")}" stop-opacity="0.68" />
-          </linearGradient>
-          <linearGradient id="gradCostas" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="${colorFor("Costas")}" stop-opacity="0.82" />
-            <stop offset="55%" stop-color="${colorFor("Costas")}" stop-opacity="0.68" />
-            <stop offset="100%" stop-color="${colorFor("Costas")}" stop-opacity="0.45" />
-          </linearGradient>
-          <linearGradient id="gradBracos" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="${colorFor("Braços")}" stop-opacity="0.78" />
-            <stop offset="58%" stop-color="${colorFor("Braços")}" stop-opacity="0.64" />
-            <stop offset="100%" stop-color="${colorFor("Braços")}" stop-opacity="0.32" />
-          </linearGradient>
-          <linearGradient id="gradCore" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="${colorFor("Core")}" stop-opacity="0.72" />
-            <stop offset="100%" stop-color="${colorFor("Core")}" stop-opacity="0.54" />
-          </linearGradient>
-          <linearGradient id="gradPernas" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="${colorFor("Pernas")}" stop-opacity="0.78" />
-            <stop offset="60%" stop-color="${colorFor("Pernas")}" stop-opacity="0.64" />
-            <stop offset="100%" stop-color="${colorFor("Pernas")}" stop-opacity="0.48" />
-          </linearGradient>
-        </defs>
-      `;
-
+      // Contornos anatômicos nítidos e bem definidos por ventre muscular (sem borrão excessivo)
       const tintShapes = isFemale
         ? `
-          ${svgDefs}
-          <!-- OMBROS (Deltoide anterior/lateral e posterior) -->
-          <g class="muscle-group-layer" data-grp="Ombros" style="opacity:${hasVol("Ombros") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M216 212 C194 214, 178 228, 172 254 C184 260, 198 258, 212 246 C220 234, 220 222, 216 212 Z" fill="url(#gradOmbros)" />
-            <path class="zone-tint" d="M364 212 C386 214, 402 228, 408 254 C396 260, 382 258, 368 246 C360 234, 360 222, 364 212 Z" fill="url(#gradOmbros)" />
-            <path class="zone-tint" d="M648 212 C626 214, 610 228, 604 254 C616 260, 630 258, 644 246 C652 234, 652 222, 648 212 Z" fill="url(#gradOmbros)" />
-            <path class="zone-tint" d="M802 212 C824 214, 840 228, 846 254 C834 260, 820 258, 806 246 C798 234, 798 222, 802 212 Z" fill="url(#gradOmbros)" />
+          <g class="muscle-group-layer" data-grp="Ombros" opacity="${opFor("Ombros")}">
+            <path class="zone-tint" d="M214 214 C194 218, 178 232, 174 254 L196 254 C206 244, 214 230, 214 214 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2" />
+            <path class="zone-tint" d="M366 214 C386 218, 402 232, 406 254 L384 254 C374 244, 366 230, 366 214 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2" />
+            <path class="zone-tint" d="M648 214 C628 218, 612 232, 608 254 L630 254 C640 244, 648 230, 648 214 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2" />
+            <path class="zone-tint" d="M802 214 C822 218, 838 232, 842 254 L820 254 C810 244, 802 230, 802 214 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2" />
           </g>
-
-          <!-- PEITO (Peitoral esquerdo e direito com contorno anatômico) -->
-          <g class="muscle-group-layer" data-grp="Peito" style="opacity:${hasVol("Peito") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M222 252 C244 248, 272 254, 286 268 C288 292, 286 316, 278 328 C256 334, 232 326, 220 306 C214 288, 216 268, 222 252 Z" fill="url(#gradPeito)" />
-            <path class="zone-tint" d="M358 252 C336 248, 308 254, 294 268 C292 292, 294 316, 302 328 C324 334, 348 326, 360 306 C366 288, 364 268, 358 252 Z" fill="url(#gradPeito)" />
+          <g class="muscle-group-layer" data-grp="Peito" opacity="${opFor("Peito")}">
+            <path class="zone-tint" d="M224 256 C246 254, 270 260, 284 272 L282 322 C260 328, 236 320, 222 302 Z" fill="${colorFor("Peito")}" stroke="${colorFor("Peito")}" stroke-width="2" />
+            <path class="zone-tint" d="M356 256 C334 254, 310 260, 296 272 L298 322 C320 328, 344 320, 358 302 Z" fill="${colorFor("Peito")}" stroke="${colorFor("Peito")}" stroke-width="2" />
           </g>
-
-          <!-- CORE (Abdômen e Lombar) -->
-          <g class="muscle-group-layer" data-grp="Core" style="opacity:${hasVol("Core") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M262 338 C280 334, 300 334, 318 338 C324 374, 326 414, 320 452 C300 460, 280 460, 260 452 C254 414, 256 374, 262 338 Z" fill="url(#gradCore)" />
-            <path class="zone-tint" d="M694 366 C714 362, 736 362, 756 366 L760 442 C738 448, 712 448, 690 442 Z" fill="url(#gradCore)" />
+          <g class="muscle-group-layer" data-grp="Core" opacity="${opFor("Core")}">
+            <path class="zone-tint" d="M266 342 L314 342 L318 448 L262 448 Z" fill="${colorFor("Core")}" stroke="${colorFor("Core")}" stroke-width="2" />
+            <path class="zone-tint" d="M698 370 L752 370 L756 440 L694 440 Z" fill="${colorFor("Core")}" stroke="${colorFor("Core")}" stroke-width="2" />
           </g>
-
-          <!-- COSTAS (Trapézio e Dorsais em V) -->
-          <g class="muscle-group-layer" data-grp="Costas" style="opacity:${hasVol("Costas") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M725 180 C696 188, 668 204, 654 222 C658 272, 674 324, 690 362 L760 362 C776 324, 792 272, 796 222 C782 204, 754 188, 725 180 Z" fill="url(#gradCostas)" />
+          <g class="muscle-group-layer" data-grp="Costas" opacity="${opFor("Costas")}">
+            <path class="zone-tint" d="M725 186 L666 218 L688 358 L762 358 L784 218 Z" fill="${colorFor("Costas")}" stroke="${colorFor("Costas")}" stroke-width="2" />
           </g>
-
-          <!-- BRAÇOS (Bíceps/Antebraço na frente e Tríceps/Antebraço atrás) -->
-          <g class="muscle-group-layer" data-grp="Braços" style="opacity:${hasVol("Braços") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M170 258 C184 260, 196 266, 200 278 C194 316, 184 356, 168 418 C158 422, 148 418, 142 410 C152 356, 160 304, 170 258 Z" fill="url(#gradBracos)" />
-            <path class="zone-tint" d="M410 258 C396 260, 384 266, 380 278 C386 316, 396 356, 412 418 C422 422, 432 418, 438 410 C428 356, 420 304, 410 258 Z" fill="url(#gradBracos)" />
-            <path class="zone-tint" d="M604 258 C618 260, 630 266, 634 278 C628 316, 618 356, 602 418 C592 422, 582 418, 576 410 C586 356, 594 304, 604 258 Z" fill="url(#gradBracos)" />
-            <path class="zone-tint" d="M846 258 C832 260, 820 266, 816 278 C822 316, 832 356, 848 418 C858 422, 868 418, 874 410 C864 356, 856 304, 846 258 Z" fill="url(#gradBracos)" />
+          <g class="muscle-group-layer" data-grp="Braços" opacity="${opFor("Braços")}">
+            <path class="zone-tint" d="M174 264 L196 268 L180 412 L156 408 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2" />
+            <path class="zone-tint" d="M406 264 L384 268 L400 412 L424 408 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2" />
+            <path class="zone-tint" d="M608 264 L630 268 L614 412 L590 408 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2" />
+            <path class="zone-tint" d="M842 264 L820 268 L836 412 L860 408 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2" />
           </g>
-
-          <!-- PERNAS (Quadríceps, Glúteos, Posteriores e Panturrilhas) -->
-          <g class="muscle-group-layer" data-grp="Pernas" style="opacity:${hasVol("Pernas") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M242 492 C264 494, 282 508, 286 534 C286 592, 282 648, 276 690 C262 698, 244 694, 234 678 C228 620, 232 552, 242 492 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M338 492 C316 494, 298 508, 294 534 C294 592, 298 648, 304 690 C318 698, 336 694, 346 678 C352 620, 348 552, 338 492 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M244 732 C258 728, 272 734, 278 750 C282 792, 276 838, 268 874 L248 874 C240 834, 238 780, 244 732 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M336 732 C322 728, 308 734, 302 750 C298 792, 304 838, 312 874 L332 874 C340 834, 342 780, 336 732 Z" fill="url(#gradPernas)" />
-
-            <path class="zone-tint" d="M664 454 C692 450, 716 464, 722 494 C720 522, 694 534, 664 528 C650 506, 652 476, 664 454 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M786 454 C758 450, 734 464, 728 494 C730 522, 756 534, 786 528 C800 506, 798 476, 786 454 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M666 536 C686 532, 706 538, 714 556 L706 692 C690 700, 670 698, 660 682 C656 632, 660 580, 666 536 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M784 536 C764 532, 744 538, 736 556 L744 692 C760 700, 780 698, 790 682 C794 632, 790 580, 784 536 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M670 732 C686 728, 700 736, 704 756 C708 798, 702 838, 694 874 L674 874 C666 834, 664 780, 670 732 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M780 732 C764 728, 750 736, 746 756 C742 798, 748 838, 756 874 L776 874 C784 834, 786 780, 780 732 Z" fill="url(#gradPernas)" />
+          <g class="muscle-group-layer" data-grp="Pernas" opacity="${opFor("Pernas")}">
+            <path class="zone-tint" d="M244 504 L282 508 L276 688 L238 684 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M336 504 L298 508 L304 688 L342 684 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M246 736 L276 740 L270 872 L248 872 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M334 736 L304 740 L310 872 L332 872 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M666 458 L718 464 L718 524 L664 522 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M784 458 L732 464 L732 524 L786 522 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M668 538 L708 542 L704 690 L664 686 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M782 538 L742 542 L746 690 L786 686 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M672 736 L700 740 L694 872 L674 872 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
+            <path class="zone-tint" d="M778 736 L750 740 L756 872 L776 872 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2" />
           </g>
         `
         : `
-          ${svgDefs}
-          <!-- OMBROS (Deltoides: Frente & Costas com brilho radial anatômico) -->
-          <g class="muscle-group-layer" data-grp="Ombros" style="opacity:${hasVol("Ombros") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M212 206 C182 208, 160 226, 152 258 C168 266, 190 262, 212 246 C220 232, 220 216, 212 206 Z" fill="url(#gradOmbros)" />
-            <path class="zone-tint" d="M368 206 C398 208, 420 226, 428 258 C412 266, 390 262, 368 246 C360 232, 360 216, 368 206 Z" fill="url(#gradOmbros)" />
-            <path class="zone-tint" d="M645 206 C615 208, 593 226, 585 258 C601 266, 623 262, 645 246 C653 232, 653 216, 645 206 Z" fill="url(#gradOmbros)" />
-            <path class="zone-tint" d="M805 206 C835 208, 857 226, 865 258 C849 266, 827 262, 805 246 C797 232, 797 216, 805 206 Z" fill="url(#gradOmbros)" />
+          <g class="muscle-group-layer" data-grp="Ombros" opacity="${opFor("Ombros")}">
+            <!-- Frente Esquerda (183,185 -> 129,229 -> 178,262 -> 206,234) -->
+            <path class="zone-tint" d="M183 185 L147 198 L129 229 L136 258 L178 262 L204 228 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Frente Direita (380,185 -> 430,229 -> 382,262 -> 354,234) -->
+            <path class="zone-tint" d="M380 185 L416 198 L430 229 L423 258 L382 262 L356 228 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Costas Esquerda -->
+            <path class="zone-tint" d="M678 185 L642 198 L624 229 L631 258 L673 262 L699 228 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Costas Direita -->
+            <path class="zone-tint" d="M840 185 L876 198 L890 229 L883 258 L842 262 L816 228 Z" fill="${colorFor("Ombros")}" stroke="${colorFor("Ombros")}" stroke-width="2.2" stroke-linejoin="round" />
           </g>
 
-          <!-- PEITO (Peitoral Maior Esquerdo e Direito seguindo as linhas do desenho) -->
-          <g class="muscle-group-layer" data-grp="Peito" style="opacity:${hasVol("Peito") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M218 240 C244 234, 274 242, 287 256 C289 282, 287 308, 282 320 C258 328, 232 322, 214 302 C208 282, 210 260, 218 240 Z" fill="url(#gradPeito)" />
-            <path class="zone-tint" d="M362 240 C336 234, 306 242, 293 256 C291 282, 293 308, 298 320 C322 328, 348 322, 366 302 C372 282, 370 260, 362 240 Z" fill="url(#gradPeito)" />
+          <g class="muscle-group-layer" data-grp="Peito" opacity="${opFor("Peito")}">
+            <!-- Peitoral Esquerdo (207,234 .. 272,314) -->
+            <path class="zone-tint" d="M207 234 L245 236 L272 252 L274 294 L256 314 L214 314 L198 286 Z" fill="${colorFor("Peito")}" stroke="${colorFor("Peito")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Peitoral Direito (281,234 .. 347,314) -->
+            <path class="zone-tint" d="M347 234 L309 236 L282 252 L280 294 L298 314 L340 314 L356 286 Z" fill="${colorFor("Peito")}" stroke="${colorFor("Peito")}" stroke-width="2.2" stroke-linejoin="round" />
           </g>
 
-          <!-- CORE (Reto Abdominal + Oblíquos na frente e Lombar atrás) -->
-          <g class="muscle-group-layer" data-grp="Core" style="opacity:${hasVol("Core") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M250 326 C274 322, 306 322, 330 326 C336 370, 338 416, 330 462 C304 470, 276 470, 250 462 C242 416, 244 370, 250 326 Z" fill="url(#gradCore)" />
-            <path class="zone-tint" d="M684 366 C708 362, 742 362, 766 366 L770 444 C744 450, 706 450, 680 444 Z" fill="url(#gradCore)" />
+          <g class="muscle-group-layer" data-grp="Core" opacity="${opFor("Core")}">
+            <!-- Reto Abdominal (245,321 .. 307,479) -->
+            <path class="zone-tint" d="M245 321 L276 318 L307 321 L312 400 L306 476 L276 482 L246 476 L241 400 Z" fill="${colorFor("Core")}" stroke="${colorFor("Core")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Lombar / Costas Inferiores (710,385 .. 804,474) -->
+            <path class="zone-tint" d="M712 386 L757 384 L802 386 L805 472 L757 476 L709 472 Z" fill="${colorFor("Core")}" stroke="${colorFor("Core")}" stroke-width="2.2" stroke-linejoin="round" />
           </g>
 
-          <!-- COSTAS (Trapézio superior/médio + Dorsais em V até a cintura) -->
-          <g class="muscle-group-layer" data-grp="Costas" style="opacity:${hasVol("Costas") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M725 174 C690 182, 656 198, 644 218 C650 272, 668 326, 686 364 L764 364 C782 326, 800 272, 806 218 C794 198, 760 182, 725 174 Z" fill="url(#gradCostas)" />
+          <g class="muscle-group-layer" data-grp="Costas" opacity="${opFor("Costas")}">
+            <!-- Trapézio & Dorsais (757,149 até 384) -->
+            <path class="zone-tint" d="M757 149 L708 176 L686 220 L696 300 L712 382 L757 382 L802 382 L818 300 L828 220 L806 176 Z" fill="${colorFor("Costas")}" stroke="${colorFor("Costas")}" stroke-width="2.2" stroke-linejoin="round" />
           </g>
 
-          <!-- BRAÇOS (Bíceps/Braquial/Antebraço na frente + Tríceps/Antebraço atrás) -->
-          <g class="muscle-group-layer" data-grp="Braços" style="opacity:${hasVol("Braços") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M152 256 C168 256, 186 262, 194 276 C188 320, 174 372, 152 438 C142 442, 130 438, 124 428 C136 368, 144 310, 152 256 Z" fill="url(#gradBracos)" />
-            <path class="zone-tint" d="M428 256 C412 256, 394 262, 386 276 C392 320, 406 372, 428 438 C438 442, 450 438, 456 428 C444 368, 436 310, 428 256 Z" fill="url(#gradBracos)" />
-            <path class="zone-tint" d="M585 256 C601 256, 619 262, 627 276 C621 320, 607 372, 585 438 C575 442, 563 438, 557 428 C569 368, 577 310, 585 256 Z" fill="url(#gradBracos)" />
-            <path class="zone-tint" d="M865 256 C849 256, 831 262, 823 276 C829 320, 843 372, 865 438 C875 442, 887 438, 893 428 C881 368, 873 310, 865 256 Z" fill="url(#gradBracos)" />
+          <g class="muscle-group-layer" data-grp="Braços" opacity="${opFor("Braços")}">
+            <!-- Braço Esquerdo Frente (131,267 .. 165,434) -->
+            <path class="zone-tint" d="M131 267 L163 269 L149 354 L125 434 L98 430 L108 348 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Braço Direito Frente (423,267 .. 457,434) -->
+            <path class="zone-tint" d="M423 267 L391 269 L405 354 L429 434 L456 430 L446 348 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Braço Esquerdo Costas -->
+            <path class="zone-tint" d="M626 267 L658 269 L644 354 L620 434 L593 430 L603 348 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Braço Direito Costas -->
+            <path class="zone-tint" d="M888 267 L856 269 L870 354 L894 434 L921 430 L911 348 Z" fill="${colorFor("Braços")}" stroke="${colorFor("Braços")}" stroke-width="2.2" stroke-linejoin="round" />
           </g>
 
-          <!-- PERNAS (Quadríceps + Tibial/Panturrilha na frente; Glúteos + Posteriores + Panturrilhas atrás) -->
-          <g class="muscle-group-layer" data-grp="Pernas" style="opacity:${hasVol("Pernas") ? 1 : 0}" filter="url(#muscleFeather)">
-            <path class="zone-tint" d="M234 490 C258 494, 280 510, 286 538 C286 596, 282 652, 276 694 C260 702, 238 698, 226 682 C220 622, 224 552, 234 490 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M346 490 C322 494, 300 510, 294 538 C294 596, 298 652, 304 694 C320 702, 342 698, 354 682 C360 622, 356 552, 346 490 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M236 730 C254 726, 270 734, 276 752 C280 796, 274 840, 266 876 L242 876 C232 834, 230 778, 236 730 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M344 730 C326 726, 310 734, 304 752 C300 796, 306 840, 314 876 L338 876 C348 834, 350 778, 344 730 Z" fill="url(#gradPernas)" />
-
-            <path class="zone-tint" d="M656 452 C688 448, 716 464, 722 494 C720 524, 692 536, 658 530 C644 506, 646 474, 656 452 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M794 452 C762 448, 734 464, 728 494 C730 524, 758 536, 792 530 C806 506, 804 474, 794 452 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M660 536 C682 532, 704 538, 712 556 L704 694 C686 702, 664 700, 654 684 C650 634, 654 582, 660 536 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M790 536 C768 532, 746 538, 738 556 L746 694 C764 702, 786 700, 796 684 C800 634, 796 582, 790 536 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M662 730 C682 726, 698 736, 702 756 C706 800, 700 840, 692 876 L668 876 C658 834, 656 778, 662 730 Z" fill="url(#gradPernas)" />
-            <path class="zone-tint" d="M788 730 C768 726, 752 736, 748 756 C744 800, 750 840, 758 876 L782 876 C792 834, 794 778, 788 730 Z" fill="url(#gradPernas)" />
+          <g class="muscle-group-layer" data-grp="Pernas" opacity="${opFor("Pernas")}">
+            <!-- Quadríceps Esquerdo -->
+            <path class="zone-tint" d="M205 537 L245 539 L267 572 L262 732 L223 736 L196 710 L194 615 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Quadríceps Direito -->
+            <path class="zone-tint" d="M347 537 L307 539 L285 572 L290 732 L329 736 L356 710 L358 615 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Canela / Panturrilha Esquerda Frente -->
+            <path class="zone-tint" d="M210 775 L241 777 L247 944 L212 944 L204 858 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Canela / Panturrilha Direita Frente -->
+            <path class="zone-tint" d="M342 775 L311 777 L305 944 L340 944 L348 858 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Glúteo Esquerdo -->
+            <path class="zone-tint" d="M694 481 L746 485 L752 534 L738 558 L692 554 L688 518 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Glúteo Direito -->
+            <path class="zone-tint" d="M820 481 L768 485 L762 534 L776 558 L822 554 L826 518 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Posterior Esquerdo -->
+            <path class="zone-tint" d="M696 575 L736 577 L746 734 L710 736 L690 708 L690 636 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Posterior Direito -->
+            <path class="zone-tint" d="M818 575 L778 577 L768 734 L804 736 L824 708 L824 636 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Panturrilha Esquerda Costas -->
+            <path class="zone-tint" d="M703 775 L734 777 L740 944 L705 944 L698 858 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Panturrilha Direita Costas -->
+            <path class="zone-tint" d="M811 775 L780 777 L774 944 L809 944 L816 858 Z" fill="${colorFor("Pernas")}" stroke="${colorFor("Pernas")}" stroke-width="2.2" stroke-linejoin="round" />
           </g>
         `;
 
       const hitAreas = `
-        <rect class="hit-area" x="210" y="235" width="160" height="95" onclick="selectMuscleDetails('Peito')" />
-        <rect class="hit-area" x="645" y="175" width="160" height="190" onclick="selectMuscleDetails('Costas')" />
-        <rect class="hit-area" x="145" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="355" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="580" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="795" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="245" y="325" width="90" height="140" onclick="selectMuscleDetails('Core')" />
-        <rect class="hit-area" x="125" y="258" width="75" height="185" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="380" y="258" width="75" height="185" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="560" y="258" width="75" height="185" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="815" y="258" width="75" height="185" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="220" y="490" width="140" height="395" onclick="selectMuscleDetails('Pernas')" />
-        <rect class="hit-area" x="648" y="450" width="155" height="440" onclick="selectMuscleDetails('Pernas')" />
+        <rect class="hit-area" x="190" y="230" width="170" height="90" onclick="selectMuscleDetails('Peito')" />
+        <rect class="hit-area" x="680" y="145" width="155" height="240" onclick="selectMuscleDetails('Costas')" />
+        <rect class="hit-area" x="125" y="180" width="85" height="85" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="350" y="180" width="85" height="85" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="620" y="180" width="85" height="85" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="812" y="180" width="85" height="85" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="238" y="318" width="76" height="168" onclick="selectMuscleDetails('Core')" />
+        <rect class="hit-area" x="706" y="382" width="102" height="96" onclick="selectMuscleDetails('Core')" />
+        <rect class="hit-area" x="95" y="265" width="72" height="175" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="388" y="265" width="72" height="175" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="590" y="265" width="72" height="175" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="852" y="265" width="72" height="175" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="190" y="530" width="170" height="420" onclick="selectMuscleDetails('Pernas')" />
+        <rect class="hit-area" x="684" y="478" width="146" height="470" onclick="selectMuscleDetails('Pernas')" />
       `;
 
       const quickPills = groups.map(g => {
@@ -4848,25 +4809,28 @@ ${getJsonSchemaInstructions()}`;
           <div class="zone-quick-pills">${quickPills}</div>
         </div>`;
 
-      // Reaplica estado selecionado se já houver um grupo isolado
+      // Sincroniza destaque visual caso haja um grupo selecionado
       if (selectedBodyMuscle) {
-        const curSel = selectedBodyMuscle;
-        selectedBodyMuscle = null;
-        selectMuscleDetails(curSel);
+        document.querySelectorAll(".zone-pill").forEach(btn => {
+          btn.classList.toggle("active-zone", btn.getAttribute("data-grp") === selectedBodyMuscle);
+        });
+        document.querySelectorAll(".muscle-group-layer").forEach(layer => {
+          layer.style.opacity = (layer.getAttribute("data-grp") === selectedBodyMuscle) ? "1" : "0.24";
+        });
       } else {
         const topEntry = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
         const infoEl = document.getElementById("muscleFocusInfo");
         if (infoEl) {
           if (topEntry && topEntry[1] > 0) {
-            infoEl.innerHTML = `<span>🏆 Mais trabalhado: <strong>${topEntry[0]}</strong> (${topEntry[1]} séries)</span><span class="meta">Toque no músculo para isolar</span>`;
+            infoEl.innerHTML = `<span>🏆 Mais trabalhado: <strong>${topEntry[0]}</strong> (${topEntry[1]} séries)</span><span class="meta">Toque no grupo para filtrar PRs</span>`;
           } else {
-            infoEl.innerHTML = `<span class="meta">Sem séries registradas neste período</span>`;
+            infoEl.innerHTML = `<span class="meta">Toque em um grupo muscular para filtrar os PRs</span>`;
           }
         }
       }
     }
 
-    function renderEvolucao() {
+        function renderEvolucao() {
       syncPeriodButtons("cargasPeriodRow", evoPeriod);
       const filteredHist = (db.hist || []).filter(h => isDateInPeriod(h.date, evoPeriod));
       const totalTreinos = filteredHist.length;
@@ -4935,7 +4899,11 @@ ${getJsonSchemaInstructions()}`;
         return `<svg viewBox="0 0 ${w} ${h}" style="width:54px;height:18px;vertical-align:middle;margin-right:6px"><polyline fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" points="${pts}" /></svg>`;
       };
 
-      const prKeys = Object.keys(prs);
+      const prKeys = Object.keys(prs).filter(k => {
+        if (!selectedBodyMuscle) return true;
+        const g = getExerciseGroup(k) || "Outros";
+        return g === selectedBodyMuscle;
+      });
       document.getElementById("prsList").innerHTML = prKeys.length
         ? prKeys.map(k => {
             const escK = k.replace(/'/g, "\\'");
@@ -4950,7 +4918,7 @@ ${getJsonSchemaInstructions()}`;
               </span>
             </div>`;
           }).join("")
-        : `<div class="meta">Nenhum treino registrado neste período.</div>`;
+        : `<div class="meta">${selectedBodyMuscle ? `Nenhum recorde registrado para <b>${selectedBodyMuscle}</b> neste período.` : "Nenhum treino registrado neste período."}</div>`;
 
       document.getElementById("histList").innerHTML = filteredHist.length
         ? filteredHist.map(h => {
