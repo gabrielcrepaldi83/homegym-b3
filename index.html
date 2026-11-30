@@ -976,6 +976,82 @@
       line-height: 1.4;
     }
 
+  
+    /* FOCUS MODE ("MODO EM TREINO"), PREP CHECKLIST, CROSS-DOMAIN INSIGHTS & LAST-DONE PILLS */
+    body.focus-mode .box:not(.active-focus-box),
+    body.focus-mode #progSwitcher,
+    body.focus-mode #dayTabs,
+    body.focus-mode #optList,
+    body.focus-mode #extraDaySection,
+    body.focus-mode .edit-toolbar,
+    body.focus-mode .sec-title {
+      display: none !important;
+    }
+    body.focus-mode .box.opt,
+    body.focus-mode .box.custom-ex {
+      display: none !important;
+    }
+    .focus-exit-bar {
+      display: none;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    body.focus-mode .focus-exit-bar {
+      display: flex;
+    }
+    .prep-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .prep-chk {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .prep-chk.checked {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .cross-insight-card {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 7px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .last-done-pill {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
   </style>
 </head>
 <body>
@@ -1077,6 +1153,15 @@
         <div class="meta" id="recAdviceText" style="line-height:1.4">Analisando volume de força + cardio nos últimos 7 dias...</div>
       </div>
 
+      <!-- Leitura Cruzada: Força + Corrida + Bioimpedância -->
+      <div class="box" id="dashCrossInsightsBox">
+        <div class="top">
+          <strong style="font-size:13px">🧭 Leitura Integrada (Força • Cardio • Corpo)</strong>
+          <span class="meta">Contexto automático</span>
+        </div>
+        <div id="dashCrossInsightsList" style="margin-top:4px"></div>
+      </div>
+
       <!-- Resumo Última Sessão & Exportação Consolidada -->
       <div class="box">
         <div class="top" style="cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('cargas');">
@@ -1149,6 +1234,7 @@
               <div class="meta" id="dSub"></div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+              <button id="focusModeBtn" style="font-size:11px;padding:5px 8px" onclick="toggleFocusMode()" title="Modo Em Treino: tela limpa focada na execução sem distrações">🎯 Foco</button>
               <button id="blitzModeBtn" style="font-size:11px;padding:5px 8px" onclick="toggleBlitzMode()" title="Modo Express 25 min: foca nos exercícios principais com 2 séries de trabalho e descanso otimizado">⚡ 25min</button>
               <button id="editRoutineBtn" style="font-size:11px;padding:5px 9px" onclick="toggleEditRoutine()">✏️ Editar</button>
               <button class="badge" id="cycBtn" onclick="nextCycle()">Ciclo 1 • Base</button>
@@ -1182,6 +1268,11 @@
           </div>
           <div class="meta" style="margin-top:10px" id="progTxt">0/0 séries da base (0%)</div>
           <div class="bar"><div class="fill" id="progBar"></div></div>
+          <div class="prep-checklist" id="sessionPrepChecklist"></div>
+        </div>
+        <div class="focus-exit-bar" id="focusExitBar">
+          <span>🎯 <strong>Modo Em Treino Ativo</strong> — tela limpa para execução</span>
+          <button type="button" class="btn-gold" style="padding:4px 9px;font-size:11px" onclick="toggleFocusMode(false)">Sair do Foco</button>
         </div>
 
         <div class="sec-title">
@@ -1475,6 +1566,29 @@
                 <input type="number" id="rzHrRest" value="56" placeholder="56" oninput="recalcRunZonesFromInputs()" />
               </div>
             </div>
+            <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
+              <div class="top">
+                <strong style="font-size:12px;color:var(--gold)">🔒 Bloqueio de Alterações Automáticas</strong>
+                <button type="button" id="autoZonesLockBtn" class="chip" onclick="toggleAutoZonesLock()">🔓 Auto-ajuste: Ativo</button>
+              </div>
+              <div class="meta" style="margin-top:2px">Recomendado quando seu treinador usa TrainingPeaks / Garmin e define zonas fixas manualmente.</div>
+
+              <div class="top" style="margin-top:9px">
+                <strong style="font-size:12px">❤️ Zonas de FC Manuais (Z1–Z5)</strong>
+                <button type="button" id="manualHrModeBtn" class="chip" onclick="toggleManualHrZonesMode()">📐 Usar Fórmula Karvonen</button>
+              </div>
+              <div id="manualHrZonesEditor" style="display:none;margin-top:6px">
+                <div class="meta" style="margin-bottom:4px">Defina o limite superior (bpm) de cada zona:</div>
+                <div class="form-grid" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-top:4px">
+                  <div class="field"><label>Z1 máx</label><input type="number" id="mhr_z1" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z2 máx</label><input type="number" id="mhr_z2" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z3 máx</label><input type="number" id="mhr_z3" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z4 máx</label><input type="number" id="mhr_z4" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z5 máx</label><input type="number" id="mhr_z5" oninput="saveManualHrZones()" /></div>
+                </div>
+              </div>
+            </div>
+
             <div id="runZonesList" style="margin-top:8px"></div>
             <div class="sec-title" style="margin:12px 0 4px"><span>🏁 Preditor de Provas (Riegel / VDOT)</span></div>
             <div id="runRacePredictions" class="pred-grid"></div>
@@ -1534,15 +1648,26 @@
               </div>
               <div class="field">
                 <label>Progressão Automática</label>
-                <select id="rwProgRule" onchange="renderRunningSuite()">
+                <select id="rwProgRule" onchange="saveRunProgSettings();renderRunningSuite()">
                   <option value="none">Sem progressão automática</option>
                   <option value="plus_rep">+1 repetição / semana</option>
                   <option value="faster_pace">-5s/km a cada 2 semanas</option>
                 </select>
               </div>
+              <div class="field">
+                <label>Semanas / Ciclos Aplicados</label>
+                <input type="number" min="1" max="24" id="rwProgWeeks" value="1" oninput="saveRunProgSettings();renderRunningSuite()" />
+              </div>
+              <div class="field" style="grid-column:span 2">
+                <div class="top">
+                  <span class="meta" id="rwProgStatusText">Progressão ativa no construtor</span>
+                  <button type="button" id="rwProgLockBtn" class="chip" onclick="toggleRunProgAutoLock()">🔓 Auto-progressão: Ativa</button>
+                </div>
+              </div>
             </div>
 
             <button type="button" class="btn-green" style="width:100%;margin-top:8px;font-size:12px;padding:8px" onclick="saveCurrentRunWorkoutToLibrary()">💾 Salvar Treino na Biblioteca de Corrida</button>
+            <div id="rwProgPreviewBox" class="hist-item" style="margin-top:8px"></div>
 
             <div style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--border)">
               <div class="top">
@@ -1889,6 +2014,14 @@
 
       <div class="form-grid">
         <div class="field" style="grid-column:span 2">
+          <label>Dados das Últimas 12 Semanas para Enviar à IA</label>
+          <select id="evoDataScope" onchange="updateEvolve12wPreview()">
+            <option value="both" selected>🔄 Musculação + Cardio (Integrado)</option>
+            <option value="strength">🏋️ Apenas Musculação (Cargas, Séries e PRs)</option>
+            <option value="cardio">🏃 Apenas Cardio &amp; Esportes (Corrida, Ritmo, FC e Distância)</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:span 2">
           <label>Treino Ativo Base para Evolução</label>
           <select id="evoProgramSelect"></select>
         </div>
@@ -1992,7 +2125,31 @@
         <button style="padding:5px 9px;font-size:12px" onclick="closeManualModal()">✕</button>
       </div>
 
-      <div class="hist-item">
+      <div class="hist-item" style="border-color:rgba(217,119,6,.45)">
+        <strong style="font-size:13px;color:var(--gold)">⌚ Exportar e Importar com Relógios (Garmin, Apple Watch, Samsung)</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • <b>Enviar treino/teste ao relógio:</b> em <b>Evolução &gt; 🏃 Atividades &gt; 🎯 Teste &amp; Relógio</b> ou <b>🛠️ Treino / .FIT</b>, baixe o arquivo <code>.fit</code> / <code>.tcx</code> ou use <b>📱 Guia Relógio</b> para montar etapas (aquecimento, tiros/subida/intervalado, recuperação e desaquecimento).<br>
+          • <b>Importar atividades realizadas:</b> em <b>Evolução &gt; 🏃 Atividades &gt; ⌚ Importar atividade</b>, envie arquivos <code>.gpx</code>, <code>.tcx</code>, <code>.csv</code> (Garmin Connect / Samsung Health) ou <code>.xml</code> (<code>export.xml</code> do Apple Saúde). Se um teste/corrida mostrar evolução de ritmo, o app sugere recalibrar zonas e VDOT na hora.
+        </div>
+      </div>
+
+      <div class="hist-item" style="border-color:rgba(37,99,235,.4)">
+        <strong style="font-size:13px;color:var(--blue)">📥 Outros Apps, Planilhas e Cópia de Segurança</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • <b>Bioimpedância (balança/planilha):</b> em <b>Evolução &gt; ⚖️ Bioimpedância &gt; Nova medição corporal</b>, importe <code>.xlsx</code>, <code>.xls</code> ou <code>.csv</code> para atualizar peso, gordura, massa muscular, água corporal, gordura visceral e IMC.<br>
+          • <b>Fichas e Backup (.json):</b> use <b>Compartilhar Ficha</b> / <b>Importar Ficha</b> para mover treinos entre dispositivos ou apps compatíveis, e <b>Exportar Backup</b> / <b>Restaurar Backup</b> para proteger todo o histórico.
+        </div>
+      </div>
+
+      <div class="hist-item" style="border-color:rgba(5,150,105,.4)">
+        <strong style="font-size:13px;color:var(--green)">🤖 Usar a IA para Ajustar Treinos (12 Semanas: Força, Cardio ou Ambos)</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
+          • <b>Criar treino do zero:</b> em <b>Meu Treino &gt; + Criar / Importar &gt; Montar com IA</b>, responda o questionário, copie o prompt e importe o <code>.json</code> retornado pela IA.<br>
+          • <b>Ajustar / evoluir ciclo com histórico de 12 semanas:</b> em <b>🔄 Ciclos &gt; 🚀 Evoluir Meu Treino com IA</b>, escolha se deseja enviar à IA <b>Musculação + Cardio (Integrado)</b>, <b>Apenas Musculação</b> ou <b>Apenas Cardio &amp; Esportes</b>, cole o prompt na sua IA e importe o novo <code>.json</code> de volta.
+        </div>
+      </div>
+
+      <div class="hist-item" style="display:none">
         <strong style="font-size:13px;color:var(--gold)">1. Dashboard Inicial e Acesso Rápido ao Treino</strong>
         <div class="meta" style="margin-top:4px;line-height:1.45;color:#cbd5e1">
           • A tela <b>Início</b> mostra sua meta semanal, volume, atividades recentes, composição corporal e um botão direto para o próximo dia de <b>Meu Treino</b>.<br>
@@ -3386,6 +3543,7 @@
 
       // Última bioimpedância
       const lastBBox = document.getElementById("dashLastBodyBox");
+      renderCrossDomainInsights();
       if (lastBBox) {
         const latestB = (db.body || [])[0];
         if (latestB) {
@@ -3657,6 +3815,137 @@ ${getJsonSchemaInstructions()}`;
       return { totalSessions, totalSets, totalVol, exStats, notesRecent, cardioSummary };
     }
 
+    
+    let focusModeActive = false;
+    function toggleFocusMode(force) {
+      focusModeActive = typeof force === "boolean" ? force : !focusModeActive;
+      document.body.classList.toggle("focus-mode", focusModeActive);
+      const btn = document.getElementById("focusModeBtn");
+      if (btn) btn.classList.toggle("btn-gold", focusModeActive);
+      const boxes = document.querySelectorAll("#viewTreino .box");
+      boxes.forEach((b, idx) => {
+        if (focusModeActive) {
+          if (b.querySelector("#baseList") || b.querySelector("#dTitle") || b.querySelector("#sessionNote")) {
+            b.classList.add("active-focus-box");
+          }
+        } else {
+          b.classList.remove("active-focus-box");
+        }
+      });
+    }
+
+    function renderSessionPrepChecklist() {
+      const el = document.getElementById("sessionPrepChecklist");
+      if (!el) return;
+      if (!db.prepChecks) db.prepChecks = { watch: false, water: false, warmup: false };
+      const items = [
+        { k: "watch", lbl: "⌚ Relógio / Plano pronto" },
+        { k: "water", lbl: "💧 Água / Hidratação" },
+        { k: "warmup", lbl: "🔥 Aquecimento mobilidade" }
+      ];
+      el.innerHTML = items.map(it => {
+        const on = Boolean(db.prepChecks[it.k]);
+        return `<button type="button" class="prep-chk ${on ? "checked" : ""}" onclick="togglePrepCheck('${it.k}')">${on ? "✓ " : ""}${it.lbl}</button>`;
+      }).join("");
+    }
+
+    function togglePrepCheck(k) {
+      if (!db.prepChecks) db.prepChecks = { watch: false, water: false, warmup: false };
+      db.prepChecks[k] = !db.prepChecks[k];
+      save();
+      renderSessionPrepChecklist();
+    }
+
+    function getLastDoneLabelForRunKind(kind) {
+      const runs = (db.activities || []).filter(a => a.type === "Corrida");
+      const kLow = (kind || "").toLowerCase();
+      const match = runs.find(r => {
+        const t = (r.title || "").toLowerCase();
+        if (kLow.includes("subida")) return t.includes("subida") || t.includes("ladeira") || (r.elev && r.elev > 60);
+        if (kLow.includes("tiro")) return t.includes("tiro") || t.includes("400") || t.includes("200") || t.includes("sprint");
+        if (kLow.includes("interval")) return t.includes("interval") || t.includes("1000") || t.includes("1k") || t.includes("limiar");
+        if (kLow.includes("long")) return t.includes("long") || (r.distKm && r.distKm >= 10);
+        if (kLow.includes("rodagem")) return t.includes("rodagem") || t.includes("base") || t.includes("leve");
+        return false;
+      });
+      return match ? `Último: ${match.date}` : "Ainda não registrado";
+    }
+
+    function renderCrossDomainInsights() {
+      const el = document.getElementById("dashCrossInsightsList");
+      if (!el) return;
+      const weekHist = (db.hist || []).filter(h => isDateInPeriod(h.date, "week"));
+      const weekActs = (db.activities || []).filter(a => isDateInPeriod(a.date, "week"));
+
+      let legSets = 0;
+      weekHist.forEach(h => {
+        (h.items || []).forEach(it => {
+          if (getExerciseGroup(it.name) === "Pernas") legSets += (Number(it.sets) || 0);
+        });
+      });
+
+      const hasRunOrHill = weekActs.some(a => a.type === "Corrida" || (a.elev && a.elev > 50));
+      const insights = [];
+
+      if (legSets >= 10 && hasRunOrHill) {
+        insights.push("🦵 <strong>Pernas + Corrida/Subida:</strong> você acumulou <b>" + legSets + " séries de pernas</b> e corrida/elevação nesta semana. Se sentir fadiga muscular, prefira rodagem leve (Z2) ou descanso.");
+      } else if (legSets > 0 && !hasRunOrHill) {
+        insights.push("🦵 <strong>Força de Pernas:</strong> " + legSets + " séries nos últimos 7 dias. Boa base para treinos de tiro em subida ou ritmo sem sobrecarregar articulações.");
+      }
+
+      const bodyArr = db.body || [];
+      if (bodyArr.length >= 2) {
+        const latest = bodyArr[0];
+        const prev = bodyArr[Math.min(bodyArr.length - 1, 4)];
+        const dw = Number((latest.weight - prev.weight).toFixed(1));
+        const df = (latest.fat != null && prev.fat != null) ? Number((latest.fat - prev.fat).toFixed(1)) : null;
+        if (df !== null && df < 0 && Math.abs(dw) <= 2.5) {
+          insights.push("⚖️ <strong>Recomposição Corporal:</strong> gordura corporal em queda (<b>" + df + "%</b>) com peso estável (" + latest.weight + " kg). Sinal positivo da combinação de treino e recuperação.");
+        } else if (dw !== 0) {
+          insights.push("⚖️ <strong>Tendência Corporal:</strong> variação de <b>" + (dw > 0 ? "+" : "") + dw + " kg</b> (" + prev.weight + " kg → " + latest.weight + " kg)" + (df !== null ? " e " + (df > 0 ? "+" : "") + df + "% de gordura" : "") + ".");
+        }
+      }
+
+      const runs = (db.activities || []).filter(a => a.type === "Corrida" && a.distKm > 0 && a.durMin > 0);
+      if (runs.length >= 2) {
+        const paceLatest = runs[0].durMin / runs[0].distKm;
+        const pacePrev = runs[runs.length - 1].durMin / runs[runs.length - 1].distKm;
+        if (paceLatest < pacePrev) {
+          insights.push("🏃 <strong>Ritmo de Corrida:</strong> pace mais recente (<b>" + formatPaceMinKm(runs[0].durMin, runs[0].distKm) + "</b>) mais rápido que o registro anterior (" + formatPaceMinKm(runs[runs.length - 1].durMin, runs[runs.length - 1].distKm) + ").");
+        }
+      }
+
+      if (!insights.length) {
+        insights.push("💡 Conclua treinos de força, registre/importe atividades e medições corporais para ver leituras cruzadas automáticas aqui.");
+      }
+
+      el.innerHTML = insights.map(txt => `<div class="cross-insight-card">${txt}</div>`).join("");
+    }
+
+    function updateEvolve12wPreview() {
+      const scope = document.getElementById("evoDataScope")?.value || "both";
+      const stats = getLast12WeeksSummary();
+      const box = document.getElementById("evo12wStatsBox");
+      if (!box) return;
+      const topEx = Object.entries(stats.exStats)
+        .sort((a, b) => b[1].sessions - a[1].sessions)
+        .slice(0, 4)
+        .map(([n, st]) => `${n} (máx ${st.maxW}kg, ${st.sessions}x)`)
+        .join(" • ");
+
+      const showStrength = scope === "both" || scope === "strength";
+      const showCardio = scope === "both" || scope === "cardio";
+
+      box.innerHTML = `
+        <strong style="font-size:12px;color:var(--gold);display:block">📊 Resumo das Últimas 12 Semanas (${scope === "both" ? "Força + Cardio" : (scope === "strength" ? "Apenas Musculação" : "Apenas Cardio")})</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.4;color:var(--text-soft)">
+          ${showStrength ? `• <b>Força:</b> ${stats.totalSessions} sessões • ${stats.totalSets} séries • Volume: <b>${stats.totalVol.toLocaleString("pt-BR")} kg</b><br>` : ""}
+          ${showStrength && topEx ? `• Principais cargas: ${topEx}<br>` : ""}
+          ${showCardio ? `• <b>Cardio:</b> ${stats.cardioSummary}` : ""}
+        </div>
+      `;
+    }
+
     function openEvolveModal() {
       const sel = document.getElementById("evoProgramSelect");
       if (sel) {
@@ -3667,22 +3956,7 @@ ${getJsonSchemaInstructions()}`;
         }
       }
 
-      const stats = getLast12WeeksSummary();
-      const box = document.getElementById("evo12wStatsBox");
-      if (box) {
-        const topEx = Object.entries(stats.exStats)
-          .sort((a, b) => b[1].sessions - a[1].sessions)
-          .slice(0, 5)
-          .map(([n, st]) => `${n} (máx ${st.maxW}kg, ${st.sessions}x)`)
-          .join(" • ");
-        box.innerHTML = `
-          <strong style="font-size:12px;color:var(--gold);display:block">📊 Resumo das Últimas 12 Semanas</strong>
-          <div class="meta" style="margin-top:4px;line-height:1.4;color:#cbd5e1">
-            • <b>${stats.totalSessions}</b> sessões concluídas • <b>${stats.totalSets}</b> séries • Volume: <b>${stats.totalVol.toLocaleString("pt-BR")} kg</b><br>
-            ${topEx ? `• Principais cargas: ${topEx}` : "• Ainda sem sessões registradas nas últimas 12 semanas (a IA usará a estrutura atual do treino)."}
-          </div>
-        `;
-      }
+      updateEvolve12wPreview();
 
       document.getElementById("evolveModal").classList.add("open");
     }
@@ -3713,20 +3987,28 @@ ${getJsonSchemaInstructions()}`;
 
       const notesText = stats.notesRecent.length ? stats.notesRecent.join("\n") : "Nenhuma observação registrada.";
 
-      const promptStr = `Atue como treinador especialista em periodização e evolução de treinamento. Preciso evoluir meu programa atual para um novo ciclo com base no meu desempenho das últimas 12 semanas.
+      const scope = document.getElementById("evoDataScope")?.value || "both";
+      const includeStrength = scope === "both" || scope === "strength";
+      const includeCardio = scope === "both" || scope === "cardio";
 
-1. PROGRAMA ATUAL (${prog ? prog.name : "Atual"}):
-${progSummary}
-
-2. HISTÓRICO E PERFORMANCE DAS ÚLTIMAS 12 SEMANAS:
+      const strengthBlock = includeStrength ? `HISTÓRICO DE MUSCULAÇÃO (ÚLTIMAS 12 SEMANAS):
 - Total de treinos realizados: ${stats.totalSessions}
 - Total de séries: ${stats.totalSets}
 - Volume acumulado: ${stats.totalVol} kg
 Desempenho por exercício:
-${perfLines}
+${perfLines}` : `HISTÓRICO DE MUSCULAÇÃO: Omitido a pedido do usuário (foco exclusivo em cardio/esportes).`;
 
-Atividades aeróbicas/complementares (Garmin/Samsung/Apple) nas últimas 12 semanas:
-- ${stats.cardioSummary}
+      const cardioBlock = includeCardio ? `HISTÓRICO DE CARDIO & ESPORTES (ÚLTIMAS 12 SEMANAS - Garmin/Samsung/Apple):
+- ${stats.cardioSummary}` : `HISTÓRICO DE CARDIO & ESPORTES: Omitido a pedido do usuário (foco exclusivo em musculação).`;
+
+      const promptStr = `Atue como treinador especialista em periodização e evolução de treinamento. Preciso evoluir meu programa atual para um novo ciclo com base no recorte selecionado das últimas 12 semanas (${scope === "both" ? "Musculação + Cardio" : (scope === "strength" ? "Apenas Musculação" : "Apenas Cardio")}).
+
+1. PROGRAMA ATUAL (${prog ? prog.name : "Atual"}):
+${progSummary}
+
+2. ${strengthBlock}
+
+3. ${cardioBlock}
 
 Observações das sessões recentes:
 ${notesText}
@@ -5226,6 +5508,7 @@ ${getJsonSchemaInstructions()}`;
       const pct = tot ? Math.round((ok/tot)*100) : 0;
       document.getElementById("progTxt").textContent = `${ok}/${tot} séries da base (${pct}%)`;
       document.getElementById("progBar").style.width = pct + "%";
+      renderSessionPrepChecklist();
     }
 
     function renderCiclos() {
@@ -7040,13 +7323,24 @@ ${getJsonSchemaInstructions()}`;
       const hrMax = Math.max(120, Number(rp.hrMax) || 184);
       const hrRest = Math.max(35, Math.min(hrMax - 20, Number(rp.hrRest) || 56));
       const hrr = hrMax - hrRest;
-      const hrZones = [
+      let hrZones = [
         { z: "Z1", lo: Math.round(hrRest + hrr * 0.50), hi: Math.round(hrRest + hrr * 0.60) },
         { z: "Z2", lo: Math.round(hrRest + hrr * 0.60), hi: Math.round(hrRest + hrr * 0.70) },
         { z: "Z3", lo: Math.round(hrRest + hrr * 0.70), hi: Math.round(hrRest + hrr * 0.80) },
         { z: "Z4", lo: Math.round(hrRest + hrr * 0.80), hi: Math.round(hrRest + hrr * 0.90) },
         { z: "Z5", lo: Math.round(hrRest + hrr * 0.90), hi: hrMax }
       ];
+
+      if (rp.manualHrEnabled && Array.isArray(rp.manualHrCaps) && rp.manualHrCaps.length === 5) {
+        const caps = rp.manualHrCaps.map(c => Number(c) || 0);
+        hrZones = [
+          { z: "Z1", lo: hrRest, hi: caps[0] || hrZones[0].hi },
+          { z: "Z2", lo: (caps[0] || hrZones[0].hi) + 1, hi: caps[1] || hrZones[1].hi },
+          { z: "Z3", lo: (caps[1] || hrZones[1].hi) + 1, hi: caps[2] || hrZones[2].hi },
+          { z: "Z4", lo: (caps[2] || hrZones[2].hi) + 1, hi: caps[3] || hrZones[3].hi },
+          { z: "Z5", lo: (caps[3] || hrZones[3].hi) + 1, hi: caps[4] || hrMax }
+        ];
+      }
 
       const predictions = [3, 5, 10, 21.0975, 42.195].map(d => {
         const predSec = totSec * Math.pow(d / distKm, 1.06);
@@ -7057,7 +7351,66 @@ ${getJsonSchemaInstructions()}`;
       return { vdot, paceZones, hrZones, predictions };
     }
 
+    
+    function toggleAutoZonesLock() {
+      const rp = getRunProfile();
+      rp.autoAdjustLocked = !Boolean(rp.autoAdjustLocked);
+      save();
+      syncRunZonesUiControls();
+      renderRunningSuite();
+    }
+
+    function toggleManualHrZonesMode() {
+      const rp = getRunProfile();
+      if (!Array.isArray(rp.manualHrCaps) || rp.manualHrCaps.length !== 5) {
+        const z = getCalculatedRunZones();
+        rp.manualHrCaps = z.hrZones.map(x => x.hi);
+      }
+      rp.manualHrEnabled = !Boolean(rp.manualHrEnabled);
+      save();
+      syncRunZonesUiControls();
+      renderRunningSuite();
+    }
+
+    function saveManualHrZones() {
+      const rp = getRunProfile();
+      const caps = [1, 2, 3, 4, 5].map(i => parseInt(document.getElementById("mhr_z" + i)?.value, 10) || 0);
+      rp.manualHrCaps = caps;
+      rp.manualHrEnabled = true;
+      save();
+      renderRunningSuite();
+    }
+
+    function syncRunZonesUiControls() {
+      const rp = getRunProfile();
+      const lockBtn = document.getElementById("autoZonesLockBtn");
+      if (lockBtn) {
+        const locked = Boolean(rp.autoAdjustLocked);
+        lockBtn.textContent = locked ? "🔒 Auto-ajuste: Desabilitado" : "🔓 Auto-ajuste: Ativo";
+        lockBtn.classList.toggle("active", locked);
+      }
+      const modeBtn = document.getElementById("manualHrModeBtn");
+      const editor = document.getElementById("manualHrZonesEditor");
+      const manualOn = Boolean(rp.manualHrEnabled);
+      if (modeBtn) {
+        modeBtn.textContent = manualOn ? "✏️ FC Manual: Ativa" : "📐 Usar Fórmula Karvonen";
+        modeBtn.classList.toggle("active", manualOn);
+      }
+      if (editor) {
+        editor.style.display = manualOn ? "block" : "none";
+      }
+      const z = getCalculatedRunZones();
+      const caps = (Array.isArray(rp.manualHrCaps) && rp.manualHrCaps.length === 5)
+        ? rp.manualHrCaps
+        : z.hrZones.map(x => x.hi);
+      [1, 2, 3, 4, 5].forEach((i, idx) => {
+        const inp = document.getElementById("mhr_z" + i);
+        if (inp && document.activeElement !== inp) inp.value = caps[idx];
+      });
+    }
+
     function recalcRunZonesFromInputs() {
+      syncRunZonesUiControls();
       const rp = getRunProfile();
       rp.distKm = parseFloat(document.getElementById("rzDistKm")?.value) || 5;
       rp.timeStr = (document.getElementById("rzTimeStr")?.value || "23:30").trim();
@@ -7068,6 +7421,7 @@ ${getJsonSchemaInstructions()}`;
     }
 
     function switchRunSubTab(sub) {
+      syncRunZonesUiControls();
       activeRunSubTab = sub;
       ["test", "zones", "builder", "evo"].forEach(k => {
         const panel = document.getElementById("runSub_" + k);
@@ -7264,12 +7618,15 @@ ${getJsonSchemaInstructions()}`;
         lines = spec.blocks.map((b, i) => `${i + 1}. ${b.label}`);
       } else {
         title = document.getElementById("rwName")?.value || "Treino de Corrida";
-        const reps = Math.max(1, parseInt(document.getElementById("rwRepeatCount")?.value, 10) || 1);
+        const progCfg = getEffectiveRunWorkoutConfig();
+        const reps = progCfg.effectiveReps;
         const zInfo = getCalculatedRunZones();
         lines = runWorkoutSteps.map((s, i) => {
           const amt = s.durType === "dist" ? `${s.val}m` : `${Math.round(s.val / 60)}'${s.val % 60 ? (s.val % 60) + '"' : ""}`;
           const zObj = zInfo.paceZones.find(z => z.z === s.target);
-          const paceHint = zObj ? ` (${formatPaceSecPerKm(zObj.minSec)}–${formatPaceSecPerKm(zObj.maxSec)})` : "";
+          const minP = zObj ? Math.max(150, zObj.minSec - progCfg.paceDeltaSecPerKm) : 0;
+          const maxP = zObj ? Math.max(150, zObj.maxSec - progCfg.paceDeltaSecPerKm) : 0;
+          const paceHint = zObj ? ` (${formatPaceSecPerKm(minP)}–${formatPaceSecPerKm(maxP)})` : "";
           return `${i + 1}. [${s.kind.toUpperCase()}] ${amt} • Alvo ${s.target}${paceHint}`;
         });
         lines.push(`Repetição do bloco principal: ${reps}×`);
@@ -7423,8 +7780,88 @@ ${lines.join("
       `).join("");
     }
 
+    
+    function getRunProgState() {
+      if (!db.runProg) {
+        db.runProg = { rule: "none", weeks: 1, locked: false };
+      }
+      return db.runProg;
+    }
+
+    function saveRunProgSettings() {
+      const rp = getRunProfile();
+      const st = getRunProgState();
+      if (rp.autoAdjustLocked || st.locked) {
+        syncRunProgUiControls();
+        return;
+      }
+      st.rule = document.getElementById("rwProgRule")?.value || "none";
+      st.weeks = Math.max(1, Math.min(24, parseInt(document.getElementById("rwProgWeeks")?.value, 10) || 1));
+      save();
+      syncRunProgUiControls();
+    }
+
+    function toggleRunProgAutoLock() {
+      const st = getRunProgState();
+      st.locked = !Boolean(st.locked);
+      save();
+      syncRunProgUiControls();
+      renderRunningSuite();
+    }
+
+    function syncRunProgUiControls() {
+      const rp = getRunProfile();
+      const st = getRunProgState();
+      const isBlocked = Boolean(rp.autoAdjustLocked || st.locked);
+
+      const ruleSel = document.getElementById("rwProgRule");
+      const wksInp = document.getElementById("rwProgWeeks");
+      const lockBtn = document.getElementById("rwProgLockBtn");
+      const statusTxt = document.getElementById("rwProgStatusText");
+
+      if (ruleSel && document.activeElement !== ruleSel) ruleSel.value = st.rule || "none";
+      if (wksInp && document.activeElement !== wksInp) wksInp.value = st.weeks || 1;
+      if (lockBtn) {
+        lockBtn.textContent = isBlocked ? "🔒 Auto-progressão: Bloqueada" : "🔓 Auto-progressão: Ativa";
+        lockBtn.classList.toggle("active", isBlocked);
+      }
+      if (statusTxt) {
+        statusTxt.textContent = rp.autoAdjustLocked
+          ? "Bloqueado pelo modo TrainingPeaks / treinador"
+          : (st.locked ? "Progressão automática travada manualmente" : "Aplicado ao .FIT / .TCX / Guia");
+      }
+    }
+
+    function getEffectiveRunWorkoutConfig() {
+      const rp = getRunProfile();
+      const st = getRunProgState();
+      const baseReps = Math.max(1, Math.min(30, parseInt(document.getElementById("rwRepeatCount")?.value, 10) || 1));
+      const isBlocked = Boolean(rp.autoAdjustLocked || st.locked);
+      const rule = isBlocked ? "none" : (st.rule || "none");
+      const weeks = Math.max(1, Math.min(24, Number(st.weeks) || 1));
+
+      let effectiveReps = baseReps;
+      let paceDeltaSecPerKm = 0;
+      let summaryNote = "Sem progressão automática aplicada.";
+
+      if (!isBlocked && rule === "plus_rep") {
+        effectiveReps = Math.min(35, baseReps + weeks);
+        summaryNote = `+${weeks} repetição(ões): ${baseReps}× → ${effectiveReps}× no bloco principal.`;
+      } else if (!isBlocked && rule === "faster_pace") {
+        const twoWeekBlocks = Math.floor(weeks / 2);
+        paceDeltaSecPerKm = twoWeekBlocks * 5;
+        summaryNote = paceDeltaSecPerKm > 0
+          ? `${paceDeltaSecPerKm}s/km mais rápido (${weeks} sem) nos ritmos alvo do treino.`
+          : "Configure 2+ semanas para aplicar -5s/km a cada 2 semanas.";
+      } else if (isBlocked) {
+        summaryNote = "🔒 Alteração automática desabilitada — mantendo exatamente os parâmetros definidos.";
+      }
+
+      return { effectiveReps, paceDeltaSecPerKm, summaryNote, isBlocked };
+    }
+
     function expandRepeatedSteps() {
-      const reps = Math.max(1, Math.min(30, parseInt(document.getElementById("rwRepeatCount")?.value, 10) || 1));
+      const reps = getEffectiveRunWorkoutConfig().effectiveReps;
       const expanded = [];
       runWorkoutSteps.forEach(st => {
         if (st.kind === "interval" || st.kind === "recover") {
@@ -7617,6 +8054,10 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
       const box = document.getElementById("recalSummaryBox");
       if (!box) return;
       const rp = getRunProfile();
+      if (rp.autoAdjustLocked) {
+        box.innerHTML = `<div class="meta">🔒 Alterações automáticas de zonas/ritmos desabilitadas (modo TrainingPeaks / treinador).</div>`;
+        return;
+      }
       const curSecPerKm = parseMmSsToSeconds(rp.timeStr) / Math.max(0.5, Number(rp.distKm) || 5);
       const runs = (db.activities || []).filter(a => a.type === "Corrida" && a.distKm >= 2.5 && a.durMin > 0);
       if (!runs.length) return;
@@ -7759,6 +8200,12 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
         }
       }
 
+      syncRunProgUiControls();
+      const progCfg = getEffectiveRunWorkoutConfig();
+      const progPrevBox = document.getElementById("rwProgPreviewBox");
+      if (progPrevBox) {
+        progPrevBox.innerHTML = `<div class="meta" style="color:var(--text-soft)">${progCfg.summaryNote}</div>`;
+      }
       const sugWkt = getSuggestedLongTermRunWorkout();
       const sugBadge = document.getElementById("runSuggestedBadge");
       if (sugBadge && sugWkt) sugBadge.textContent = `Sugestão: ${sugWkt.kind}`;
@@ -7773,7 +8220,7 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
               <div class="top">
                 <div>
                   <strong style="font-size:12.5px">${isSug ? "⚡ " : ""}${w.name}</strong>
-                  <div class="meta">${w.kind} • ${w.repeatCount > 1 ? w.repeatCount + "x repetições" : "Bloco contínuo"}</div>
+                  <div class="meta">${w.kind} • ${w.repeatCount > 1 ? w.repeatCount + "x repetições" : "Bloco contínuo"} • ${getLastDoneLabelForRunKind(w.kind)}</div>
                 </div>
                 <button type="button" class="${isSug ? "btn-green" : "btn-gold"}" style="padding:5px 9px;font-size:11px" onclick="selectRunWorkoutFromLibrary('${w.id}', false)">Usar este</button>
               </div>
