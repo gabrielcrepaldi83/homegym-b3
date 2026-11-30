@@ -1052,6 +1052,82 @@
       margin-top: 3px;
     }
 
+    /* GYM-HAND ERGONOMICS & ONE-HAND MODE */
+    body.gym-hand .set {
+      grid-template-columns: 32px 1fr 1fr 44px 50px;
+      gap: 7px;
+      padding: 9px 8px;
+    }
+    body.gym-hand .set select,
+    body.gym-hand .set input {
+      min-height: 44px;
+      font-size: 15px;
+      padding: 8px 6px;
+    }
+    body.gym-hand .set .btn-mini,
+    body.gym-hand .set .chk {
+      min-height: 44px;
+      font-size: 15px;
+      border-radius: 10px;
+    }
+    body.gym-hand .set-controls button {
+      min-height: 40px;
+      font-size: 12.5px;
+    }
+    .last-diff-bar {
+      font-size: 11px;
+      color: var(--text-soft);
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sync-pill {
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sync-pill.ok {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(5,150,105,.35);
+    }
+    .sync-pill.pending {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid rgba(217,119,6,.35);
+    }
+    .run-block-card {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .celeb-prog-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+    .celeb-prog-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
   </style>
 </head>
 <body>
@@ -1239,6 +1315,7 @@
               <div class="meta" id="dSub"></div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+              <button id="gymHandBtn" style="font-size:11px;padding:5px 8px" onclick="toggleGymHandMode()" title="Modo Mão Única / Ginásio: botões maiores e alto contraste para clique fácil entre séries">🖐️ Toque+</button>
               <button id="focusModeBtn" style="font-size:11px;padding:5px 8px" onclick="toggleFocusMode()" title="Modo Em Treino: tela limpa focada na execução sem distrações">🎯 Foco</button>
               <button id="blitzModeBtn" style="font-size:11px;padding:5px 8px" onclick="toggleBlitzMode()" title="Modo Express 25 min: foca nos exercícios principais com 2 séries de trabalho e descanso otimizado">⚡ 25min</button>
               <button id="editRoutineBtn" style="font-size:11px;padding:5px 9px" onclick="toggleEditRoutine()">✏️ Editar</button>
@@ -1331,39 +1408,49 @@
 
         <!-- SUB-ABA A: TESTE DE ESFORÇO MÁXIMO (GERAR P/ RELÓGIO + UPLOAD & RECALIBRAR) -->
         <div id="runSub_test" style="margin-top:8px">
-          <div class="meta" style="line-height:1.4">
-            Gere um protocolo de esforço máximo (ex.: <b>Teste 3 km / 12 min Cooper / Escada 400m-1km-3km</b>), envie/lance no relógio e depois importe o arquivo da corrida para recalibrar suas zonas e treinos.
-          </div>
-          <div class="form-grid" style="margin-top:8px">
-            <div class="field">
-              <label>Protocolo do Teste</label>
-              <select id="maxTestProtocol" onchange="renderMaxTestPreview()">
-                <option value="3k_tt">Esforço Máximo 3 km (Time Trial)</option>
-                <option value="5k_tt">Esforço Máximo 5 km (Time Trial)</option>
-                <option value="12m_cooper">Teste de 12 Minutos (Cooper)</option>
-                <option value="step_max">Escada Esforço Máx (1km + 3km c/ rec.)</option>
-              </select>
+          <div class="run-block-card">
+            <div class="top">
+              <strong style="font-size:12.5px;color:var(--gold)">1️⃣ Preparar &amp; Enviar Teste ao Relógio</strong>
+              <span class="sync-pill ok" id="watchSyncStatusPill">⌚ Pronto p/ exportar</span>
             </div>
-            <div class="field">
-              <label>Aquecimento (min em Z2)</label>
-              <input type="number" min="5" max="30" value="10" id="maxTestWarmup" oninput="renderMaxTestPreview()" />
+            <div class="meta" style="margin-top:3px;line-height:1.4">
+              Escolha o protocolo de esforço máximo, gere o <code>.FIT</code> ou copie o roteiro passo a passo para o pulso.
             </div>
-          </div>
-          <div id="maxTestPreviewBox" class="hist-item" style="margin-top:8px"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
-            <button type="button" class="btn-gold" style="padding:9px;font-size:12px" onclick="downloadMaxTestFit()">⌚ Baixar Teste .FIT</button>
-            <button type="button" class="btn-blue" style="padding:9px;font-size:12px" onclick="copyWatchSetupGuide('maxtest')">📱 Guia Relógio</button>
+            <div class="form-grid" style="margin-top:8px">
+              <div class="field">
+                <label>Protocolo do Teste</label>
+                <select id="maxTestProtocol" onchange="renderMaxTestPreview()">
+                  <option value="3k_tt">Esforço Máximo 3 km (Time Trial)</option>
+                  <option value="5k_tt">Esforço Máximo 5 km (Time Trial)</option>
+                  <option value="12m_cooper">Teste de 12 Minutos (Cooper)</option>
+                  <option value="step_max">Escada Esforço Máx (1km + 3km c/ rec.)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Aquecimento (min em Z2)</label>
+                <input type="number" min="5" max="30" value="10" id="maxTestWarmup" oninput="renderMaxTestPreview()" />
+              </div>
+            </div>
+            <div id="maxTestPreviewBox" class="hist-item" style="margin-top:8px"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+              <button type="button" class="btn-gold" style="padding:9px;font-size:12px" onclick="downloadMaxTestFit()">⌚ Baixar Teste .FIT</button>
+              <button type="button" class="btn-blue" style="padding:9px;font-size:12px" onclick="copyWatchSetupGuide('maxtest')">📱 Guia Relógio</button>
+            </div>
           </div>
 
-          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
-            <strong style="font-size:12px;color:var(--green);display:block">📥 Upload de Resultado &amp; Recalibração Automática</strong>
-            <div class="meta" style="margin-top:2px">Envie o arquivo (.fit, .gpx, .tcx ou .csv) do teste realizado no relógio ou informe tempo/distância:</div>
+          <div class="run-block-card" style="border-color:rgba(5,150,105,.35)">
+            <div class="top">
+              <strong style="font-size:12.5px;color:var(--green)">2️⃣ Importar Resultado &amp; Recalibrar Zonas</strong>
+              <span class="sync-pill pending" id="recalSyncStatusPill">⏳ Aguardando teste</span>
+            </div>
+            <div class="meta" style="margin-top:3px">Após concluir o teste no relógio, envie o arquivo (<code>.fit</code>, <code>.gpx</code>, <code>.tcx</code> ou <code>.csv</code>) ou lance o tempo manualmente:</div>
             <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap">
               <button type="button" class="btn-green" style="flex:1;padding:9px;font-size:12px" onclick="document.getElementById('recalTestFile').click()">📂 Upload Resultado do Teste</button>
               <input type="file" id="recalTestFile" accept=".fit,.gpx,.tcx,.csv,.xml" style="display:none" onchange="handleMaxTestUploadAndRecalibrate(event)" />
               <button type="button" style="padding:9px 10px;font-size:12px" onclick="openManualTestRecalibrate()">✏️ Inserir Tempo</button>
             </div>
             <div id="recalSummaryBox" style="margin-top:8px"></div>
+            <div id="recalHistoryBox" style="margin-top:8px"></div>
           </div>
         </div>
 
@@ -1431,6 +1518,7 @@
               <label>Modelo Rápido</label>
               <div style="display:flex;gap:5px;align-items:center">
                 <select id="rwPresetSel" style="flex:1" onchange="applyRunWorkoutPreset(this.value)">
+                  <option value="iniciante_cam">🚶 Iniciante / Retorno (Caminhada + Corrida)</option>
                   <option value="regenerativo">🌱 Regenerativo / Leve (30' Z1–Z2)</option>
                   <option value="rodagem">🏃 Rodagem / Contínuo (40' Z2)</option>
                   <option value="longao">🛣️ Longo (12 km Z2)</option>
@@ -1477,6 +1565,7 @@
               <label>Tipo de Sessão</label>
               <div style="display:flex;gap:5px;align-items:center">
                 <select id="rwSessionKind" style="flex:1">
+                  <option value="Caminhada + Corrida (Iniciante)">🚶 Caminhada + Corrida (Iniciante)</option>
                   <option value="Regenerativo / Leve">🌱 Regenerativo / Leve</option>
                   <option value="Rodagem / Contínuo">🏃 Rodagem / Contínuo</option>
                   <option value="Longo">🛣️ Longo</option>
@@ -1495,6 +1584,7 @@
                 <option value="none">Sem progressão automática</option>
                 <option value="plus_rep">+1 repetição / semana</option>
                 <option value="faster_pace">-5s/km a cada 2 semanas</option>
+                <option value="taper">🏁 Polimento / Pré-Prova (-40% vol., ritmo vivo)</option>
               </select>
             </div>
             <div class="field">
@@ -1537,6 +1627,7 @@
 
         <!-- SUB-ABA D: EVOLUÇÃO DE PACE, EFICIÊNCIA AERÓBICA, POLARIZAÇÃO 80/20 & PRS -->
         <div id="runSub_evo" style="display:none;margin-top:8px">
+          <div id="runWeeklyBalanceBox" style="margin-bottom:8px"></div>
           <div id="runPolarizationBox"></div>
           <div id="runEfficiencyChartBox" style="margin-top:8px"></div>
           <div class="sec-title" style="margin:10px 0 4px"><span>🏆 Recordes Pessoais de Corrida</span></div>
@@ -1835,7 +1926,8 @@
                 <label>Modelo Rápido</label>
                 <div style="display:flex;gap:5px;align-items:center">
                   <select id="rwPresetSel" style="flex:1" onchange="applyRunWorkoutPreset(this.value)">
-                    <option value="regenerativo">🌱 Regenerativo / Leve (30' Z1–Z2)</option>
+                    <option value="iniciante_cam">🚶 Iniciante / Retorno (Caminhada + Corrida)</option>
+                  <option value="regenerativo">🌱 Regenerativo / Leve (30' Z1–Z2)</option>
                     <option value="rodagem">🏃 Rodagem / Contínuo (40' Z2)</option>
                     <option value="longao">🛣️ Longo (12 km Z2)</option>
                     <option value="tiro">⚡ Tiro Curto 8×400m (Z5/Z1)</option>
@@ -1881,7 +1973,8 @@
                 <label>Tipo de Sessão</label>
                 <div style="display:flex;gap:5px;align-items:center">
                   <select id="rwSessionKind" style="flex:1">
-                    <option value="Regenerativo / Leve">🌱 Regenerativo / Leve</option>
+                    <option value="Caminhada + Corrida (Iniciante)">🚶 Caminhada + Corrida (Iniciante)</option>
+                  <option value="Regenerativo / Leve">🌱 Regenerativo / Leve</option>
                     <option value="Rodagem / Contínuo">🏃 Rodagem / Contínuo</option>
                     <option value="Longo">🛣️ Longo</option>
                     <option value="Tiro">⚡ Tiro (Curto / VO2)</option>
@@ -1899,6 +1992,7 @@
                   <option value="none">Sem progressão automática</option>
                   <option value="plus_rep">+1 repetição / semana</option>
                   <option value="faster_pace">-5s/km a cada 2 semanas</option>
+                  <option value="taper">🏁 Polimento / Pré-Prova (-40% vol., ritmo vivo)</option>
                 </select>
               </div>
               <div class="field">
@@ -1941,7 +2035,8 @@
 
           <!-- SUB-ABA D: EVOLUÇÃO DE PACE, EFICIÊNCIA AERÓBICA, POLARIZAÇÃO 80/20 & PRS -->
           <div id="runSub_evo" style="display:none;margin-top:8px">
-            <div id="runPolarizationBox"></div>
+            <div id="runWeeklyBalanceBox" style="margin-bottom:8px"></div>
+          <div id="runPolarizationBox"></div>
             <div id="runEfficiencyChartBox" style="margin-top:8px"></div>
             <div class="sec-title" style="margin:10px 0 4px"><span>🏆 Recordes Pessoais de Corrida</span></div>
             <div id="runPrsBox"></div>
@@ -2602,62 +2697,96 @@
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--green)">🌱 Regenerativo / Leve (Z1–Z2)</strong>
+        <div class="top">
+          <strong style="font-size:13px;color:var(--blue)">🚶 Caminhada + Corrida (Iniciante / Retorno)</strong>
+          <span class="tag muscle">Adaptação Gradual</span>
+        </div>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Alterna blocos curtos de corrida leve com caminhada ativa (ex.: 6× 1' correndo + 2' caminhando) para construir resistência cardiovascular e articular com segurança.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <div class="top">
+          <strong style="font-size:13px;color:var(--green)">🌱 Regenerativo / Leve (Z1–Z2)</strong>
+          <span class="tag">Recuperação Ativa</span>
+        </div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Corrida curta e em ritmo bem confortável (conversa fluida), usada para recuperar o corpo entre sessões mais puxadas sem gerar desgaste adicional.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--blue)">🏃 Rodagem / Contínuo (Z2)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--blue)">🏃 Rodagem / Contínuo (Z2)</strong><span class="tag muscle">Base Aeróbica</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Corrida em ritmo constante e moderado para construir base aeróbica, melhorar a eficiência metabólica e manter o volume semanal.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">🛣️ Longo (Z2)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--gold)">🛣️ Longo (Z2)</strong><span class="tag angle">Resistência &amp; Volume</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Sessão de maior distância (geralmente no fim de semana), feita em ritmo leve ou moderado para aumentar a resistência muscular, articular e mental em provas mais longas.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--danger)">⚡ Tiro (Curto / VO2 • Z5)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--danger)">⚡ Tiro (Curto / VO2 • Z5)</strong><span class="tag max24">VO2 Máx. &amp; Velocidade</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Repetições curtas e muito intensas (ex.: 200m a 400m) com pausas completas ou regenerativas para estimular potência aeróbica (VO2 máx.), velocidade e mecânica de passada.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--gold)">⛰️ Tiro na Rampa / Subida (Força &amp; Potência)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--gold)">⛰️ Tiro na Rampa / Subida (Força &amp; Potência)</strong><span class="tag angle">Força &amp; Impulsão</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Repetições intensas em aclive (ex.: 100m a 300m) com retorno trotando/caminhando. Desenvolve força específica de pernas, impulsão e economia de corrida com menor impacto articular.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--danger)">🔥 Intervalado (Médio / Longo • Z4–Z5)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--danger)">🔥 Intervalado (Médio / Longo • Z4–Z5)</strong><span class="tag max24">Tolerância ao Lactato</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Alterna blocos sustentados em alta intensidade (ex.: 800m a 1.600m ou 3–6 min) com intervalos controlados de trote ou caminhada para elevar tolerância ao lactato e velocidade sustentada.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--blue)">🔀 Fartlek (Variação de Ritmo)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--blue)">🔀 Fartlek (Variação de Ritmo)</strong><span class="tag muscle">Mudança de Ritmo</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Variação de ritmo livre ou estruturada durante a corrida contínua (ex.: acelerar por 1–2 min e voltar ao trote leve sem parar), trabalhando mudanças de velocidade sem rigidez de pista.
         </div>
       </div>
 
       <div class="hist-item">
-        <strong style="font-size:13px;color:var(--green)">🎯 Tempo Run (Ritmo / Limiar • Z3–Z4)</strong>
+        <div class="top"><strong style="font-size:13px;color:var(--green)">🎯 Tempo Run (Ritmo / Limiar • Z3–Z4)</strong><span class="tag">Limiar &amp; Ritmo de Prova</span></div>
         <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
           Trecho contínuo em ritmo firme e controlado (mais forte que a rodagem leve, mas abaixo do tiro máximo), voltado para sustentar ritmos de prova por mais tempo.
         </div>
       </div>
 
       <button class="btn-gold" style="width:100%;margin-top:12px;padding:11px" onclick="closeRunModelsGuideModal()">Entendi</button>
+    </div>
+  </div>
+
+
+  <!-- MODAL: PRÉ-VISUALIZAÇÃO & DIAGNÓSTICO DE IMPORTAÇÃO DE ATIVIDADES -->
+  <div class="modal-bg" id="importPreviewModal" onclick="if(event.target===this)closeImportPreviewModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:15px;display:block">🔍 Diagnóstico dos Arquivos Importados</strong>
+          <div class="meta">Confira o resumo e possíveis avisos antes de salvar no histórico</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeImportPreviewModal()">✕</button>
+      </div>
+      <div id="importPreviewSummary"></div>
+      <div id="importPreviewWarnings" style="margin-top:8px"></div>
+      <div id="importPreviewList" style="margin-top:8px;max-height:240px;overflow-y:auto"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+        <button style="padding:11px" onclick="closeImportPreviewModal()">Cancelar</button>
+        <button class="btn-finish" style="margin-top:0;padding:11px;font-size:13px" id="confirmImportBtn" onclick="confirmPendingActivitiesImport()">✓ Confirmar Importação</button>
+      </div>
     </div>
   </div>
 
@@ -2780,7 +2909,10 @@
 
   <div class="timer" id="timer">
     <div>
-      <div style="font-size:11px;color:var(--muted);font-weight:700">DESCANSO</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:11px;color:var(--muted);font-weight:700">DESCANSO</span>
+        <button type="button" id="restAlertModeBtn" style="padding:2px 6px;font-size:10px;border-radius:999px" onclick="cycleRestAlertMode()" title="Alternar alerta do fim do descanso">🔊 Som+Vibra</button>
+      </div>
       <div class="t-num" id="tDisp">01:30</div>
     </div>
     <div style="display:flex;gap:6px;">
@@ -3279,7 +3411,10 @@
     ];
 
     let day = 0, tmr = null, sec = 0, wakeLock = null, openMedia = {}, openCatMedia = {};
-    let exGroupFilter = "Todos", exEquipFilter = "Todos", vidFilter = "all", editRoutineMode = false;
+    let exGroupFilter = localStorage.getItem("tp_f_exGroup") || "Todos";
+    let exEquipFilter = localStorage.getItem("tp_f_exEquip") || "Todos";
+    let vidFilter = localStorage.getItem("tp_f_vid") || "all";
+    let editRoutineMode = false;
     let pickerState = { mode: "base", section: "base", index: -1, group: "Todos", equip: "Todos" };
 
     /* ==========================================================================
@@ -4202,6 +4337,7 @@ ${getJsonSchemaInstructions()}`;
         if (kLow.includes("interval")) return t.includes("interval") || t.includes("1000") || t.includes("1k");
         if (kLow.includes("fartlek")) return t.includes("fartlek") || t.includes("varia");
         if (kLow.includes("tempo") || kLow.includes("ritmo") || kLow.includes("limiar")) return t.includes("tempo") || t.includes("ritmo") || t.includes("limiar");
+        if (kLow.includes("caminhada") || kLow.includes("iniciante")) return t.includes("iniciante") || t.includes("caminhada") || t.includes("retorno");
         if (kLow.includes("regenerat")) return t.includes("regenerat") || t.includes("leve") || t.includes("solto");
         if (kLow.includes("long")) return t.includes("long") || (r.distKm && r.distKm >= 10);
         if (kLow.includes("rodagem") || kLow.includes("contínuo")) return t.includes("rodagem") || t.includes("contínuo") || t.includes("base");
@@ -4226,10 +4362,12 @@ ${getJsonSchemaInstructions()}`;
       const hasRunOrHill = weekActs.some(a => a.type === "Corrida" || (a.elev && a.elev > 50));
       const insights = [];
 
-      if (legSets >= 10 && hasRunOrHill) {
-        insights.push("🦵 <strong>Pernas + Corrida/Subida:</strong> você acumulou <b>" + legSets + " séries de pernas</b> e corrida/elevação nesta semana. Se sentir fadiga muscular, prefira rodagem leve (Z2) ou descanso.");
+      const totalWeekSets = weekHist.reduce((s, h) => s + (Number(h.sets) || 0), 0);
+      const hardRuns = weekActs.filter(a => a.type === "Corrida" && (/tiro|interval|subida|rampa|fartlek|tempo|limiar/i.test(a.title || "") || (a.hrAvg && a.hrAvg >= 158)));
+      if ((legSets >= 10 && hasRunOrHill) || (totalWeekSets >= 48 && hardRuns.length >= 2)) {
+        insights.push("🚨 <strong>Alerta de Fadiga Combinada:</strong> carga alta acumulada nos últimos 7 dias (<b>" + totalWeekSets + " séries</b>" + (legSets ? ` sendo ${legSets} de pernas` : "") + " + <b>" + hardRuns.length + " treino(s) intenso(s) de corrida</b>). Considere um treino Regenerativo / Leve (Z1–Z2) ou descanso ativo. <div style='margin-top:5px'><button type='button' class='btn-green' style='padding:4px 8px;font-size:11px' onclick=\"switchNav('corrida');switchRunSubTab('builder');selectRunWorkoutFromLibrary('rw_regenerativo', true)\">🌱 Carregar Regenerativo / Leve</button></div>");
       } else if (legSets > 0 && !hasRunOrHill) {
-        insights.push("🦵 <strong>Força de Pernas:</strong> " + legSets + " séries nos últimos 7 dias. Boa base para treinos de tiro em subida ou ritmo sem sobrecarregar articulações.");
+        insights.push("🦵 <strong>Força de Pernas:</strong> " + legSets + " séries nos últimos 7 dias. Boa base para treinos de tiro na rampa/subida ou ritmo sem sobrecarregar articulações.");
       }
 
       const bodyArr = db.body || [];
@@ -5065,20 +5203,53 @@ ${getJsonSchemaInstructions()}`;
       save();
       renderExercicios();
     }
+    function syncSavedFilterChips() {
+      document.querySelectorAll("#exGroupChips .chip").forEach(c => {
+        const lbl = c.textContent.trim();
+        c.classList.toggle("active", lbl === exGroupFilter);
+      });
+      document.querySelectorAll("#exEquipChips .chip").forEach(c => {
+        const oc = c.getAttribute("onclick") || "";
+        c.classList.toggle("active", oc.includes(`'${exEquipFilter}'`));
+      });
+      ["all", "with", "without"].forEach(k => {
+        const el = document.getElementById("vf_" + k);
+        if (el) el.classList.toggle("active", k === vidFilter);
+      });
+      document.querySelectorAll("#actFilterChips .chip").forEach(c => {
+        const oc = c.getAttribute("onclick") || "";
+        c.classList.toggle("active", oc.includes(`'${actFilter}'`));
+      });
+    }
+    function resetCatalogFilters() {
+      exGroupFilter = "Todos";
+      exEquipFilter = "Todos";
+      vidFilter = "all";
+      localStorage.setItem("tp_f_exGroup", "Todos");
+      localStorage.setItem("tp_f_exEquip", "Todos");
+      localStorage.setItem("tp_f_vid", "all");
+      const sInp = document.getElementById("exSearch");
+      if (sInp) sInp.value = "";
+      syncSavedFilterChips();
+      renderExercicios();
+    }
     function setExGroup(grp, btnEl) {
       exGroupFilter = grp;
+      localStorage.setItem("tp_f_exGroup", grp);
       document.querySelectorAll("#exGroupChips .chip").forEach(c => c.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       renderExercicios();
     }
     function setExEquip(eq, btnEl) {
       exEquipFilter = eq;
+      localStorage.setItem("tp_f_exEquip", eq);
       document.querySelectorAll("#exEquipChips .chip").forEach(c => c.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       renderExercicios();
     }
     function setVidFilter(f) {
       vidFilter = f;
+      localStorage.setItem("tp_f_vid", f);
       ["all", "with", "without"].forEach(k => document.getElementById("vf_" + k).classList.toggle("active", k === f));
       renderExercicios();
     }
@@ -5386,18 +5557,35 @@ ${getJsonSchemaInstructions()}`;
     }
 
     function getMicroProgressionTarget(exName, exId, defaultW, repsStr, exEquip) {
-      const lastSess = (db.hist || []).find(h =>
+      const matchingSessions = (db.hist || []).filter(h =>
         (h.items || []).some(it => (it.name || "").toLowerCase() === (exName || "").toLowerCase())
       );
+      const lastSess = matchingSessions[0];
+      const prevSess = matchingSessions[1];
       const lastItem = lastSess?.items?.find(it => (it.name || "").toLowerCase() === (exName || "").toLowerCase());
+      const prevItem = prevSess?.items?.find(it => (it.name || "").toLowerCase() === (exName || "").toLowerCase());
       const prevPerf = db.lastPerf?.[exId + "_0"];
       const baseW = lastItem ? Number(lastItem.maxW) : (prevPerf ? Number(prevPerf.w) : Number(defaultW));
       const baseR = prevPerf ? (parseInt(prevPerf.r, 10) || parseInt(repsStr, 10) || 10) : (parseInt(repsStr, 10) || 10);
 
-      if (!baseW || baseW <= 0) return "";
+      let diffSummaryHtml = "";
+      if (lastItem) {
+        let deltaTag = `<span class="meta">(${lastSess.date})</span>`;
+        if (prevItem) {
+          const dw = Number((Number(lastItem.maxW) - Number(prevItem.maxW)).toFixed(1));
+          const ds = (Number(lastItem.sets) || 0) - (Number(prevItem.sets) || 0);
+          if (dw > 0) deltaTag = `<span style="color:var(--green);font-weight:800">+${dw} kg vs anterior</span>`;
+          else if (dw < 0) deltaTag = `<span style="color:var(--gold);font-weight:800">${dw} kg vs anterior</span>`;
+          else if (ds > 0) deltaTag = `<span style="color:var(--blue);font-weight:800">+${ds} série(s) vs anterior</span>`;
+          else deltaTag = `<span class="meta">Carga mantida (${lastSess.date})</span>`;
+        }
+        diffSummaryHtml = `<div class="last-diff-bar"><span>🕒 Última: <strong>${lastItem.maxW} kg</strong> (${lastItem.sets}×${baseR})</span>${deltaTag}</div>`;
+      }
+
+      if (!baseW || baseW <= 0) return diffSummaryHtml;
 
       if (readinessMode === "tired") {
-        return `<div class="micro-target tired-mode"><span>🎯 Alvo Técnico Hoje: manter <strong>${baseW} kg × ${Math.max(6, baseR - 1)}–${baseR}</strong> (sem falha)</span></div>`;
+        return diffSummaryHtml + `<div class="micro-target tired-mode"><span>🎯 Alvo Técnico Hoje: manter <strong>${baseW} kg × ${Math.max(6, baseR - 1)}–${baseR}</strong> (sem falha)</span></div>`;
       }
 
       const opts = getWeightOptionsForExercise(exEquip);
@@ -5406,12 +5594,12 @@ ${getJsonSchemaInstructions()}`;
       const maxRepTarget = parseInt((String(repsStr).split("-")[1] || repsStr), 10) || 12;
 
       if (nextW && baseR >= maxRepTarget) {
-        return `<div class="micro-target"><span>🎯 Alvo de Progressão: subir para <strong>${nextW} kg</strong> (faixa inicial)</span><span class="meta">Última: ${baseW}kg×${baseR}</span></div>`;
+        return diffSummaryHtml + `<div class="micro-target"><span>🎯 Alvo de Progressão: subir para <strong>${nextW} kg</strong> (faixa inicial)</span><span class="meta">Meta: +carga</span></div>`;
       }
       if (nextW) {
-        return `<div class="micro-target"><span>🎯 Alvo: <strong>${baseW} kg × ${baseR + 1}</strong> (ou ${nextW} kg)</span><span class="meta">Última: ${baseW}kg×${baseR}</span></div>`;
+        return diffSummaryHtml + `<div class="micro-target"><span>🎯 Alvo: <strong>${baseW} kg × ${baseR + 1}</strong> (ou ${nextW} kg)</span><span class="meta">+1 rep ou +1 degrau</span></div>`;
       }
-      return `<div class="micro-target"><span>🎯 Alvo no Teto: <strong>${baseW} kg × ${baseR + 1}</strong> ou pausa de 2s</span></div>`;
+      return diffSummaryHtml + `<div class="micro-target"><span>🎯 Alvo no Teto: <strong>${baseW} kg × ${baseR + 1}</strong> ou pausa de 2s</span></div>`;
     }
 
     function sortDayByBenchStation() {
@@ -5484,18 +5672,61 @@ ${getJsonSchemaInstructions()}`;
       render();
     }
 
-    function beep() {
+    function toggleGymHandMode(force) {
+      db.gymHandMode = typeof force === "boolean" ? force : !Boolean(db.gymHandMode);
+      save();
+      applyGymHandMode();
+    }
+    function applyGymHandMode() {
+      const on = Boolean(db.gymHandMode);
+      document.body.classList.toggle("gym-hand", on);
+      const btn = document.getElementById("gymHandBtn");
+      if (btn) {
+        btn.classList.toggle("btn-gold", on);
+        btn.textContent = on ? "🖐️ Toque+ ON" : "🖐️ Toque+";
+      }
+    }
+
+    function getRestAlertMode() {
+      return db.restAlertMode || "both"; // 'both' | 'soft' | 'vibe' | 'silent'
+    }
+    function cycleRestAlertMode() {
+      const order = ["both", "soft", "vibe", "silent"];
+      const cur = getRestAlertMode();
+      db.restAlertMode = order[(order.indexOf(cur) + 1) % order.length];
+      save();
+      updateRestAlertModeBtn();
+      if (db.restAlertMode === "both" || db.restAlertMode === "soft") beep(true);
+      if (db.restAlertMode === "vibe") {
+        try { navigator.vibrate && navigator.vibrate(140); } catch (e) {}
+      }
+    }
+    function updateRestAlertModeBtn() {
+      const btn = document.getElementById("restAlertModeBtn");
+      if (!btn) return;
+      const labels = {
+        both: "🔊 Som+Vibra",
+        soft: "🔔 Som Suave",
+        vibe: "📳 Só Vibra",
+        silent: "🔇 Silencioso"
+      };
+      btn.textContent = labels[getRestAlertMode()] || "🔊 Som+Vibra";
+    }
+
+    function beep(isPreview = false) {
+      const mode = getRestAlertMode();
+      if (mode === "silent" || mode === "vibe") return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 880;
-        gain.gain.value = 0.12;
+        osc.type = mode === "soft" ? "triangle" : "sine";
+        osc.frequency.value = mode === "soft" ? 587.33 : 880;
+        gain.gain.value = mode === "soft" ? 0.06 : 0.14;
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 250);
+        setTimeout(() => { osc.stop(); ctx.close(); }, isPreview ? 160 : 280);
       } catch (e) {}
     }
 
@@ -5547,14 +5778,18 @@ ${getJsonSchemaInstructions()}`;
     function startTimer(s) {
       clearInterval(tmr);
       sec = Math.max(5, Number(s) || 60);
+      updateRestAlertModeBtn();
       document.getElementById("timer").classList.add("show");
       drawSec();
       tmr = setInterval(() => {
         sec--;
         if (sec <= 0) {
           stopTimer();
-          beep();
-          try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+          const mode = getRestAlertMode();
+          if (mode === "both" || mode === "soft") beep();
+          if (mode === "both" || mode === "vibe") {
+            try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+          }
         } else {
           drawSec();
         }
@@ -7161,7 +7396,7 @@ ${getJsonSchemaInstructions()}`;
     /* ==========================================================================
        ATIVIDADES MULTI-ESPORTE (GARMIN CONNECT, SAMSUNG HEALTH, APPLE SAÚDE)
        ========================================================================== */
-    let actFilter = "Todos";
+    let actFilter = localStorage.getItem("tp_f_actFilter") || "Todos";
 
     function toggleManualActForm(force) {
       const el = document.getElementById("manualActForm");
@@ -7338,6 +7573,7 @@ ${getJsonSchemaInstructions()}`;
 
     function setActFilter(f, btnEl) {
       actFilter = f;
+      localStorage.setItem("tp_f_actFilter", f);
       document.querySelectorAll("#actFilterChips .chip").forEach(c => c.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       renderActivities();
@@ -7616,39 +7852,115 @@ ${getJsonSchemaInstructions()}`;
       return added;
     }
 
+    let pendingImportBackup = null;
+    let pendingImportNewItems = [];
+
+    function closeImportPreviewModal(restoreBackup = true) {
+      if (restoreBackup && pendingImportBackup) {
+        db.activities = pendingImportBackup;
+      }
+      pendingImportBackup = null;
+      pendingImportNewItems = [];
+      const m = document.getElementById("importPreviewModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function confirmPendingActivitiesImport() {
+      if (!pendingImportNewItems.length) {
+        closeImportPreviewModal(true);
+        return;
+      }
+      db.activities.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
+      save();
+      const count = pendingImportNewItems.length;
+      pendingImportBackup = null;
+      pendingImportNewItems = [];
+      const m = document.getElementById("importPreviewModal");
+      if (m) m.classList.remove("open");
+      renderActivities();
+      renderHub();
+      alert(`${count} ${count === 1 ? "atividade importada" : "atividades importadas"} com sucesso!`);
+    }
+
     async function importMultiPlatformActivities(e) {
       const files = Array.from(e.target.files || []);
       e.target.value = "";
       if (!files.length) return;
 
-      let totalImported = 0;
+      const snapshotBefore = JSON.parse(JSON.stringify(db.activities || []));
+      const beforeIds = new Set(snapshotBefore.map(a => a.id));
+      const fileDiagnostics = [];
+
       for (const file of files) {
         const nameLower = file.name.toLowerCase();
         const text = await file.text();
+        let addedFromFile = 0;
         if (nameLower.endsWith(".gpx")) {
-          totalImported += parseGpxText(text, file.name);
+          addedFromFile = parseGpxText(text, file.name);
         } else if (nameLower.endsWith(".tcx")) {
-          totalImported += parseTcxText(text, file.name);
+          addedFromFile = parseTcxText(text, file.name);
         } else if (nameLower.endsWith(".xml")) {
           if (text.includes("<Workout")) {
-            totalImported += parseAppleHealthXmlText(text);
+            addedFromFile = parseAppleHealthXmlText(text);
           } else if (text.includes("<TrainingCenterDatabase")) {
-            totalImported += parseTcxText(text, file.name);
+            addedFromFile = parseTcxText(text, file.name);
           } else if (text.includes("<gpx")) {
-            totalImported += parseGpxText(text, file.name);
+            addedFromFile = parseGpxText(text, file.name);
           }
         } else {
-          totalImported += parseCsvActivities(text, file.name);
+          addedFromFile = parseCsvActivities(text, file.name);
         }
+        fileDiagnostics.push({ name: file.name, count: addedFromFile });
       }
 
-      db.activities.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
-      save();
-      renderActivities();
-      renderHub();
-      alert(totalImported > 0
-        ? `${totalImported} ${totalImported === 1 ? "atividade importada" : "atividades importadas"} com sucesso!`
-        : "Nenhuma atividade nova encontrada (ou todas já estavam importadas no histórico).");
+      const newlyAdded = (db.activities || []).filter(a => !beforeIds.has(a.id));
+      if (!newlyAdded.length) {
+        db.activities = snapshotBefore;
+        alert("Nenhuma atividade nova encontrada nos arquivos selecionados (ou todas já estavam importadas).");
+        return;
+      }
+
+      pendingImportBackup = snapshotBefore;
+      pendingImportNewItems = newlyAdded;
+
+      const totDist = newlyAdded.reduce((s, a) => s + (Number(a.distKm) || 0), 0);
+      const totMin = Math.round(newlyAdded.reduce((s, a) => s + (Number(a.durMin) || 0), 0));
+      const byCat = {};
+      const warnings = [];
+      newlyAdded.forEach(a => {
+        byCat[a.type] = (byCat[a.type] || 0) + 1;
+        if ((!a.durMin || a.durMin <= 0) && (!a.distKm || a.distKm <= 0)) {
+          warnings.push(`"${a.title}" (${a.date}) veio sem duração e sem distância.`);
+        } else if (["Corrida", "Ciclismo", "Caminhada"].includes(a.type) && (!a.distKm || a.distKm <= 0)) {
+          warnings.push(`"${a.title}" (${a.date}) está sem distância registrada (apenas tempo).`);
+        }
+      });
+
+      const catSummary = Object.entries(byCat).map(([k, v]) => `${v} ${k}`).join(" • ");
+      document.getElementById("importPreviewSummary").innerHTML = `
+        <div class="hist-item" style="margin-top:0;border-color:rgba(5,150,105,.45)">
+          <strong style="font-size:13px;color:var(--green)">${newlyAdded.length} ${newlyAdded.length === 1 ? "atividade pronta" : "atividades prontas"} • ${totDist.toFixed(1)} km • ${totMin} min</strong>
+          <div class="meta" style="margin-top:3px">${catSummary}</div>
+        </div>`;
+
+      document.getElementById("importPreviewWarnings").innerHTML = warnings.length
+        ? `<div class="recal-prompt-banner">⚠️ <strong>Avisos de diagnóstico:</strong><br>${warnings.slice(0, 4).map(w => "• " + w).join("<br>")}</div>`
+        : "";
+
+      document.getElementById("importPreviewList").innerHTML = newlyAdded.slice(0, 12).map(a => `
+        <div class="pick-row">
+          <div>
+            <strong style="font-size:12px">${a.title}</strong>
+            <div class="meta">${a.date} • ${a.type} • ${a.source}</div>
+          </div>
+          <div style="text-align:right;font-size:11.5px;font-weight:700">
+            ${a.distKm > 0 ? a.distKm.toFixed(2) + " km" : "—"}<br>
+            <span class="meta">${formatDurationHm(a.durMin)}</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("importPreviewModal").classList.add("open");
     }
 
     
@@ -8106,15 +8418,20 @@ ${lines.join("\\n")}
       const totSec = parseMmSsToSeconds(timeStr);
       if (!totSec || totSec <= 0) { alert("Tempo inválido. Use MM:SS."); return; }
       const rp = getRunProfile();
-      rp.distKm = distKm;
-      rp.timeStr = timeStr;
-      rp.lastRecal = {
+      const newVdot = computeVdotEstimate(distKm, totSec);
+      const entry = {
         date: new Date().toLocaleDateString("pt-BR"),
         distKm,
         timeStr,
         source: sourceLabel,
-        vdot: computeVdotEstimate(distKm, totSec)
+        vdot: newVdot
       };
+      rp.distKm = distKm;
+      rp.timeStr = timeStr;
+      rp.lastRecal = entry;
+      if (!Array.isArray(rp.recalHistory)) rp.recalHistory = [];
+      rp.recalHistory.unshift(entry);
+      if (rp.recalHistory.length > 15) rp.recalHistory = rp.recalHistory.slice(0, 15);
       save();
       const box = document.getElementById("recalSummaryBox");
       if (box) {
@@ -8135,7 +8452,17 @@ ${lines.join("\\n")}
 
     function applyRunWorkoutPreset(presetKey) {
       const kSel = document.getElementById("rwSessionKind");
-      if (presetKey === "regenerativo") {
+      if (presetKey === "iniciante_cam") {
+        document.getElementById("rwName").value = "Iniciante 6×(1' Corrida + 2' Caminhada)";
+        if (kSel) kSel.value = "Caminhada + Corrida (Iniciante)";
+        document.getElementById("rwRepeatCount").value = 6;
+        runWorkoutSteps = [
+          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
+          { kind: "interval", durType: "time", val: 60, target: "Z2" },
+          { kind: "recover", durType: "time", val: 120, target: "Z1" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ];
+      } else if (presetKey === "regenerativo") {
         document.getElementById("rwName").value = "Regenerativo / Leve 30'";
         if (kSel) kSel.value = "Regenerativo / Leve";
         document.getElementById("rwRepeatCount").value = 1;
@@ -8323,6 +8650,9 @@ ${lines.join("\\n")}
         summaryNote = paceDeltaSecPerKm > 0
           ? `${paceDeltaSecPerKm}s/km mais rápido (${weeks} sem) nos ritmos alvo do treino.`
           : "Configure 2+ semanas para aplicar -5s/km a cada 2 semanas.";
+      } else if (!isBlocked && rule === "taper") {
+        effectiveReps = Math.max(1, Math.round(baseReps * 0.6));
+        summaryNote = `🏁 Modo Polimento (Pré-Prova): volume reduzido em ~40% (${baseReps}× → ${effectiveReps}× ou distância reduzida) mantendo intensidade viva para chegar descansado na prova.`;
       } else if (isBlocked) {
         summaryNote = "🔒 Alteração automática desabilitada — mantendo exatamente os parâmetros definidos.";
       }
@@ -8331,13 +8661,20 @@ ${lines.join("\\n")}
     }
 
     function expandRepeatedSteps() {
-      const reps = getEffectiveRunWorkoutConfig().effectiveReps;
+      const cfg = getEffectiveRunWorkoutConfig();
+      const reps = cfg.effectiveReps;
+      const rp = getRunProfile();
+      const stProg = getRunProgState();
+      const isTaper = !Boolean(rp.autoAdjustLocked || stProg.locked) && (stProg.rule === "taper");
       const expanded = [];
       runWorkoutSteps.forEach(st => {
-        if (st.kind === "interval" || st.kind === "recover") {
-          for (let r = 0; r < reps; r++) expanded.push(st);
+        const adjStep = (isTaper && reps === 1 && st.kind === "interval")
+          ? { ...st, val: Math.max(st.durType === "dist" ? 1000 : 300, Math.round(st.val * 0.6)) }
+          : st;
+        if (adjStep.kind === "interval" || adjStep.kind === "recover") {
+          for (let r = 0; r < reps; r++) expanded.push(adjStep);
         } else {
-          expanded.push(st);
+          expanded.push(adjStep);
         }
       });
       return expanded;
@@ -8466,7 +8803,34 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
     }
 
     
+    function getRunKindPurposeTag(kind) {
+      const k = (kind || "").toLowerCase();
+      if (k.includes("caminhada") || k.includes("iniciante")) return { label: "Adaptação Gradual", cls: "muscle" };
+      if (k.includes("regenerat")) return { label: "Recuperação Ativa", cls: "" };
+      if (k.includes("rodagem") || k.includes("contínuo")) return { label: "Base Aeróbica", cls: "muscle" };
+      if (k.includes("long")) return { label: "Resistência & Volume", cls: "angle" };
+      if (k.includes("rampa") || k.includes("subida")) return { label: "Força & Impulsão", cls: "angle" };
+      if (k === "tiro" || (k.includes("tiro") && !k.includes("subida"))) return { label: "VO2 Máx. & Velocidade", cls: "max24" };
+      if (k.includes("interval")) return { label: "Tolerância ao Lactato", cls: "max24" };
+      if (k.includes("fartlek")) return { label: "Mudança de Ritmo", cls: "muscle" };
+      if (k.includes("tempo") || k.includes("limiar")) return { label: "Limiar & Ritmo de Prova", cls: "" };
+      return { label: "Condicionamento", cls: "" };
+    }
+
     const DEFAULT_RUN_LIBRARY = [
+      {
+        id: "rw_iniciante_cam",
+        name: "Iniciante / Retorno 6×(1' Corrida + 2' Caminhada)",
+        kind: "Caminhada + Corrida (Iniciante)",
+        repeatCount: 6,
+        targetMode: "pace",
+        steps: [
+          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
+          { kind: "interval", durType: "time", val: 60, target: "Z2" },
+          { kind: "recover", durType: "time", val: 120, target: "Z1" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ]
+      },
       {
         id: "rw_regenerativo",
         name: "Regenerativo / Leve 30' (Z1–Z2)",
@@ -8677,6 +9041,34 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
       const vBadge = document.getElementById("runVdotBadge");
       if (vBadge) vBadge.textContent = `VDOT ${z.vdot}`;
 
+      const recalPill = document.getElementById("recalSyncStatusPill");
+      if (recalPill) {
+        if (rp.lastRecal) {
+          recalPill.className = "sync-pill ok";
+          recalPill.textContent = `✓ Calibrado ${rp.lastRecal.date}`;
+        } else {
+          recalPill.className = "sync-pill pending";
+          recalPill.textContent = "⏳ Calibração inicial";
+        }
+      }
+
+      const recalHistEl = document.getElementById("recalHistoryBox");
+      if (recalHistEl) {
+        const rHist = Array.isArray(rp.recalHistory) ? rp.recalHistory : (rp.lastRecal ? [rp.lastRecal] : []);
+        if (rHist.length) {
+          recalHistEl.innerHTML = `
+            <div class="meta" style="margin-bottom:4px">📜 <strong>Histórico de Recalibração (VDOT / Zonas):</strong></div>
+            ${rHist.slice(0, 4).map(h => `
+              <div class="top" style="font-size:11px;padding:4px 0;border-bottom:1px solid var(--border)">
+                <span>${h.date} • ${h.distKm} km em <strong>${h.timeStr}</strong> <span class="meta">(${h.source})</span></span>
+                <strong style="color:var(--gold)">VDOT ${h.vdot}</strong>
+              </div>
+            `).join("")}`;
+        } else {
+          recalHistEl.innerHTML = "";
+        }
+      }
+
       const zListEl = document.getElementById("runZonesList");
       if (zListEl) {
         zListEl.innerHTML = z.paceZones.map((pz, idx) => {
@@ -8790,19 +9182,46 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
       const sugBadge = document.getElementById("runSuggestedBadge");
       if (sugBadge && sugWkt) sugBadge.textContent = `Sugestão: ${sugWkt.kind}`;
 
+      const weekBalanceEl = document.getElementById("runWeeklyBalanceBox");
+      if (weekBalanceEl) {
+        const weekRuns = runs.filter(r => isDateInPeriod(r.date, "week"));
+        let lightCnt = 0, hardCnt = 0;
+        weekRuns.forEach(r => {
+          const isHard = /tiro|interval|subida|rampa|fartlek|tempo|limiar/i.test(r.title || "") || (r.hrAvg && r.hrAvg >= 158);
+          if (isHard) hardCnt++;
+          else lightCnt++;
+        });
+        const highFatigue = hardCnt >= 2 || ((db.hist || []).filter(h => isDateInPeriod(h.date, "week")).reduce((s, h) => s + (Number(h.sets) || 0), 0) >= 48 && hardCnt >= 1);
+        weekBalanceEl.innerHTML = `
+          <div class="hist-item" style="margin-top:0">
+            <div class="top">
+              <strong style="font-size:12px">⚖️ Equilíbrio Semanal (7d): ${lightCnt} Leve(s) vs. ${hardCnt} Intenso(s)</strong>
+              <span class="tag ${highFatigue ? 'max24' : 'muscle'}">${highFatigue ? "Fadiga Alta" : "Polarização OK"}</span>
+            </div>
+            ${highFatigue ? `<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="meta" style="color:var(--gold)">Carga alta acumulada na semana.</span>
+              <button type="button" class="btn-green" style="padding:4px 9px;font-size:11px" onclick="switchRunSubTab('builder');selectRunWorkoutFromLibrary('rw_regenerativo', true)">🌱 Trocar por Regenerativo / Leve</button>
+            </div>` : ""}
+          </div>`;
+      }
+
       const selListEl = document.getElementById("runWorkoutSelectorList");
       if (selListEl) {
         const lib = getRunWorkoutLibrary();
         selListEl.innerHTML = lib.map(w => {
           const isSug = sugWkt && w.id === sugWkt.id;
+          const pTag = getRunKindPurposeTag(w.kind);
           return `
             <div class="run-wkt-card ${isSug ? "suggested" : ""}">
               <div class="top">
-                <div>
+                <div style="min-width:0">
                   <strong style="font-size:12.5px">${isSug ? "⚡ " : ""}${w.name}</strong>
-                  <div class="meta">${w.kind} • ${w.repeatCount > 1 ? w.repeatCount + "x repetições" : "Bloco contínuo"} • ${getLastDoneLabelForRunKind(w.kind)}</div>
+                  <div class="tags" style="margin-top:4px">
+                    <span class="tag ${pTag.cls}">${pTag.label}</span>
+                    <span class="meta">${w.repeatCount > 1 ? w.repeatCount + "x repetições" : "Bloco contínuo"} • ${getLastDoneLabelForRunKind(w.kind)}</span>
+                  </div>
                 </div>
-                <button type="button" class="${isSug ? "btn-green" : "btn-gold"}" style="padding:5px 9px;font-size:11px" onclick="selectRunWorkoutFromLibrary('${w.id}', false)">Usar este</button>
+                <button type="button" class="${isSug ? "btn-green" : "btn-gold"}" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="selectRunWorkoutFromLibrary('${w.id}', false)">Usar este</button>
               </div>
             </div>`;
         }).join("");
@@ -9132,9 +9551,15 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
             <div class="meta" style="margin-top:3px;color:var(--text-soft)">${newPrs.map(p => `${p.name} (${p.maxW} kg)`).join(" • ")}</div>
           </div>`;
         }
+        const weekPct = Math.min(100, Math.round((weekDone / Math.max(1, weekGoal)) * 100));
+        const streakNow = computeWeeklyStreak();
         htmlHi += `<div class="hist-item">
-          <strong style="font-size:12.5px;color:var(--green);display:block">🎯 Meta Semanal: ${weekDone}/${weekGoal} sessões</strong>
-          <div class="meta" style="margin-top:2px">${weekDone >= weekGoal ? "Parabéns! Meta da semana atingida!" : `Faltam ${weekGoal - weekDone} sessões para bater sua meta da semana.`}</div>
+          <div class="top">
+            <strong style="font-size:12.5px;color:var(--green)">🎯 Constância Semanal: ${weekDone}/${weekGoal} (${weekPct}%)</strong>
+            <span class="tag angle">🔥 ${streakNow} ${streakNow === 1 ? "sem" : "sems"}</span>
+          </div>
+          <div class="celeb-prog-track"><div class="celeb-prog-fill" style="width:${weekPct}%"></div></div>
+          <div class="meta">${weekDone >= weekGoal ? "Parabéns! Meta da semana atingida!" : `Faltam ${weekGoal - weekDone} sessões para bater sua meta da semana.`}</div>
         </div>`;
         hiEl.innerHTML = htmlHi;
       }
@@ -9506,6 +9931,9 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
     }
     applyAppTheme();
+    applyGymHandMode();
+    updateRestAlertModeBtn();
+    syncSavedFilterChips();
     restoreFromIndexedDBIfNeeded();
     updateSessionClock();
     renderHub();
