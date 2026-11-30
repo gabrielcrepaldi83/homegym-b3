@@ -594,10 +594,87 @@
       .nav-item span:first-child { font-size: 13px; }
     }
 
+  
+    /* ONBOARDING, DEMO MODE, CONTEXTUAL TIPS, CELEBRATION & UNDO TOAST */
+    .demo-banner {
+      background: linear-gradient(135deg, rgba(37,99,235,.14) 0%, rgba(217,119,6,.12) 100%);
+      border-bottom: 1px solid rgba(37,99,235,.35);
+      padding: 8px 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .demo-banner.show { display: flex; }
+    .tip-banner {
+      background: var(--blue-bg);
+      border: 1px solid rgba(37,99,235,.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-soft);
+    }
+    .tip-banner strong { color: var(--blue); }
+    .onboard-steps-ind {
+      display: flex; gap: 6px; margin-bottom: 12px;
+    }
+    .onboard-step-dot {
+      flex: 1; height: 5px; border-radius: 999px; background: var(--bar-track); transition: .25s;
+    }
+    .onboard-step-dot.active { background: var(--gold); }
+    .onboard-step-dot.done { background: var(--green); }
+    .choice-card {
+      background: var(--subcard); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; margin-top: 8px;
+      cursor: pointer; text-align: left; width: 100%; display: block;
+      transition: border-color .2s, background .2s;
+    }
+    .choice-card.selected {
+      border-color: var(--gold); background: var(--gold-bg);
+    }
+    .undo-toast {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 520px;
+      background: #111827; color: #f9fafb;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 12px; padding: 10px 14px;
+      display: none; justify-content: space-between; align-items: center; gap: 10px;
+      z-index: 60; box-shadow: 0 10px 25px rgba(0,0,0,.45);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .undo-toast.show { display: flex; }
+    .celeb-hero {
+      text-align: center; padding: 12px 6px 6px;
+    }
+    .celeb-kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 12px 0;
+    }
+    .celeb-kpi {
+      background: var(--subcard); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 6px; text-align: center;
+    }
+    .celeb-kpi .v { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .celeb-kpi .l { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
   </style>
 </head>
 <body>
 
+  </div>
+
+    <!-- FAIXA DE MODO DEMONSTRAÇÃO -->
+  <div id="demoModeBanner" class="demo-banner">
+    <span>🧪 <strong>Modo Demonstração Ativo</strong> (12 meses de exemplo carregados)</span>
+    <button class="btn-danger" style="padding:4px 9px;font-size:11px;white-space:nowrap" onclick="exitAndClearDemoMode()">Zerar Dados de Teste</button>
   </div>
 
   <header>
@@ -630,14 +707,14 @@
           <button style="font-size:11px;padding:5px 9px" onclick="editUserProfileName()" title="Personalizar seu nome">✏️ Nome</button>
         </div>
 
-        <!-- Boas-vindas leve apenas no primeiro acesso para personalizar nome e silhueta -->
-        <div id="firstAccessNameBox" class="onboard-banner" style="display:none;flex-wrap:wrap">
-          <input type="text" id="firstAccessNameInput" placeholder="Como podemos te chamar?" onkeydown="if(event.key==='Enter')saveFirstAccessName()" style="min-width:160px" />
-          <select id="firstAccessSexInput" style="padding:8px 10px;font-size:12px;border-radius:8px;background:var(--card);border:1px solid var(--border)">
-            <option value="M">Homem</option>
-            <option value="F">Mulher</option>
-          </select>
-          <button class="btn-gold" style="padding:8px 12px;font-size:12px;white-space:nowrap" onclick="saveFirstAccessName()">Salvar</button>
+        <!-- Boas-vindas interativas no primeiro acesso -->
+        <div id="firstAccessNameBox" class="onboard-banner" style="display:none;flex-direction:column;align-items:stretch;gap:8px">
+          <div style="font-size:12.5px;font-weight:700;color:var(--text)">👋 Primeira vez por aqui? Escolha como deseja começar:</div>
+          <div style="display:grid;grid-template-columns:1fr;gap:6px">
+            <button class="btn-gold" style="padding:9px 11px;font-size:12px;text-align:left" onclick="openOnboardingModal()">🚀 Configuração Rápida Guiada (30s — Perfil, Treino &amp; Equipamento)</button>
+            <button class="btn-blue" style="padding:9px 11px;font-size:12px;text-align:left" onclick="activateDemoMode(true)">🧪 Explorar com Dados de Teste (12 Meses Gerados pelo App)</button>
+            <button class="btn-green" style="padding:9px 11px;font-size:12px;text-align:left" onclick="startManualTestSandbox()">✍️ Testar Inserindo Meus Próprios Dados (Ficha Livre)</button>
+          </div>
         </div>
       </div>
 
@@ -743,6 +820,7 @@
 
       <!-- Conteúdo do treino ativo -->
       <div id="activeWorkoutContainer">
+        <div id="tipBoxTreino"></div>
         <div class="tabs" id="dayTabs"></div>
 
         <div class="box">
@@ -916,6 +994,7 @@
           <button class="period-btn active" data-p="all" onclick="setEvolutionPeriod('all')">Tudo</button>
         </div>
         <div class="stat-grid" id="statsGrid"></div>
+        <div id="tipBoxHeatmap"></div>
         <div class="box" id="bodyHeatmapBox">
           <div class="top">
             <div>
@@ -1007,6 +1086,7 @@
           </div>
         </div>
 
+        <div id="tipBoxAtividades"></div>
         <div class="chip-row" id="actFilterChips">
           <button class="chip active" onclick="setActFilter('Todos', this)">Todas</button>
           <button class="chip" onclick="setActFilter('Corrida', this)">🏃 Corrida</button>
@@ -1139,8 +1219,13 @@
             <button class="btn-green" onclick="exportRoutineTemplate()">📤 Compartilhar Ficha</button>
             <button onclick="openPasteJsonModal()">📋 Importar Ficha</button>
           </div>
-          <div style="margin-top:8px;">
-            <button style="width:100%" onclick="openManualModal()">📖 Manual de Uso do App (Guia Rápido)</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <button class="btn-blue" onclick="activateDemoMode(false)">🧪 Carregar Demo (12m)</button>
+            <button class="btn-danger" onclick="exitAndClearDemoMode()">🧹 Zerar Dados de Teste</button>
+          </div>
+          <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button onclick="openOnboardingModal()">🚀 Assistente Inicial</button>
+            <button onclick="openManualModal()">📖 Manual de Uso</button>
           </div>
         </div>
       </div>
@@ -1538,6 +1623,119 @@
         <div class="meta" style="margin-top:6px">1 kg ≈ 2,2046 lb • Útil em polias e máquinas importadas.</div>
       </div>
     </div>
+  </div>
+
+    <!-- MODAL: ONBOARDING GUIADO EM 3 PASSOS -->
+  <div class="modal-bg" id="onboardingModal" onclick="if(event.target===this)closeOnboardingModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:16px;display:block">🚀 Bem-vindo ao Tá Pago!</strong>
+          <div class="meta" id="obStepSubtitle">Passo 1 de 3 • Seu Perfil</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeOnboardingModal()">✕</button>
+      </div>
+
+      <div class="onboard-steps-ind">
+        <div class="onboard-step-dot active" id="obDot1"></div>
+        <div class="onboard-step-dot" id="obDot2"></div>
+        <div class="onboard-step-dot" id="obDot3"></div>
+      </div>
+
+      <!-- Passo 1: Perfil -->
+      <div id="obStep1">
+        <div class="form-grid">
+          <div class="field" style="grid-column:span 2">
+            <label>Como podemos te chamar?</label>
+            <input type="text" id="obName" placeholder="Ex.: Gabriel, Ana, Atleta..." />
+          </div>
+          <div class="field">
+            <label>Silhueta &amp; Escalas Corporais</label>
+            <select id="obSex">
+              <option value="M">Homem</option>
+              <option value="F">Mulher</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Altura (cm) — p/ IMC automático</label>
+            <input type="number" id="obHeight" placeholder="Ex.: 178" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button style="flex:1;padding:11px" onclick="closeOnboardingModal()">Pular por agora</button>
+          <button class="btn-gold" style="flex:2;padding:11px;font-size:13px" onclick="goOnboardingStep(2)">Próximo: Escolher Treino →</button>
+        </div>
+      </div>
+
+      <!-- Passo 2: Como quer começar -->
+      <div id="obStep2" style="display:none">
+        <div class="meta" style="margin-bottom:6px">Escolha o ponto de partida ideal para você:</div>
+        <button type="button" class="choice-card selected" id="obChoice_fullbody" onclick="selectObStartChoice('fullbody')">
+          <strong style="font-size:13px;display:block">🏋️ Modelo Pronto: Full Body 3x (Casa/Banco)</strong>
+          <span class="meta">Comece imediatamente com 3 treinos completos prontos para usar.</span>
+        </button>
+        <button type="button" class="choice-card" id="obChoice_upperlower" onclick="selectObStartChoice('upperlower')">
+          <strong style="font-size:13px;display:block">💪 Modelo Pronto: Upper / Lower 4x</strong>
+          <span class="meta">Divisão Superiores e Inferiores em 4 dias na semana.</span>
+        </button>
+        <button type="button" class="choice-card" id="obChoice_abc" onclick="selectObStartChoice('abc')">
+          <strong style="font-size:13px;display:block">🏢 Modelo Pronto: ABC 3x (Academia)</strong>
+          <span class="meta">Ficha clássica com máquinas, polias e aparelhos.</span>
+        </button>
+        <button type="button" class="choice-card" id="obChoice_manual" onclick="selectObStartChoice('manual')">
+          <strong style="font-size:13px;display:block">✍️ Inserir Meus Próprios Dados (Ficha Livre)</strong>
+          <span class="meta">Cria uma ficha em branco aberta para você montar e lançar seus dados.</span>
+        </button>
+        <button type="button" class="choice-card" id="obChoice_demo12m" onclick="selectObStartChoice('demo12m')">
+          <strong style="font-size:13px;display:block">🧪 Modo Demonstração (12 Meses Gerados pelo App)</strong>
+          <span class="meta">Carrega 12 meses realistas de treinos, PRs, cardio e bioimpedância para testar filtros e gráficos (apagável em 1 toque).</span>
+        </button>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button style="flex:1;padding:11px" onclick="goOnboardingStep(1)">← Voltar</button>
+          <button class="btn-gold" style="flex:2;padding:11px;font-size:13px" onclick="goOnboardingStep(3)">Próximo: Equipamentos →</button>
+        </div>
+      </div>
+
+      <!-- Passo 3: Equipamentos -->
+      <div id="obStep3" style="display:none">
+        <div class="meta" style="margin-bottom:6px">Qual tipo de halteres/pesos você mais utiliza?</div>
+        <button type="button" class="choice-card selected" id="obEq_regulavel" onclick="selectObEquipChoice('regulavel')">
+          <strong style="font-size:13px;display:block">⚙️ Halteres Reguláveis (até 24 kg)</strong>
+          <span class="meta">Ajusta seletores de carga aos incrementos reais (2.5, 3.5, 4.5... até 24 kg) com dicas de teto.</span>
+        </button>
+        <button type="button" class="choice-card" id="obEq_convencional" onclick="selectObEquipChoice('convencional')">
+          <strong style="font-size:13px;display:block">🏋️ Halteres Convencionais / Academia</strong>
+          <span class="meta">Pares fixos (1 a 60 kg) e cargas livres/aparelhos até 200 kg.</span>
+        </button>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button style="flex:1;padding:11px" onclick="goOnboardingStep(2)">← Voltar</button>
+          <button class="btn-finish" style="flex:2;margin-top:0;padding:11px;font-size:13px" onclick="finishOnboardingWizard()">✓ Concluir e Começar!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CELEBRAÇÃO PÓS-TREINO -->
+  <div class="modal-bg" id="celebrationModal" onclick="if(event.target===this)closeCelebrationModal()">
+    <div class="modal-card">
+      <div class="celeb-hero">
+        <div style="font-size:42px;line-height:1">🏆</div>
+        <strong style="font-size:19px;display:block;margin-top:6px;color:var(--green)">Tá Pago! Treino Salvo!</strong>
+        <div class="meta" id="celebDayTitle" style="margin-top:3px">Sessão concluída com sucesso</div>
+      </div>
+      <div class="celeb-kpis" id="celebKpis"></div>
+      <div id="celebHighlights"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+        <button style="padding:11px;font-size:13px" onclick="closeCelebrationModal();switchNav('inicio')">🏠 Ir para Início</button>
+        <button class="btn-gold" style="padding:11px;font-size:13px" onclick="closeCelebrationModal();switchNav('evolucao');switchEvoTab('cargas')">📈 Ver Evolução</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE DESFAZER EXCLUSÃO -->
+  <div id="undoToast" class="undo-toast">
+    <span id="undoToastMsg">Item excluído.</span>
+    <button class="btn-gold" style="padding:5px 10px;font-size:11px;white-space:nowrap" onclick="performUndo()">↩ Desfazer</button>
   </div>
 
   <div class="timer" id="timer">
@@ -3598,7 +3796,11 @@ ${getJsonSchemaInstructions()}`;
       document.getElementById("exCatalogCount").textContent = `${filtered.length} de ${all.length} exercícios • ${withVidCount} com vídeo`;
 
       if (!filtered.length) {
-        document.getElementById("exerciciosList").innerHTML = `<div class="box"><div class="meta">Nenhum exercício encontrado com os filtros atuais.</div></div>`;
+        document.getElementById("exerciciosList").innerHTML = `
+          <div class="box" style="text-align:center">
+            <div class="meta" style="margin-bottom:8px">Nenhum exercício encontrado com os filtros atuais.</div>
+            <button class="btn-gold" style="font-size:12px;padding:7px 12px" onclick="resetCatalogFilters()">🔄 Limpar Todos os Filtros</button>
+          </div>`;
         return;
       }
 
@@ -3905,13 +4107,23 @@ ${getJsonSchemaInstructions()}`;
         items
       });
 
+      // Verifica novos recordes pessoais (PRs) nesta sessão
+      const prevMaxByEx = {};
+      (db.hist || []).forEach(prevH => {
+        (prevH.items || []).forEach(it => {
+          const k = (it.name || "").toLowerCase();
+          if (!prevMaxByEx[k] || Number(it.maxW) > prevMaxByEx[k]) prevMaxByEx[k] = Number(it.maxW) || 0;
+        });
+      });
+      const newPrs = items.filter(it => it.maxW > 0 && it.maxW > (prevMaxByEx[it.name.toLowerCase()] || 0));
+
       db.notes[getExtraDayKey()] = "";
       db.sessStart = 0; db.sessElapsed = 0; db.sessRunning = false;
       save();
       render();
+      renderHub();
       updateSessionClock();
-      switchNav("evolucao");
-      switchEvoTab("cargas");
+      openCelebrationModal({ dayTitle: d.t, setsDone, vol: Math.round(vol), durMin, newPrs });
     }
 
     function editHistoryItem(idx) {
@@ -3934,11 +4146,16 @@ ${getJsonSchemaInstructions()}`;
     function deleteHistoryItem(idx) {
       const h = db.hist[idx];
       if (!h) return;
-      if (confirm(`Excluir o registro "${h.day}" (${h.date}) do histórico?`)) {
-        db.hist.splice(idx, 1);
+      const removed = db.hist.splice(idx, 1)[0];
+      save();
+      renderEvolucao();
+      renderHub();
+      showUndoToast(`Sessão "${removed.day}" excluída.`, () => {
+        db.hist.splice(Math.min(idx, db.hist.length), 0, removed);
         save();
         renderEvolucao();
-      }
+        renderHub();
+      });
     }
 
     function renderBackupNotice() {
@@ -4092,8 +4309,9 @@ ${getJsonSchemaInstructions()}`;
           <div class="cue">${info.c}</div>
           ${sets}
           <div class="set-controls">
-            <button onclick="changeSetCount('${ex.id}',1,${ex.sets})">+ Série extra</button>
-            ${totalSets > 1 ? `<button onclick="changeSetCount('${ex.id}',-1,${ex.sets})">- Remover série</button>` : ""}
+            <button onclick="repeatFirstSetLoad('${ex.id}',${ex.w},${defRepsNum})" title="Aplica a carga da Série 1 (ou última registrada) em todas as séries">⚡ Mesma carga</button>
+            <button onclick="changeSetCount('${ex.id}',1,${ex.sets})">+ Série</button>
+            ${totalSets > 1 ? `<button onclick="changeSetCount('${ex.id}',-1,${ex.sets})">- Série</button>` : ""}
           </div>
         </div>`;
     }
@@ -4787,7 +5005,20 @@ ${getJsonSchemaInstructions()}`;
       renderBody();
     }
 
-    function deleteBodyEntry(id) { db.body = db.body.filter(x => x.id !== id); save(); renderBody(); }
+    function deleteBodyEntry(id) {
+      const idx = db.body.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const removed = db.body.splice(idx, 1)[0];
+      save();
+      renderBody();
+      renderHub();
+      showUndoToast(`Medição de ${removed.date} excluída.`, () => {
+        db.body.splice(Math.min(idx, db.body.length), 0, removed);
+        save();
+        renderBody();
+        renderHub();
+      });
+    }
 
     function setMetric(m) {
       currentMetric = m;
@@ -5287,11 +5518,18 @@ ${getJsonSchemaInstructions()}`;
     }
 
     function deleteActivityEntry(id) {
-      if (!confirm("Excluir esta atividade do histórico?")) return;
-      db.activities = db.activities.filter(x => x.id !== id);
+      const idx = db.activities.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const removed = db.activities.splice(idx, 1)[0];
       save();
       renderActivities();
       renderHub();
+      showUndoToast(`Atividade "${removed.title}" excluída.`, () => {
+        db.activities.splice(Math.min(idx, db.activities.length), 0, removed);
+        save();
+        renderActivities();
+        renderHub();
+      });
     }
 
     function setActFilter(f, btnEl) {
@@ -5739,6 +5977,466 @@ ${getJsonSchemaInstructions()}`;
       }).join("");
     }
 
+
+    /* ==========================================================================
+       ONBOARDING GUIADO, MODO DEMO (12 MESES) + SANDBOX MANUAL, DICAS & UNDO
+       ========================================================================== */
+    let obStartChoice = "fullbody";
+    let obEquipChoice = "regulavel";
+    let undoCallback = null;
+    let undoTimeout = null;
+
+    function showUndoToast(msg, cb) {
+      undoCallback = cb;
+      const toast = document.getElementById("undoToast");
+      const msgEl = document.getElementById("undoToastMsg");
+      if (msgEl) msgEl.textContent = msg;
+      if (toast) toast.classList.add("show");
+      clearTimeout(undoTimeout);
+      undoTimeout = setTimeout(() => {
+        if (toast) toast.classList.remove("show");
+        undoCallback = null;
+      }, 6500);
+    }
+
+    function performUndo() {
+      const toast = document.getElementById("undoToast");
+      if (toast) toast.classList.remove("show");
+      clearTimeout(undoTimeout);
+      if (typeof undoCallback === "function") {
+        const fn = undoCallback;
+        undoCallback = null;
+        fn();
+      }
+    }
+
+    function repeatFirstSetLoad(exId, defW, defR) {
+      const tr = getTreinos();
+      if (!tr.length) return;
+      const d = tr[day];
+      const allEx = [...d.base, ...d.opt, ...getDayExtras()];
+      const ex = allEx.find(x => x.id === exId);
+      if (!ex) return;
+      const totalSets = getTotalSets(ex);
+      const firstSt = db.s[exId + "_0"] || getDefaultSetState(ex, 0, defR);
+      const targetW = Number(firstSt.w) ?? defW;
+      for (let s = 0; s < totalSets; s++) {
+        const key = exId + "_" + s;
+        const cur = db.s[key] || getDefaultSetState(ex, s, defR);
+        db.s[key] = { w: targetW, r: cur.r, d: Boolean(cur.d) };
+      }
+      save();
+      render();
+    }
+
+    function resetCatalogFilters() {
+      exGroupFilter = "Todos";
+      exEquipFilter = "Todos";
+      vidFilter = "all";
+      const sInp = document.getElementById("exSearch");
+      if (sInp) sInp.value = "";
+      document.querySelectorAll("#exGroupChips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      document.querySelectorAll("#exEquipChips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      ["all", "with", "without"].forEach(k => {
+        const el = document.getElementById("vf_" + k);
+        if (el) el.classList.toggle("active", k === "all");
+      });
+      renderExercicios();
+    }
+
+    function openCelebrationModal({ dayTitle, setsDone, vol, durMin, newPrs }) {
+      const titleEl = document.getElementById("celebDayTitle");
+      const kpisEl = document.getElementById("celebKpis");
+      const hiEl = document.getElementById("celebHighlights");
+      if (titleEl) titleEl.textContent = dayTitle || "Sessão concluída";
+      if (kpisEl) {
+        kpisEl.innerHTML = `
+          <div class="celeb-kpi"><div class="v">${setsDone}</div><div class="l">SÉRIES</div></div>
+          <div class="celeb-kpi"><div class="v">${vol.toLocaleString("pt-BR")} kg</div><div class="l">VOLUME</div></div>
+          <div class="celeb-kpi"><div class="v">${durMin > 0 ? durMin + " min" : "✓"}</div><div class="l">DURAÇÃO</div></div>
+        `;
+      }
+      if (hiEl) {
+        const weekGoal = Number(db.weeklyGoal) || 4;
+        const weekDone = (db.hist || []).filter(h => isDateInPeriod(h.date, "week")).length +
+                         (db.activities || []).filter(a => isDateInPeriod(a.date, "week")).length;
+        let htmlHi = "";
+        if (newPrs && newPrs.length) {
+          htmlHi += `<div class="hist-item" style="border-color:rgba(217,119,6,.45)">
+            <strong style="font-size:12.5px;color:var(--gold);display:block">🔥 Novos Recordes Pessoais (PRs):</strong>
+            <div class="meta" style="margin-top:3px;color:var(--text-soft)">${newPrs.map(p => `${p.name} (${p.maxW} kg)`).join(" • ")}</div>
+          </div>`;
+        }
+        htmlHi += `<div class="hist-item">
+          <strong style="font-size:12.5px;color:var(--green);display:block">🎯 Meta Semanal: ${weekDone}/${weekGoal} sessões</strong>
+          <div class="meta" style="margin-top:2px">${weekDone >= weekGoal ? "Parabéns! Meta da semana atingida!" : `Faltam ${weekGoal - weekDone} sessões para bater sua meta da semana.`}</div>
+        </div>`;
+        hiEl.innerHTML = htmlHi;
+      }
+      const m = document.getElementById("celebrationModal");
+      if (m) m.classList.add("open");
+    }
+
+    function closeCelebrationModal() {
+      const m = document.getElementById("celebrationModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function openOnboardingModal() {
+      const nInp = document.getElementById("obName");
+      const sInp = document.getElementById("obSex");
+      const hInp = document.getElementById("obHeight");
+      if (nInp) nInp.value = (db.authUser?.name && db.authUser.name !== "Atleta") ? db.authUser.name : "";
+      if (sInp) sInp.value = getUserSex();
+      if (hInp && db.height) hInp.value = db.height;
+      goOnboardingStep(1);
+      document.getElementById("onboardingModal").classList.add("open");
+    }
+
+    function closeOnboardingModal() {
+      document.getElementById("onboardingModal").classList.remove("open");
+    }
+
+    function goOnboardingStep(stepNum) {
+      [1, 2, 3].forEach(s => {
+        const el = document.getElementById("obStep" + s);
+        const dot = document.getElementById("obDot" + s);
+        if (el) el.style.display = s === stepNum ? "block" : "none";
+        if (dot) {
+          dot.classList.toggle("active", s === stepNum);
+          dot.classList.toggle("done", s < stepNum);
+        }
+      });
+      const sub = document.getElementById("obStepSubtitle");
+      const labels = {
+        1: "Passo 1 de 3 • Seu Perfil",
+        2: "Passo 2 de 3 • Como Quer Começar",
+        3: "Passo 3 de 3 • Equipamentos"
+      };
+      if (sub) sub.textContent = labels[stepNum] || "";
+    }
+
+    function selectObStartChoice(choice) {
+      obStartChoice = choice;
+      ["fullbody", "upperlower", "abc", "manual", "demo12m"].forEach(k => {
+        const el = document.getElementById("obChoice_" + k);
+        if (el) el.classList.toggle("selected", k === choice);
+      });
+    }
+
+    function selectObEquipChoice(eq) {
+      obEquipChoice = eq;
+      ["regulavel", "convencional"].forEach(k => {
+        const el = document.getElementById("obEq_" + k);
+        if (el) el.classList.toggle("selected", k === eq);
+      });
+    }
+
+    function finishOnboardingWizard() {
+      const rawName = (document.getElementById("obName")?.value || "").trim();
+      const sex = document.getElementById("obSex")?.value === "F" ? "F" : "M";
+      const hVal = parseFloat(document.getElementById("obHeight")?.value);
+
+      db.authUser = {
+        ...(db.authUser || {}),
+        name: rawName || "Atleta",
+        sex,
+        onboarded: true,
+        updatedAt: new Date().toISOString()
+      };
+      if (!isNaN(hVal) && hVal > 100 && hVal < 250) {
+        db.height = hVal;
+      }
+      db.dumbbellMode = obEquipChoice;
+      save();
+      closeOnboardingModal();
+
+      if (obStartChoice === "demo12m") {
+        activateDemoMode(true);
+        return;
+      }
+      if (obStartChoice === "manual") {
+        startManualTestSandbox();
+        return;
+      }
+
+      const presetIdx = obStartChoice === "upperlower" ? 1 : (obStartChoice === "abc" ? 2 : 0);
+      applyPreset(presetIdx);
+      const prog = getActiveProgram();
+      if (prog) {
+        prog.dumbbellMode = obEquipChoice;
+        save();
+        renderDayTabs();
+        render();
+      }
+      renderHub();
+    }
+
+    function startManualTestSandbox() {
+      db.authUser = { ...(db.authUser || {}), name: db.authUser?.name || "Atleta", sex: getUserSex(), onboarded: true };
+      save();
+      if (!db.programs.length) {
+        createNewEmptyProgram();
+      } else {
+        switchNav("treino");
+        toggleEditRoutine(true);
+      }
+    }
+
+    function updateDemoBannerVisibility() {
+      const b = document.getElementById("demoModeBanner");
+      if (b) b.classList.toggle("show", Boolean(db.isDemoMode));
+    }
+
+    function activateDemoMode(skipConfirm = false) {
+      const hasRealData = !db.isDemoMode && ((db.hist && db.hist.length > 0) || (db.body && db.body.length > 0) || (db.activities && db.activities.length > 0));
+      if (hasRealData && !skipConfirm) {
+        if (!confirm("Você já possui registros salvos. Deseja adicionar um pacote de 12 meses de dados de demonstração para testar os gráficos e filtros? (Você poderá apagar os dados de teste depois).")) {
+          return;
+        }
+      }
+
+      const now = new Date();
+      const formatBr = (dt) => dt.toLocaleDateString("pt-BR");
+      const formatIso = (dt) => {
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      };
+
+      // 1. Programa ativo de demonstração (se ainda não houver)
+      if (!db.programs.some(p => p.id === "prog_demo_12m")) {
+        db.programs.unshift({
+          id: "prog_demo_12m",
+          name: "Full Body 3x (Demo)",
+          dumbbellMode: db.dumbbellMode || "regulavel",
+          days: JSON.parse(JSON.stringify(DEFAULT_FULLBODY_TEMPLATE))
+        });
+      }
+      db.activeProgramId = "prog_demo_12m";
+      day = 0;
+
+      // 2. Gerar 12 meses (365 dias) de histórico de musculação (aprox. 3 sessões por semana = ~150 sessões)
+      const demoHist = [];
+      const dayDefs = [
+        {
+          day: "Dia 1: Full Body (Ênfase Peito)",
+          items: [
+            { name: "Supino Reto com Halteres", startW: 11.5, endW: 20.5, sets: 4 },
+            { name: "Agachamento Búlgaro", startW: 9, endW: 16, sets: 3 },
+            { name: "Remada Serrote Unilateral", startW: 13.5, endW: 22.5, sets: 3 },
+            { name: "Elevação Lateral", startW: 5.5, endW: 9, sets: 3 },
+            { name: "Abdominal Infra no Banco", startW: 2.5, endW: 4.5, sets: 3 }
+          ]
+        },
+        {
+          day: "Dia 2: Full Body (Ênfase Pernas)",
+          items: [
+            { name: "Stiff / RDL com Halteres", startW: 13.5, endW: 22.5, sets: 4 },
+            { name: "Agachamento Goblet (1 Haltere)", startW: 16, endW: 24, sets: 3 },
+            { name: "Desenvolvimento de Ombros", startW: 10, endW: 16, sets: 3 },
+            { name: "Remada Peito Apoiado 40°", startW: 11.5, endW: 18, sets: 3 },
+            { name: "Prancha Abdominal", startW: 2.5, endW: 2.5, sets: 3 }
+          ]
+        },
+        {
+          day: "Dia 3: Full Body (Ênfase Costas/Ombros)",
+          items: [
+            { name: "Remada Unilateral Pesada", startW: 13.5, endW: 22.5, sets: 4 },
+            { name: "Supino Inclinado 22° a 40°", startW: 11.5, endW: 18, sets: 3 },
+            { name: "Crucifixo Invertido Peito Apoiado", startW: 5.5, endW: 9, sets: 3 },
+            { name: "Elevação Lateral", startW: 5.5, endW: 9, sets: 4 },
+            { name: "Rosca Martelo Alternada", startW: 8, endW: 13.5, sets: 2 }
+          ]
+        }
+      ];
+
+      let sessionCounter = 0;
+      for (let daysAgo = 360; daysAgo >= 1; daysAgo -= 2) {
+        // Simula ~3 treinos por semana (pula alguns dias)
+        if ((daysAgo % 7 === 0) || (daysAgo % 5 === 0)) continue;
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+        const progress = (360 - daysAgo) / 360; // 0 -> 1 ao longo de 12 meses
+        const tpl = dayDefs[sessionCounter % 3];
+        const cycNum = Math.min(3, Math.floor(progress * 3) + 1);
+
+        let totalSets = 0;
+        let totalVol = 0;
+        const items = tpl.items.map(it => {
+          const rawW = it.startW + (it.endW - it.startW) * progress;
+          const snappedW = snapWeightToMode(rawW, "Halteres & Banco");
+          totalSets += it.sets;
+          totalVol += snappedW * 10 * it.sets;
+          return { name: it.name, sets: it.sets, maxW: snappedW };
+        });
+
+        demoHist.push({
+          id: 900000000 + sessionCounter,
+          isDemo: true,
+          date: formatBr(dt),
+          programName: "Full Body 3x (Demo)",
+          day: tpl.day,
+          cycle: cycNum,
+          sets: totalSets,
+          vol: Math.round(totalVol),
+          dur: 44 + (sessionCounter % 14),
+          note: sessionCounter % 9 === 0 ? "Ótima energia e progressão de carga!" : "",
+          items
+        });
+        sessionCounter++;
+      }
+      demoHist.reverse();
+      db.hist = [...demoHist, ...(db.hist || []).filter(h => !h.isDemo)];
+
+      // 3. Gerar 12 meses de atividades cardio/esportivas (Corrida, Ciclismo, Caminhada)
+      const demoActs = [];
+      const actTemplates = [
+        { type: "Corrida", title: "Corrida Matinal", source: "Garmin", distKm: 5.5, durMin: 31, hrAvg: 152, hrMax: 174, elev: 48, cadence: 170, cal: 390 },
+        { type: "Ciclismo", title: "Pedal Outdoor", source: "Garmin", distKm: 24.0, durMin: 58, hrAvg: 138, hrMax: 162, elev: 210, cadence: 84, power: 185, cal: 520 },
+        { type: "Caminhada", title: "Caminhada Ativa", source: "Samsung Health", distKm: 4.2, durMin: 45, hrAvg: 112, hrMax: 128, elev: 30, cadence: 118, cal: 230 },
+        { type: "Corrida", title: "Rodagem 8K", source: "Apple Saúde", distKm: 8.0, durMin: 44, hrAvg: 156, hrMax: 178, elev: 65, cadence: 172, cal: 560 }
+      ];
+      let actIdx = 0;
+      for (let daysAgo = 355; daysAgo >= 2; daysAgo -= 6) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+        const tpl = actTemplates[actIdx % actTemplates.length];
+        const factor = 0.92 + ((actIdx % 5) * 0.04);
+        demoActs.push({
+          id: 800000000 + actIdx,
+          isDemo: true,
+          iso: formatIso(dt),
+          date: formatBr(dt),
+          type: tpl.type,
+          title: tpl.title,
+          source: tpl.source,
+          durMin: Math.round(tpl.durMin * factor),
+          distKm: Number((tpl.distKm * factor).toFixed(2)),
+          distMeters: Math.round(tpl.distKm * factor * 1000),
+          cal: Math.round(tpl.cal * factor),
+          hrAvg: tpl.hrAvg,
+          hrMax: tpl.hrMax,
+          elev: tpl.elev,
+          cadence: tpl.cadence,
+          power: tpl.power || null
+        });
+        actIdx++;
+      }
+      demoActs.reverse();
+      db.activities = [...demoActs, ...(db.activities || []).filter(a => !a.isDemo)];
+
+      // 4. Gerar 12 meses de medições de bioimpedância (1 medição a cada ~15 dias)
+      if (!db.height) db.height = 178;
+      const hM = db.height / 100;
+      const demoBody = [];
+      let bIdx = 0;
+      for (let daysAgo = 360; daysAgo >= 0; daysAgo -= 15) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+        const progress = (360 - daysAgo) / 360;
+        const w = Number((88.5 - 6.2 * progress).toFixed(1));
+        const fat = Number((25.8 - 7.4 * progress).toFixed(1));
+        const lean = Number((w * (1 - fat / 100)).toFixed(1));
+        const sub = Number((18.2 - 5.1 * progress).toFixed(1));
+        const muscleMass = Number((lean * 0.94).toFixed(1));
+        const muscleRate = Number(((muscleMass / w) * 100).toFixed(1));
+        const waterPct = Number((51.2 + 4.8 * progress).toFixed(1));
+        const visceral = Number((11.5 - 3.5 * progress).toFixed(1));
+        const imc = Number((w / (hM * hM)).toFixed(1));
+        demoBody.push({
+          id: 700000000 + bIdx,
+          isDemo: true,
+          iso: formatIso(dt),
+          date: formatBr(dt),
+          weight: w,
+          imc,
+          fat,
+          lean,
+          sub,
+          muscleMass,
+          muscleRate,
+          waterPct,
+          visceral,
+          bodyAge: Math.max(28, Math.round(44 - 6 * progress)),
+          bmr: Math.round(1760 + 95 * progress)
+        });
+        bIdx++;
+      }
+      demoBody.reverse();
+      db.body = [...demoBody, ...(db.body || []).filter(b => !b.isDemo)];
+
+      db.isDemoMode = true;
+      db.authUser = { ...(db.authUser || {}), name: db.authUser?.name || "Atleta", sex: getUserSex(), onboarded: true };
+      save();
+      updateDemoBannerVisibility();
+      renderHub();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderEvolucao();
+      renderBody();
+      renderActivities();
+      alert("Modo Demonstração ativado! Foram carregados 12 meses de treinos, cardio e bioimpedância para você testar todos os filtros e gráficos.");
+    }
+
+    function exitAndClearDemoMode() {
+      if (!confirm("Remover todos os dados de demonstração/teste e deixar o app limpo para seus registros reais?")) return;
+      db.programs = (db.programs || []).filter(p => p.id !== "prog_demo_12m");
+      if (db.activeProgramId === "prog_demo_12m") {
+        db.activeProgramId = db.programs[0]?.id || null;
+      }
+      db.hist = (db.hist || []).filter(h => !h.isDemo);
+      db.activities = (db.activities || []).filter(a => !a.isDemo);
+      db.body = (db.body || []).filter(b => !b.isDemo);
+      db.isDemoMode = false;
+      day = 0;
+      save();
+      updateDemoBannerVisibility();
+      renderHub();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderEvolucao();
+      renderBody();
+      renderActivities();
+    }
+
+    function dismissContextualTip(tipKey) {
+      if (!db.dismissedTips) db.dismissedTips = {};
+      db.dismissedTips[tipKey] = true;
+      save();
+      renderContextualTips();
+    }
+
+    function renderContextualTips() {
+      const tips = db.dismissedTips || {};
+      const tTreino = document.getElementById("tipBoxTreino");
+      if (tTreino) {
+        tTreino.innerHTML = tips.treino ? "" : `
+          <div class="tip-banner">
+            <div>💡 <strong>Dica rápida:</strong> Toque em <b>✓</b> ao finalizar cada série para iniciar o cronômetro de descanso automaticamente. Use <b>⇄ Variação</b> para alternar entre os 3 ciclos do exercício.</div>
+            <button style="padding:2px 7px;font-size:11px" onclick="dismissContextualTip('treino')">✕</button>
+          </div>`;
+      }
+      const tHeat = document.getElementById("tipBoxHeatmap");
+      if (tHeat) {
+        tHeat.innerHTML = tips.heatmap ? "" : `
+          <div class="tip-banner">
+            <div>💡 <strong>Mapa Muscular Interativo:</strong> As cores vão do <b>azul</b> (menor volume) ao <b>vermelho escuro</b> (maior volume) conforme o filtro de período acima. Toque em qualquer músculo ou pílula para ver detalhes.</div>
+            <button style="padding:2px 7px;font-size:11px" onclick="dismissContextualTip('heatmap')">✕</button>
+          </div>`;
+      }
+      const tAct = document.getElementById("tipBoxAtividades");
+      if (tAct) {
+        tAct.innerHTML = tips.atividades ? "" : `
+          <div class="tip-banner">
+            <div>💡 <strong>Cardio Multi-Plataforma:</strong> Importe arquivos <b>.csv</b> (Garmin/Samsung), <b>.gpx/.tcx</b> ou <b>.xml</b> (Apple Saúde) de uma só vez — o app calcula pace, velocidade média e evita duplicados automaticamente.</div>
+            <button style="padding:2px 7px;font-size:11px" onclick="dismissContextualTip('atividades')">✕</button>
+          </div>`;
+      }
+    }
+
+    updateDemoBannerVisibility();
+    renderContextualTips();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
     }
