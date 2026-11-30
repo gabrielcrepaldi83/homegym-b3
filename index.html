@@ -4572,101 +4572,134 @@ ${getJsonSchemaInstructions()}`;
         if (maxVal <= 0 || counts[g] <= 0) return "transparent";
         return getHeatColorBlueToDarkRed(counts[g] / maxVal);
       };
-      const opFor = (g) => (maxVal > 0 && counts[g] > 0) ? 0.58 : 0;
+      const opFor = (g) => (maxVal > 0 && counts[g] > 0) ? 0.56 : 0;
 
       const imgSrc = isFemale ? "silhueta feminina.png" : "silhueta masculina.png";
       const imgAlt = isFemale ? "Silhueta anatômica feminina (frente e costas)" : "Silhueta anatômica masculina (frente e costas)";
 
+      // Polígonos e curvas anatômicas orgânicas acompanhando o contorno exato dos grupos musculares
       const tintShapes = isFemale
         ? `
-          <!-- Ombros (Frente & Costas) -->
-          <ellipse class="zone-tint" cx="195" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
-          <ellipse class="zone-tint" cx="385" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
-          <ellipse class="zone-tint" cx="630" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
-          <ellipse class="zone-tint" cx="820" cy="242" rx="34" ry="26" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <defs>
+            <radialGradient id="gradOmbroF" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="${colorFor("Ombros")}" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="${colorFor("Ombros")}" stop-opacity="0.15" />
+            </radialGradient>
+            <linearGradient id="gradPeitoF" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${colorFor("Peito")}" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="${colorFor("Peito")}" stop-opacity="0.48" />
+            </linearGradient>
+            <linearGradient id="gradCostasF" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${colorFor("Costas")}" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="${colorFor("Costas")}" stop-opacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          <!-- Ombros (Deltoides: Frente & Costas) -->
+          <path class="zone-tint" d="M214 214 C190 218, 174 234, 170 258 C182 264, 198 262, 214 252 C222 238, 222 224, 214 214 Z" fill="url(#gradOmbroF)" opacity="${opFor("Ombros") ? 1 : 0}" />
+          <path class="zone-tint" d="M366 214 C390 218, 406 234, 410 258 C398 264, 382 262, 366 252 C358 238, 358 224, 366 214 Z" fill="url(#gradOmbroF)" opacity="${opFor("Ombros") ? 1 : 0}" />
+          <path class="zone-tint" d="M648 214 C624 218, 608 234, 604 258 C616 264, 632 262, 648 252 C656 238, 656 224, 648 214 Z" fill="url(#gradOmbroF)" opacity="${opFor("Ombros") ? 1 : 0}" />
+          <path class="zone-tint" d="M802 214 C826 218, 842 234, 846 258 C834 264, 818 262, 802 252 C794 238, 794 224, 802 214 Z" fill="url(#gradOmbroF)" opacity="${opFor("Ombros") ? 1 : 0}" />
 
           <!-- Peito (Frente) -->
-          <ellipse class="zone-tint" cx="255" cy="305" rx="32" ry="36" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
-          <ellipse class="zone-tint" cx="325" cy="305" rx="32" ry="36" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
+          <path class="zone-tint" d="M222 256 C244 252, 272 256, 286 266 L286 328 C264 334, 240 330, 222 314 C216 294, 216 272, 222 256 Z" fill="url(#gradPeitoF)" opacity="${opFor("Peito") ? 1 : 0}" />
+          <path class="zone-tint" d="M358 256 C336 252, 308 256, 294 266 L294 328 C316 334, 340 330, 358 314 C364 294, 364 272, 358 256 Z" fill="url(#gradPeitoF)" opacity="${opFor("Peito") ? 1 : 0}" />
 
-          <!-- Core / Abdômen (Frente & Lombar) -->
-          <rect class="zone-tint" x="255" y="345" width="70" height="115" rx="22" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
-          <rect class="zone-tint" x="690" y="365" width="70" height="85" rx="18" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+          <!-- Core / Abdômen & Lombar -->
+          <path class="zone-tint" d="M262 342 C280 338, 300 338, 318 342 L322 448 C302 454, 278 454, 258 448 Z" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+          <path class="zone-tint" d="M694 368 C714 364, 736 364, 756 368 L760 442 C738 448, 712 448, 690 442 Z" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
 
-          <!-- Costas (Dorsais & Trapézio - Costas) -->
-          <path class="zone-tint" d="M665 185 L785 185 L765 365 L685 365 Z" fill="${colorFor("Costas")}" opacity="${opFor("Costas")}" />
+          <!-- Costas (Trapézio & Dorsais) -->
+          <path class="zone-tint" d="M725 182 C695 190, 666 206, 654 224 C658 272, 672 324, 688 362 L762 362 C778 324, 792 272, 796 224 C784 206, 755 190, 725 182 Z" fill="url(#gradCostasF)" opacity="${opFor("Costas") ? 1 : 0}" />
 
-          <!-- Braços (Bíceps / Tríceps - Frente & Costas) -->
-          <path class="zone-tint" d="M168 265 L198 265 L176 410 L146 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
-          <path class="zone-tint" d="M412 265 L382 265 L404 410 L434 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
-          <path class="zone-tint" d="M603 265 L633 265 L611 410 L581 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
-          <path class="zone-tint" d="M847 265 L817 265 L839 410 L869 405 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <!-- Braços (Frente & Costas - afinando no cotovelo/antebraço) -->
+          <path class="zone-tint" d="M168 264 C180 264, 192 268, 196 278 L182 396 C174 402, 162 400, 156 392 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M412 264 C400 264, 388 268, 384 278 L398 396 C406 402, 418 400, 424 392 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M602 264 C614 264, 626 268, 630 278 L616 396 C608 402, 596 400, 590 392 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M848 264 C836 264, 824 268, 820 278 L834 396 C842 402, 854 400, 860 392 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
 
-          <!-- Pernas (Glúteos, Coxas & Panturrilhas - Frente & Costas) -->
-          <rect class="zone-tint" x="235" y="510" width="52" height="185" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="293" y="510" width="52" height="185" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="243" y="725" width="40" height="150" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="297" y="725" width="40" height="150" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <!-- Pernas (Quadríceps, Glúteos, Posteriores & Panturrilhas) -->
+          <path class="zone-tint" d="M244 504 C262 500, 278 504, 284 520 L278 688 C264 696, 246 694, 236 682 C232 624, 236 558, 244 504 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M336 504 C318 500, 302 504, 296 520 L302 688 C316 696, 334 694, 344 682 C348 624, 344 558, 336 504 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M244 734 C258 730, 272 734, 278 748 C282 790, 278 836, 270 872 L248 872 C240 832, 238 780, 244 734 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M336 734 C322 730, 308 734, 302 748 C298 790, 302 836, 310 872 L332 872 C340 832, 342 780, 336 734 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
 
-          <ellipse class="zone-tint" cx="688" cy="495" rx="42" ry="44" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <ellipse class="zone-tint" cx="762" cy="495" rx="42" ry="44" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="670" y="535" width="48" height="165" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="732" y="535" width="48" height="165" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="676" y="725" width="38" height="150" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="736" y="725" width="38" height="150" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <!-- Glúteos & Posterior Coxa/Panturrilha -->
+          <path class="zone-tint" d="M664 456 C690 452, 714 464, 720 492 C718 518, 694 530, 666 526 C652 504, 654 476, 664 456 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M786 456 C760 452, 736 464, 730 492 C732 518, 756 530, 784 526 C798 504, 796 476, 786 456 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M668 536 C686 532, 704 536, 712 552 L706 690 C690 698, 672 696, 662 682 C658 632, 662 580, 668 536 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M782 536 C764 532, 746 536, 738 552 L744 690 C760 698, 778 696, 788 682 C792 632, 788 580, 782 536 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M670 734 C686 730, 700 736, 704 754 C708 796, 702 838, 694 872 L674 872 C666 832, 664 780, 670 734 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M780 734 C764 730, 750 736, 746 754 C742 796, 748 838, 756 872 L776 872 C784 832, 786 780, 780 734 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
         `
         : `
-          <!-- Ombros (Frente & Costas) -->
-          <ellipse class="zone-tint" cx="180" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
-          <ellipse class="zone-tint" cx="400" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
-          <ellipse class="zone-tint" cx="615" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
-          <ellipse class="zone-tint" cx="835" cy="235" rx="38" ry="28" fill="${colorFor("Ombros")}" opacity="${opFor("Ombros")}" />
+          <defs>
+            <radialGradient id="gradOmbroM" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="${colorFor("Ombros")}" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="${colorFor("Ombros")}" stop-opacity="0.15" />
+            </radialGradient>
+            <linearGradient id="gradPeitoM" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${colorFor("Peito")}" stop-opacity="0.76" />
+              <stop offset="100%" stop-color="${colorFor("Peito")}" stop-opacity="0.48" />
+            </linearGradient>
+            <linearGradient id="gradCostasM" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${colorFor("Costas")}" stop-opacity="0.80" />
+              <stop offset="100%" stop-color="${colorFor("Costas")}" stop-opacity="0.46" />
+            </linearGradient>
+          </defs>
 
-          <!-- Peito (Frente) -->
-          <path class="zone-tint" d="M220 232 L288 235 L288 320 L222 315 Z" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
-          <path class="zone-tint" d="M360 232 L292 235 L292 320 L358 315 Z" fill="${colorFor("Peito")}" opacity="${opFor("Peito")}" />
+          <!-- Ombros (Deltoides: Frente & Costas) -->
+          <path class="zone-tint" d="M212 208 C184 210, 162 228, 154 256 C170 264, 192 260, 212 246 C220 232, 220 218, 212 208 Z" fill="url(#gradOmbroM)" opacity="${opFor("Ombros") ? 1 : 0}" />
+          <path class="zone-tint" d="M368 208 C396 210, 418 228, 426 256 C410 264, 388 260, 368 246 C360 232, 360 218, 368 208 Z" fill="url(#gradOmbroM)" opacity="${opFor("Ombros") ? 1 : 0}" />
+          <path class="zone-tint" d="M645 208 C617 210, 595 228, 587 256 C603 264, 625 260, 645 246 C653 232, 653 218, 645 208 Z" fill="url(#gradOmbroM)" opacity="${opFor("Ombros") ? 1 : 0}" />
+          <path class="zone-tint" d="M805 208 C833 210, 855 228, 863 256 C847 264, 825 260, 805 246 C797 232, 797 218, 805 208 Z" fill="url(#gradOmbroM)" opacity="${opFor("Ombros") ? 1 : 0}" />
 
-          <!-- Core / Abdômen (Frente & Lombar) -->
-          <rect class="zone-tint" x="246" y="325" width="88" height="145" rx="22" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
-          <rect class="zone-tint" x="682" y="365" width="86" height="85" rx="18" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+          <!-- Peito (Peitorais Maior Esquerdo & Direito - Frente) -->
+          <path class="zone-tint" d="M218 244 C244 238, 272 244, 286 256 L286 318 C262 326, 236 322, 216 304 C210 284, 212 262, 218 244 Z" fill="url(#gradPeitoM)" opacity="${opFor("Peito") ? 1 : 0}" />
+          <path class="zone-tint" d="M362 244 C336 238, 308 244, 294 256 L294 318 C318 326, 344 322, 364 304 C370 284, 368 262, 362 244 Z" fill="url(#gradPeitoM)" opacity="${opFor("Peito") ? 1 : 0}" />
 
-          <!-- Costas (Dorsais & Trapézio - Costas) -->
-          <path class="zone-tint" d="M655 180 L795 180 L772 365 L678 365 Z" fill="${colorFor("Costas")}" opacity="${opFor("Costas")}" />
+          <!-- Core / Abdômen (Reto Abdominal & Oblíquos) -->
+          <path class="zone-tint" d="M254 328 C276 324, 304 324, 326 328 L330 456 C306 462, 274 462, 250 456 Z" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
+          <path class="zone-tint" d="M684 366 C708 362, 742 362, 766 366 L770 444 C744 450, 706 450, 680 444 Z" fill="${colorFor("Core")}" opacity="${opFor("Core")}" />
 
-          <!-- Braços (Bíceps / Tríceps - Frente & Costas) -->
-          <path class="zone-tint" d="M150 262 L185 262 L162 420 L128 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
-          <path class="zone-tint" d="M430 262 L395 262 L418 420 L452 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
-          <path class="zone-tint" d="M585 262 L620 262 L597 420 L563 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
-          <path class="zone-tint" d="M865 262 L830 262 L853 420 L887 415 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <!-- Costas (Trapézio, Infraespinhal & Latíssimo do Dorso) -->
+          <path class="zone-tint" d="M725 176 C690 184, 658 200, 646 220 C652 272, 668 326, 686 364 L764 364 C782 326, 798 272, 804 220 C792 200, 760 184, 725 176 Z" fill="url(#gradCostasM)" opacity="${opFor("Costas") ? 1 : 0}" />
 
-          <!-- Pernas (Glúteos, Coxas & Panturrilhas - Frente & Costas) -->
-          <rect class="zone-tint" x="228" y="510" width="56" height="190" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="296" y="510" width="56" height="190" rx="22" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="236" y="725" width="42" height="155" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="302" y="725" width="42" height="155" rx="18" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <!-- Braços (Frente & Costas - formato muscular com afinamento no antebraço) -->
+          <path class="zone-tint" d="M154 258 C170 258, 186 264, 192 278 L174 412 C164 418, 148 416, 140 406 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M426 258 C410 258, 394 264, 388 278 L406 412 C416 418, 432 416, 440 406 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M587 258 C603 258, 619 264, 625 278 L607 412 C597 418, 581 416, 573 406 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
+          <path class="zone-tint" d="M863 258 C847 258, 831 264, 825 278 L843 412 C853 418, 869 416, 877 406 Z" fill="${colorFor("Braços")}" opacity="${opFor("Braços")}" />
 
-          <ellipse class="zone-tint" cx="684" cy="495" rx="44" ry="42" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <ellipse class="zone-tint" cx="766" cy="495" rx="44" ry="42" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="664" y="535" width="52" height="170" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="734" y="535" width="52" height="170" rx="20" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="672" y="725" width="40" height="155" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
-          <rect class="zone-tint" x="738" y="725" width="40" height="155" rx="16" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <!-- Pernas (Quadríceps, Glúteos, Posteriores & Panturrilhas) -->
+          <path class="zone-tint" d="M236 502 C258 498, 278 504, 286 522 L278 692 C262 700, 240 698, 228 684 C224 624, 228 556, 236 502 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M344 502 C322 498, 302 504, 294 522 L302 692 C318 700, 340 698, 352 684 C356 624, 352 556, 344 502 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M238 732 C254 728, 270 734, 276 750 C280 794, 276 838, 268 874 L244 874 C234 832, 232 778, 238 732 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M342 732 C326 728, 310 734, 304 750 C300 794, 304 838, 312 874 L336 874 C346 832, 348 778, 342 732 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+
+          <!-- Glúteos & Posterior Coxa/Panturrilha -->
+          <path class="zone-tint" d="M658 454 C688 450, 714 464, 720 494 C718 522, 692 534, 660 530 C646 506, 648 476, 658 454 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M792 454 C762 450, 736 464, 730 494 C732 522, 758 534, 790 530 C804 506, 802 476, 792 454 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M662 536 C682 532, 702 538, 710 554 L704 694 C686 702, 666 700, 656 686 C652 634, 656 582, 662 536 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M788 536 C768 532, 748 538, 740 554 L746 694 C764 702, 784 700, 794 686 C798 634, 794 582, 788 536 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M664 732 C682 728, 698 736, 702 756 C706 798, 700 840, 692 874 L670 874 C660 832, 658 778, 664 732 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
+          <path class="zone-tint" d="M786 732 C768 728, 752 736, 748 756 C744 798, 750 840, 758 874 L780 874 C790 832, 792 778, 786 732 Z" fill="${colorFor("Pernas")}" opacity="${opFor("Pernas")}" />
         `;
 
       const hitAreas = `
-        <rect class="hit-area" x="215" y="220" width="150" height="105" onclick="selectMuscleDetails('Peito')" />
+        <rect class="hit-area" x="210" y="235" width="160" height="95" onclick="selectMuscleDetails('Peito')" />
         <rect class="hit-area" x="645" y="175" width="160" height="190" onclick="selectMuscleDetails('Costas')" />
-        <rect class="hit-area" x="140" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="355" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="575" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="790" y="205" width="85" height="65" onclick="selectMuscleDetails('Ombros')" />
-        <rect class="hit-area" x="240" y="325" width="100" height="150" onclick="selectMuscleDetails('Core')" />
-        <rect class="hit-area" x="120" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="385" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="555" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="820" y="260" width="75" height="170" onclick="selectMuscleDetails('Braços')" />
-        <rect class="hit-area" x="220" y="505" width="140" height="390" onclick="selectMuscleDetails('Pernas')" />
-        <rect class="hit-area" x="655" y="455" width="145" height="440" onclick="selectMuscleDetails('Pernas')" />
+        <rect class="hit-area" x="145" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="355" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="580" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="795" y="202" width="80" height="65" onclick="selectMuscleDetails('Ombros')" />
+        <rect class="hit-area" x="245" y="325" width="90" height="140" onclick="selectMuscleDetails('Core')" />
+        <rect class="hit-area" x="135" y="258" width="65" height="165" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="380" y="258" width="65" height="165" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="568" y="258" width="65" height="165" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="820" y="258" width="65" height="165" onclick="selectMuscleDetails('Braços')" />
+        <rect class="hit-area" x="220" y="500" width="140" height="390" onclick="selectMuscleDetails('Pernas')" />
+        <rect class="hit-area" x="648" y="452" width="155" height="440" onclick="selectMuscleDetails('Pernas')" />
       `;
 
       const quickPills = groups.map(g => {
@@ -4678,7 +4711,6 @@ ${getJsonSchemaInstructions()}`;
         <div class="body-img-grid">
           <div class="body-canvas-stage">
             <img class="base-sil" src="${imgSrc}" alt="${imgAlt}" onerror="this.style.display='none';const fb=this.parentElement.querySelector('.sil-fallback');if(fb)fb.style.display='block';" />
-
             <svg class="sil-fallback" viewBox="0 0 1000 1000" style="display:none;width:100%;height:auto;background:#ffffff">
               <rect x="0" y="0" width="1000" height="1000" fill="#ffffff" />
               <text x="500" y="470" text-anchor="middle" fill="#334155" font-size="26" font-weight="700">Imagem não encontrada no diretório</text>
