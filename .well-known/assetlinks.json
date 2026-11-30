@@ -5,7 +5,7 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.gabrielcrepaldi83.homegym_b3.twa",
+      "package_name": "io.github.gabrielcrepaldi83.twa",
       "sha256_cert_fingerprints": [
         "81:5E:91:5E:06:F5:C5:23:06:4E:C4:72:27:C2:05:63:14:1C:1B:80:4E:09:85:C5:68:C2:DC:A6:97:DD:64:32"
       ]
