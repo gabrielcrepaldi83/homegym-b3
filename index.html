@@ -1056,8 +1056,6 @@
 </head>
 <body>
 
-  </div>
-
     <!-- FAIXA DE MODO DEMONSTRAÇÃO -->
   <div id="demoModeBanner" class="demo-banner">
     <span>🧪 <strong>Modo Demonstração Ativo</strong> (12 meses de exemplo carregados)</span>
@@ -1182,11 +1180,18 @@
     <div id="viewTreino" style="display:none">
       <!-- Seletor de múltiplos treinos ativos & Criação de Fichas -->
       <div class="box" style="padding:11px 12px">
-        <div class="top" style="margin-bottom:8px">
+        <div class="top" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
           <span class="meta">📂 TREINOS ATIVOS</span>
-          <button class="btn-gold" style="font-size:11px;padding:4px 9px" onclick="toggleNewWorkoutMenu()">+ Criar / Importar Treino</button>
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+            <button type="button" class="chip active" id="mtCyc1" onclick="setCycle(1)" title="Ciclo 1: Base">C1 Base</button>
+            <button type="button" class="chip" id="mtCyc2" onclick="setCycle(2)" title="Ciclo 2: Ângulos">C2 Ângulos</button>
+            <button type="button" class="chip" id="mtCyc3" onclick="setCycle(3)" title="Ciclo 3: Intensidade">C3 Intens.</button>
+            <button type="button" style="font-size:11px;padding:4px 8px" onclick="toggleCycleVariationsDrawer()" title="Ver ou escolher variações (C1/C2/C3) de cada exercício">⇄ Var.</button>
+            <button class="btn-gold" style="font-size:11px;padding:4px 9px" onclick="toggleNewWorkoutMenu()">+ Criar / Importar Treino</button>
+          </div>
         </div>
         <div class="prog-switcher" id="progSwitcher"></div>
+        <div id="inlineCycleVarsDrawer" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)"></div>
 
         <!-- Menu recolhível para montar treino manual, via IA, modelos prontos ou importar JSON -->
         <div id="newWorkoutMenu" style="display:none;padding-top:8px;margin-top:6px;border-top:1px dashed var(--border)">
@@ -1306,21 +1311,246 @@
       </div>
     </div>
 
-    <!-- ABA 2: CICLOS & VARIAÇÕES -->
-    <div id="viewCiclos" style="display:none">
-      <div class="box">
-        <strong style="font-size:16px;display:block">Ciclos &amp; Variações (3 Ciclos)</strong>
-        <p class="meta" style="margin:4px 0 12px">Alterne o ciclo global ou escolha a variação por exercício do programa ativo.</p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-          <button id="cBtn1" onclick="setCycle(1)">Ciclo 1<br><span style="font-size:10px;font-weight:400">Base</span></button>
-          <button id="cBtn2" onclick="setCycle(2)">Ciclo 2<br><span style="font-size:10px;font-weight:400">Ângulos</span></button>
-          <button id="cBtn3" onclick="setCycle(3)">Ciclo 3<br><span style="font-size:10px;font-weight:400">Intensidade</span></button>
+    <!-- ABA 2: CORRIDA & RELÓGIO -->
+    <div id="viewCorrida" style="display:none">
+      <div class="run-subpanel">
+        <div class="top">
+          <div>
+            <strong style="font-size:15px;display:block">🏃 Corrida, Zonas &amp; Relógio</strong>
+            <div class="meta" id="runActiveProfileMeta">Zonas de pace/FC, teste de esforço máximo, treinos .FIT/.TCX e evolução</div>
+          </div>
+          <span class="tag angle" id="runVdotBadge">VDOT —</span>
         </div>
-        <button class="btn-gold" style="width:100%;margin-top:12px;padding:11px;font-size:13px" onclick="openEvolveModal()">
-          🚀 Evoluir Meu Treino com IA (Últimas 12 Semanas)
-        </button>
+
+        <div class="chip-row" style="margin:8px 0 4px">
+          <button type="button" class="chip active" id="rtab_test" onclick="switchRunSubTab('test')">🎯 Teste &amp; Relógio</button>
+          <button type="button" class="chip" id="rtab_zones" onclick="switchRunSubTab('zones')">⚡ Zonas &amp; Provas</button>
+          <button type="button" class="chip" id="rtab_builder" onclick="switchRunSubTab('builder')">🛠️ Treino / .FIT</button>
+          <button type="button" class="chip" id="rtab_evo" onclick="switchRunSubTab('evo')">📈 Pace &amp; PRs</button>
+        </div>
+
+        <!-- SUB-ABA A: TESTE DE ESFORÇO MÁXIMO (GERAR P/ RELÓGIO + UPLOAD & RECALIBRAR) -->
+        <div id="runSub_test" style="margin-top:8px">
+          <div class="meta" style="line-height:1.4">
+            Gere um protocolo de esforço máximo (ex.: <b>Teste 3 km / 12 min Cooper / Escada 400m-1km-3km</b>), envie/lance no relógio e depois importe o arquivo da corrida para recalibrar suas zonas e treinos.
+          </div>
+          <div class="form-grid" style="margin-top:8px">
+            <div class="field">
+              <label>Protocolo do Teste</label>
+              <select id="maxTestProtocol" onchange="renderMaxTestPreview()">
+                <option value="3k_tt">Esforço Máximo 3 km (Time Trial)</option>
+                <option value="5k_tt">Esforço Máximo 5 km (Time Trial)</option>
+                <option value="12m_cooper">Teste de 12 Minutos (Cooper)</option>
+                <option value="step_max">Escada Esforço Máx (1km + 3km c/ rec.)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Aquecimento (min em Z2)</label>
+              <input type="number" min="5" max="30" value="10" id="maxTestWarmup" oninput="renderMaxTestPreview()" />
+            </div>
+          </div>
+          <div id="maxTestPreviewBox" class="hist-item" style="margin-top:8px"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+            <button type="button" class="btn-gold" style="padding:9px;font-size:12px" onclick="downloadMaxTestFit()">⌚ Baixar Teste .FIT</button>
+            <button type="button" class="btn-blue" style="padding:9px;font-size:12px" onclick="copyWatchSetupGuide('maxtest')">📱 Guia Relógio</button>
+          </div>
+
+          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
+            <strong style="font-size:12px;color:var(--green);display:block">📥 Upload de Resultado &amp; Recalibração Automática</strong>
+            <div class="meta" style="margin-top:2px">Envie o arquivo (.fit, .gpx, .tcx ou .csv) do teste realizado no relógio ou informe tempo/distância:</div>
+            <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap">
+              <button type="button" class="btn-green" style="flex:1;padding:9px;font-size:12px" onclick="document.getElementById('recalTestFile').click()">📂 Upload Resultado do Teste</button>
+              <input type="file" id="recalTestFile" accept=".fit,.gpx,.tcx,.csv,.xml" style="display:none" onchange="handleMaxTestUploadAndRecalibrate(event)" />
+              <button type="button" style="padding:9px 10px;font-size:12px" onclick="openManualTestRecalibrate()">✏️ Inserir Tempo</button>
+            </div>
+            <div id="recalSummaryBox" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA B: CALCULADORA DE ZONAS (FC & PACE) + PREDITOR DE PROVAS -->
+        <div id="runSub_zones" style="display:none;margin-top:8px">
+          <div class="form-grid" style="margin-top:4px">
+            <div class="field">
+              <label>Distância de Referência (km)</label>
+              <select id="rzDistKm" onchange="recalcRunZonesFromInputs()">
+                <option value="3">3,0 km</option>
+                <option value="5" selected>5,0 km</option>
+                <option value="10">10,0 km</option>
+                <option value="21.097">Meia Maratona (21,1 km)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tempo no Teste (MM:SS)</label>
+              <input type="text" id="rzTimeStr" value="23:30" placeholder="Ex: 23:30" oninput="recalcRunZonesFromInputs()" />
+            </div>
+            <div class="field">
+              <label>FC Máxima (bpm)</label>
+              <input type="number" id="rzHrMax" value="184" placeholder="184" oninput="recalcRunZonesFromInputs()" />
+            </div>
+            <div class="field">
+              <label>FC Repouso (bpm - Karvonen)</label>
+              <input type="number" id="rzHrRest" value="56" placeholder="56" oninput="recalcRunZonesFromInputs()" />
+            </div>
+          </div>
+          <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
+            <div class="top">
+              <strong style="font-size:12px;color:var(--gold)">🔒 Bloqueio de Alterações Automáticas</strong>
+              <button type="button" id="autoZonesLockBtn" class="chip" onclick="toggleAutoZonesLock()">🔓 Auto-ajuste: Ativo</button>
+            </div>
+            <div class="meta" style="margin-top:2px">Recomendado quando seu treinador usa TrainingPeaks / Garmin e define zonas fixas manualmente.</div>
+
+            <div class="top" style="margin-top:9px">
+              <strong style="font-size:12px">❤️ Zonas de FC Manuais (Z1–Z5)</strong>
+              <button type="button" id="manualHrModeBtn" class="chip" onclick="toggleManualHrZonesMode()">📐 Usar Fórmula Karvonen</button>
+            </div>
+            <div id="manualHrZonesEditor" style="display:none;margin-top:6px">
+              <div class="meta" style="margin-bottom:4px">Defina o limite superior (bpm) de cada zona:</div>
+              <div class="form-grid" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-top:4px">
+                <div class="field"><label>Z1 máx</label><input type="number" id="mhr_z1" oninput="saveManualHrZones()" /></div>
+                <div class="field"><label>Z2 máx</label><input type="number" id="mhr_z2" oninput="saveManualHrZones()" /></div>
+                <div class="field"><label>Z3 máx</label><input type="number" id="mhr_z3" oninput="saveManualHrZones()" /></div>
+                <div class="field"><label>Z4 máx</label><input type="number" id="mhr_z4" oninput="saveManualHrZones()" /></div>
+                <div class="field"><label>Z5 máx</label><input type="number" id="mhr_z5" oninput="saveManualHrZones()" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="runZonesList" style="margin-top:8px"></div>
+          <div class="sec-title" style="margin:12px 0 4px"><span>🏁 Preditor de Provas (Riegel / VDOT)</span></div>
+          <div id="runRacePredictions" class="pred-grid"></div>
+        </div>
+
+        <!-- SUB-ABA C: CONSTRUTOR DE TREINO ESTRUTURADO (.FIT / .TCX / GUIA RELÓGIO / IA) -->
+        <div id="runSub_builder" style="display:none;margin-top:8px">
+          <div class="form-grid" style="margin-top:4px">
+            <div class="field">
+              <label>Nome do Treino</label>
+              <input type="text" id="rwName" value="Tiros 6x400m + Base" />
+            </div>
+            <div class="field">
+              <label>Modelo Rápido</label>
+              <div style="display:flex;gap:5px;align-items:center">
+                <select id="rwPresetSel" style="flex:1" onchange="applyRunWorkoutPreset(this.value)">
+                  <option value="regenerativo">🌱 Regenerativo / Leve (30' Z1–Z2)</option>
+                  <option value="rodagem">🏃 Rodagem / Contínuo (40' Z2)</option>
+                  <option value="longao">🛣️ Longo (12 km Z2)</option>
+                  <option value="tiro">⚡ Tiro Curto 8×400m (Z5/Z1)</option>
+                  <option value="tiro_subida">⛰️ Tiro na Rampa / Subida 6×200m</option>
+                  <option value="intervalado">🔥 Intervalado 4×1.000m (Z4/Z1)</option>
+                  <option value="fartlek">🔀 Fartlek Variado (1' forte / 2' leve)</option>
+                  <option value="tempo">🎯 Tempo Run / Ritmo &amp; Limiar (20' Z3–Z4)</option>
+                </select>
+                <button type="button" class="wake-pill" style="padding:7px 10px;font-size:12px;flex-shrink:0" onclick="openRunModelsGuideModal()" title="Consultar guia dos modelos de treino de corrida">?</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Repetições do Bloco</label>
+              <input type="number" min="1" max="30" id="rwRepeatCount" value="6" />
+            </div>
+            <div class="field">
+              <label>Alvo do Bloco</label>
+              <select id="rwTargetMode">
+                <option value="pace">Pace (min/km)</option>
+                <option value="hr">Zona FC (Z1–Z5)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="top" style="margin-top:8px">
+            <span class="meta">Etapas (Aquecimento, Tiros/Blocos, Recuperação, Desaquecimento):</span>
+            <button type="button" class="wake-pill" style="padding:2px 7px;font-size:11px" onclick="openRunModelsGuideModal()" title="Guia de Modelos de Treino">?</button>
+          </div>
+          <div id="rwStepsContainer"></div>
+          <div style="display:flex;gap:6px;margin-top:7px">
+            <button type="button" style="flex:1;font-size:11px;padding:7px" onclick="addRunWorkoutStep('interval')">+ Tiro / Bloco</button>
+            <button type="button" style="flex:1;font-size:11px;padding:7px" onclick="addRunWorkoutStep('recover')">+ Recuperação</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px">
+            <button type="button" class="btn-gold" style="padding:8px 6px;font-size:11px" onclick="downloadCustomRunFit()">⌚ Baixar .FIT</button>
+            <button type="button" class="btn-blue" style="padding:8px 6px;font-size:11px" onclick="downloadCustomRunTcx()">📄 Baixar .TCX</button>
+            <button type="button" class="btn-green" style="padding:8px 6px;font-size:11px" onclick="copyWatchSetupGuide('custom')">📱 Guia Relógio</button>
+          </div>
+
+          <div class="form-grid" style="margin-top:8px">
+            <div class="field">
+              <label>Tipo de Sessão</label>
+              <div style="display:flex;gap:5px;align-items:center">
+                <select id="rwSessionKind" style="flex:1">
+                  <option value="Regenerativo / Leve">🌱 Regenerativo / Leve</option>
+                  <option value="Rodagem / Contínuo">🏃 Rodagem / Contínuo</option>
+                  <option value="Longo">🛣️ Longo</option>
+                  <option value="Tiro">⚡ Tiro (Curto / VO2)</option>
+                  <option value="Tiro na Rampa / Subida">⛰️ Tiro na Rampa / Subida</option>
+                  <option value="Intervalado">🔥 Intervalado</option>
+                  <option value="Fartlek">🔀 Fartlek</option>
+                  <option value="Tempo Run (Ritmo / Limiar)">🎯 Tempo Run (Ritmo / Limiar)</option>
+                </select>
+                <button type="button" class="wake-pill" style="padding:7px 10px;font-size:12px;flex-shrink:0" onclick="openRunModelsGuideModal()" title="Consultar guia dos tipos de treino de corrida">?</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Progressão Automática</label>
+              <select id="rwProgRule" onchange="saveRunProgSettings();renderRunningSuite()">
+                <option value="none">Sem progressão automática</option>
+                <option value="plus_rep">+1 repetição / semana</option>
+                <option value="faster_pace">-5s/km a cada 2 semanas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Semanas / Ciclos Aplicados</label>
+              <input type="number" min="1" max="24" id="rwProgWeeks" value="1" oninput="saveRunProgSettings();renderRunningSuite()" />
+            </div>
+            <div class="field" style="grid-column:span 2">
+              <div class="top">
+                <span class="meta" id="rwProgStatusText">Progressão ativa no construtor</span>
+                <button type="button" id="rwProgLockBtn" class="chip" onclick="toggleRunProgAutoLock()">🔓 Auto-progressão: Ativa</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-green" style="width:100%;margin-top:8px;font-size:12px;padding:8px" onclick="saveCurrentRunWorkoutToLibrary()">💾 Salvar Treino na Biblioteca de Corrida</button>
+          <div id="rwProgPreviewBox" class="hist-item" style="margin-top:8px"></div>
+
+          <div style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--border)">
+            <div class="top">
+              <div style="display:flex;align-items:center;gap:6px">
+                <strong style="font-size:12.5px;color:var(--gold)">🗓️ Seletor de Treino (Sugestão vs. Trocar / Extra)</strong>
+                <button type="button" class="wake-pill" style="padding:2px 7px;font-size:11px" onclick="openRunModelsGuideModal()" title="Consultar guia dos tipos de treino">?</button>
+              </div>
+              <span class="meta" id="runSuggestedBadge">Sugestão: —</span>
+            </div>
+            <div class="meta" style="margin-top:2px">Use a sugestão contínua ou escolha qualquer treino salvo (mesmo em dia sem treino programado):</div>
+            <div id="runWorkoutSelectorList" style="margin-top:6px"></div>
+          </div>
+
+          <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
+            <strong style="font-size:12px;color:var(--blue);display:block">📥 Importar Treino / Texto do TrainingPeaks</strong>
+            <div class="meta" style="margin-top:2px">Cole as etapas ou linhas do treino do TrainingPeaks (ex.: <code>10' Aquecimento Z2</code>, <code>6x400m Z5</code>, <code>20' Ritmo Z3</code>):</div>
+            <textarea id="tpPasteInput" class="note-box" style="min-height:64px;margin-top:6px" placeholder="Ex.: 10min Aquecimento Z2&#10;6x400m Tiro Z5 (rec 90s Z1)&#10;5min Desaquecimento Z1"></textarea>
+            <button type="button" class="btn-blue" style="width:100%;margin-top:6px;font-size:11.5px;padding:8px" onclick="importTrainingPeaksWorkoutText()">⚡ Converter Texto TrainingPeaks em Etapas</button>
+          </div>
+          <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
+            <button type="button" style="width:100%;font-size:11.5px;padding:8px" onclick="copyRunAiCyclePrompt()">🤖 Copiar Prompt IA p/ Gerar Ciclo de Corrida (JSON)</button>
+          </div>
+        </div>
+
+        <!-- SUB-ABA D: EVOLUÇÃO DE PACE, EFICIÊNCIA AERÓBICA, POLARIZAÇÃO 80/20 & PRS -->
+        <div id="runSub_evo" style="display:none;margin-top:8px">
+          <div id="runPolarizationBox"></div>
+          <div id="runEfficiencyChartBox" style="margin-top:8px"></div>
+          <div class="sec-title" style="margin:10px 0 4px"><span>🏆 Recordes Pessoais de Corrida</span></div>
+          <div id="runPrsBox"></div>
+        </div>
       </div>
-      <div id="ciclosList"></div>
+
+      <div class="box">
+        <div class="top">
+          <strong style="font-size:14px">🏃 Histórico de Corridas</strong>
+          <button type="button" class="btn-blue" style="font-size:11px;padding:5px 9px" onclick="switchNav('evolucao');switchEvoTab('atividades');">Ver Todas Atividades →</button>
+        </div>
+        <div id="runTabRunsList" style="margin-top:6px"></div>
+      </div>
     </div>
 
     <!-- ABA 3: EXERCÍCIOS (CATÁLOGO COMPLETO) -->
@@ -1603,11 +1833,19 @@
               </div>
               <div class="field">
                 <label>Modelo Rápido</label>
-                <select id="rwPresetSel" onchange="applyRunWorkoutPreset(this.value)">
-                  <option value="intervals">Intervalado 6×400m (Z5/Z2)</option>
-                  <option value="tempo">Rodagem de Ritmo / Tempo (20' Z3)</option>
-                  <option value="long">Longão Aeróbico (Base Z2)</option>
-                </select>
+                <div style="display:flex;gap:5px;align-items:center">
+                  <select id="rwPresetSel" style="flex:1" onchange="applyRunWorkoutPreset(this.value)">
+                    <option value="regenerativo">🌱 Regenerativo / Leve (30' Z1–Z2)</option>
+                    <option value="rodagem">🏃 Rodagem / Contínuo (40' Z2)</option>
+                    <option value="longao">🛣️ Longo (12 km Z2)</option>
+                    <option value="tiro">⚡ Tiro Curto 8×400m (Z5/Z1)</option>
+                    <option value="tiro_subida">⛰️ Tiro na Rampa / Subida 6×200m</option>
+                    <option value="intervalado">🔥 Intervalado 4×1.000m (Z4/Z1)</option>
+                    <option value="fartlek">🔀 Fartlek Variado (1' forte / 2' leve)</option>
+                    <option value="tempo">🎯 Tempo Run / Ritmo &amp; Limiar (20' Z3–Z4)</option>
+                  </select>
+                  <button type="button" class="wake-pill" style="padding:7px 10px;font-size:12px;flex-shrink:0" onclick="openRunModelsGuideModal()" title="Consultar guia dos modelos de treino de corrida">?</button>
+                </div>
               </div>
               <div class="field">
                 <label>Repetições do Bloco</label>
@@ -1622,7 +1860,10 @@
               </div>
             </div>
 
-            <div class="meta" style="margin-top:8px">Etapas (Aquecimento, Tiros/Blocos, Recuperação, Desaquecimento):</div>
+            <div class="top" style="margin-top:8px">
+              <span class="meta">Etapas (Aquecimento, Tiros/Blocos, Recuperação, Desaquecimento):</span>
+              <button type="button" class="wake-pill" style="padding:2px 7px;font-size:11px" onclick="openRunModelsGuideModal()" title="Guia de Modelos de Treino">?</button>
+            </div>
             <div id="rwStepsContainer"></div>
             <div style="display:flex;gap:6px;margin-top:7px">
               <button type="button" style="flex:1;font-size:11px;padding:7px" onclick="addRunWorkoutStep('interval')">+ Tiro / Bloco</button>
@@ -1638,13 +1879,19 @@
             <div class="form-grid" style="margin-top:8px">
               <div class="field">
                 <label>Tipo de Sessão</label>
-                <select id="rwSessionKind">
-                  <option value="Intervalado">⚡ Intervalado / Tiros</option>
-                  <option value="Rodagem">🏃 Rodagem / Base</option>
-                  <option value="Tiro em Subida">⛰️ Tiro em Subida</option>
-                  <option value="Longão">🛣️ Longão</option>
-                  <option value="Ritmo / Tempo">🎯 Ritmo / Tempo</option>
-                </select>
+                <div style="display:flex;gap:5px;align-items:center">
+                  <select id="rwSessionKind" style="flex:1">
+                    <option value="Regenerativo / Leve">🌱 Regenerativo / Leve</option>
+                    <option value="Rodagem / Contínuo">🏃 Rodagem / Contínuo</option>
+                    <option value="Longo">🛣️ Longo</option>
+                    <option value="Tiro">⚡ Tiro (Curto / VO2)</option>
+                    <option value="Tiro na Rampa / Subida">⛰️ Tiro na Rampa / Subida</option>
+                    <option value="Intervalado">🔥 Intervalado</option>
+                    <option value="Fartlek">🔀 Fartlek</option>
+                    <option value="Tempo Run (Ritmo / Limiar)">🎯 Tempo Run (Ritmo / Limiar)</option>
+                  </select>
+                  <button type="button" class="wake-pill" style="padding:7px 10px;font-size:12px;flex-shrink:0" onclick="openRunModelsGuideModal()" title="Consultar guia dos tipos de treino de corrida">?</button>
+                </div>
               </div>
               <div class="field">
                 <label>Progressão Automática</label>
@@ -1671,13 +1918,22 @@
 
             <div style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--border)">
               <div class="top">
-                <strong style="font-size:12.5px;color:var(--gold)">🗓️ Seletor de Treino (Sugestão vs. Trocar / Extra)</strong>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <strong style="font-size:12.5px;color:var(--gold)">🗓️ Seletor de Treino (Sugestão vs. Trocar / Extra)</strong>
+                  <button type="button" class="wake-pill" style="padding:2px 7px;font-size:11px" onclick="openRunModelsGuideModal()" title="Consultar guia dos tipos de treino">?</button>
+                </div>
                 <span class="meta" id="runSuggestedBadge">Sugestão: —</span>
               </div>
               <div class="meta" style="margin-top:2px">Use a sugestão contínua ou escolha qualquer treino salvo (mesmo em dia sem treino programado):</div>
               <div id="runWorkoutSelectorList" style="margin-top:6px"></div>
             </div>
 
+            <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
+              <strong style="font-size:12px;color:var(--blue);display:block">📥 Importar Treino / Texto do TrainingPeaks</strong>
+              <div class="meta" style="margin-top:2px">Cole as etapas ou linhas do treino do TrainingPeaks (ex.: <code>10' Aquecimento Z2</code>, <code>6x400m Z5</code>, <code>20' Ritmo Z3</code>):</div>
+              <textarea id="tpPasteInput" class="note-box" style="min-height:64px;margin-top:6px" placeholder="Ex.: 10min Aquecimento Z2&#10;6x400m Tiro Z5 (rec 90s Z1)&#10;5min Desaquecimento Z1"></textarea>
+              <button type="button" class="btn-blue" style="width:100%;margin-top:6px;font-size:11.5px;padding:8px" onclick="importTrainingPeaksWorkoutText()">⚡ Converter Texto TrainingPeaks em Etapas</button>
+            </div>
             <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
               <button type="button" style="width:100%;font-size:11.5px;padding:8px" onclick="copyRunAiCyclePrompt()">🤖 Copiar Prompt IA p/ Gerar Ciclo de Corrida (JSON)</button>
             </div>
@@ -2126,10 +2382,17 @@
       </div>
 
       <div class="hist-item" style="border-color:rgba(217,119,6,.45)">
-        <strong style="font-size:13px;color:var(--gold)">⌚ Exportar e Importar com Relógios (Garmin, Apple Watch, Samsung)</strong>
-        <div class="meta" style="margin-top:4px;line-height:1.45;color:var(--text-soft)">
-          • <b>Enviar treino/teste ao relógio:</b> em <b>Evolução &gt; 🏃 Atividades &gt; 🎯 Teste &amp; Relógio</b> ou <b>🛠️ Treino / .FIT</b>, baixe o arquivo <code>.fit</code> / <code>.tcx</code> ou use <b>📱 Guia Relógio</b> para montar etapas (aquecimento, tiros/subida/intervalado, recuperação e desaquecimento).<br>
-          • <b>Importar atividades realizadas:</b> em <b>Evolução &gt; 🏃 Atividades &gt; ⌚ Importar atividade</b>, envie arquivos <code>.gpx</code>, <code>.tcx</code>, <code>.csv</code> (Garmin Connect / Samsung Health) ou <code>.xml</code> (<code>export.xml</code> do Apple Saúde). Se um teste/corrida mostrar evolução de ritmo, o app sugere recalibrar zonas e VDOT na hora.
+        <strong style="font-size:13px;color:var(--gold)">⌚ Fluxo de Treinos &amp; Corridas com Relógios (Garmin, Apple Watch, Samsung)</strong>
+        <div class="meta" style="margin-top:4px;line-height:1.5;color:var(--text-soft)">
+          <b>1. Onde fazer upload do arquivo GERADO no Tá Pago (para levar ao relógio):</b><br>
+          • Na aba <b>🏃 Corrida</b> (em <b>🎯 Teste &amp; Relógio</b> ou <b>🛠️ Treino / .FIT</b>), clique em <b>⌚ Baixar .FIT</b>, <b>📄 Baixar .TCX</b> ou <b>📱 Guia Relógio</b>.<br>
+          • <b>Garmin:</b> conecte o relógio ao computador via USB e envie o <code>.fit</code>/<code>.tcx</code> para a pasta <code>GARMIN/NEWFILES</code> (ou importe no Garmin Connect Web / app de terceiros compatível com <code>.fit</code>/<code>.tcx</code> e sincronize com o relógio).<br>
+          • <b>Apple Watch / Samsung Galaxy Watch:</b> como o watchOS e o Wear OS não aceitam envio direto de <code>.fit</code> por cabo como o Garmin, use <b>📱 Guia Relógio</b> (ou <b>⚡ Converter Texto TrainingPeaks</b>) para reproduzir as etapas no app nativo de treino do relógio ou em apps de treino estruturado que sincronizam com o Apple Saúde / Samsung Health.<br><br>
+          <b>2. Como GERAR o arquivo no relógio/app para fazer UPLOAD no Tá Pago:</b><br>
+          • <b>Garmin Connect:</b> abra a atividade salva &rarr; menu de configurações (<code>...</code>) &rarr; <b>Exportar para GPX</b>, <b>Exportar para TCX</b> ou <b>Exportar CSV</b>.<br>
+          • <b>Samsung Health:</b> no app ou exportação de dados do Samsung Health, gere/localize o arquivo <code>.csv</code> de exercícios/atividades.<br>
+          • <b>Apple Watch (Apple Saúde):</b> no iPhone, abra o app <b>Saúde</b> &rarr; toque na sua foto/perfil (canto superior direito) &rarr; role até o fim e toque em <b>Exportar Todos os Dados de Saúde</b> (gera o <code>export.xml</code> dentro do <code>.zip</code>; extraia o <code>export.xml</code> para importar no Tá Pago).<br>
+          • <b>Onde fazer upload no Tá Pago:</b> para recalibrar zonas/VDOT após um teste ou corrida, vá em <b>🏃 Corrida &gt; 🎯 Teste &amp; Relógio &gt; 📂 Upload Resultado do Teste</b> (ou <b>✏️ Inserir Tempo</b>). Para importar o histórico geral de atividades, vá em <b>📈 Evolução &gt; 🏃 Atividades &gt; ⌚ Importar atividade</b>.
         </div>
       </div>
 
@@ -2326,7 +2589,79 @@
     </div>
   </div>
 
-    <!-- MODAL: ONBOARDING GUIADO EM 3 PASSOS -->
+  
+  <!-- MODAL: GUIA DE MODELOS DE TREINO DE CORRIDA -->
+  <div class="modal-bg" id="runModelsGuideModal" onclick="if(event.target===this)closeRunModelsGuideModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:15px;display:block">🏃 Guia dos Modelos de Treino de Corrida</strong>
+          <div class="meta">Referência rápida para montar ou selecionar sua sessão</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeRunModelsGuideModal()">✕</button>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--green)">🌱 Regenerativo / Leve (Z1–Z2)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Corrida curta e em ritmo bem confortável (conversa fluida), usada para recuperar o corpo entre sessões mais puxadas sem gerar desgaste adicional.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--blue)">🏃 Rodagem / Contínuo (Z2)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Corrida em ritmo constante e moderado para construir base aeróbica, melhorar a eficiência metabólica e manter o volume semanal.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--gold)">🛣️ Longo (Z2)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Sessão de maior distância (geralmente no fim de semana), feita em ritmo leve ou moderado para aumentar a resistência muscular, articular e mental em provas mais longas.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--danger)">⚡ Tiro (Curto / VO2 • Z5)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Repetições curtas e muito intensas (ex.: 200m a 400m) com pausas completas ou regenerativas para estimular potência aeróbica (VO2 máx.), velocidade e mecânica de passada.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--gold)">⛰️ Tiro na Rampa / Subida (Força &amp; Potência)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Repetições intensas em aclive (ex.: 100m a 300m) com retorno trotando/caminhando. Desenvolve força específica de pernas, impulsão e economia de corrida com menor impacto articular.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--danger)">🔥 Intervalado (Médio / Longo • Z4–Z5)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Alterna blocos sustentados em alta intensidade (ex.: 800m a 1.600m ou 3–6 min) com intervalos controlados de trote ou caminhada para elevar tolerância ao lactato e velocidade sustentada.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--blue)">🔀 Fartlek (Variação de Ritmo)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Variação de ritmo livre ou estruturada durante a corrida contínua (ex.: acelerar por 1–2 min e voltar ao trote leve sem parar), trabalhando mudanças de velocidade sem rigidez de pista.
+        </div>
+      </div>
+
+      <div class="hist-item">
+        <strong style="font-size:13px;color:var(--green)">🎯 Tempo Run (Ritmo / Limiar • Z3–Z4)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.45;color:var(--text-soft)">
+          Trecho contínuo em ritmo firme e controlado (mais forte que a rodagem leve, mas abaixo do tiro máximo), voltado para sustentar ritmos de prova por mais tempo.
+        </div>
+      </div>
+
+      <button class="btn-gold" style="width:100%;margin-top:12px;padding:11px" onclick="closeRunModelsGuideModal()">Entendi</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ONBOARDING GUIADO EM 3 PASSOS -->
   <div class="modal-bg" id="onboardingModal" onclick="if(event.target===this)closeOnboardingModal()">
     <div class="modal-card">
       <div class="top" style="margin-bottom:8px">
@@ -2464,9 +2799,9 @@
       <span>🏋️</span>
       <span>Meu Treino</span>
     </button>
-    <button class="nav-item" id="navCiclos" onclick="switchNav('ciclos')">
-      <span>🔄</span>
-      <span>Ciclos</span>
+    <button class="nav-item" id="navCorrida" onclick="switchNav('corrida')">
+      <span>🏃</span>
+      <span>Corrida</span>
     </button>
     <button class="nav-item" id="navExercicios" onclick="switchNav('exercicios')">
       <span>💪</span>
@@ -3854,6 +4189,7 @@ ${getJsonSchemaInstructions()}`;
       db.prepChecks[k] = !db.prepChecks[k];
       save();
       renderSessionPrepChecklist();
+      syncInlineCycleButtons();
     }
 
     function getLastDoneLabelForRunKind(kind) {
@@ -3861,11 +4197,14 @@ ${getJsonSchemaInstructions()}`;
       const kLow = (kind || "").toLowerCase();
       const match = runs.find(r => {
         const t = (r.title || "").toLowerCase();
-        if (kLow.includes("subida")) return t.includes("subida") || t.includes("ladeira") || (r.elev && r.elev > 60);
-        if (kLow.includes("tiro")) return t.includes("tiro") || t.includes("400") || t.includes("200") || t.includes("sprint");
-        if (kLow.includes("interval")) return t.includes("interval") || t.includes("1000") || t.includes("1k") || t.includes("limiar");
+        if (kLow.includes("rampa") || kLow.includes("subida")) return t.includes("rampa") || t.includes("subida") || t.includes("ladeira") || (r.elev && r.elev > 60);
+        if (kLow === "tiro" || (kLow.includes("tiro") && !kLow.includes("subida"))) return (t.includes("tiro") && !t.includes("subida") && !t.includes("rampa")) || t.includes("400") || t.includes("200") || t.includes("sprint");
+        if (kLow.includes("interval")) return t.includes("interval") || t.includes("1000") || t.includes("1k");
+        if (kLow.includes("fartlek")) return t.includes("fartlek") || t.includes("varia");
+        if (kLow.includes("tempo") || kLow.includes("ritmo") || kLow.includes("limiar")) return t.includes("tempo") || t.includes("ritmo") || t.includes("limiar");
+        if (kLow.includes("regenerat")) return t.includes("regenerat") || t.includes("leve") || t.includes("solto");
         if (kLow.includes("long")) return t.includes("long") || (r.distKm && r.distKm >= 10);
-        if (kLow.includes("rodagem")) return t.includes("rodagem") || t.includes("base") || t.includes("leve");
+        if (kLow.includes("rodagem") || kLow.includes("contínuo")) return t.includes("rodagem") || t.includes("contínuo") || t.includes("base");
         return false;
       });
       return match ? `Último: ${match.date}` : "Ainda não registrado";
@@ -4125,11 +4464,21 @@ ${getJsonSchemaInstructions()}`;
       const container = document.getElementById("dayTabs");
       if (container) {
         container.innerHTML = tr.map((item, idx) => {
-          const cleanSub = (item.t.split(":")[1] || item.s || "").replace(/[()]/g, "").trim();
-          const shortSub = cleanSub ? cleanSub.slice(0, 16) : `Treino ${idx + 1}`;
+          const afterColon = item.t.includes(":") ? item.t.split(":").slice(1).join(":") : "";
+          const parenMatch = item.t.match(/\(([^)]+)\)/);
+          let emphasisLabel = "";
+          if (parenMatch && parenMatch[1]) {
+            emphasisLabel = parenMatch[1].replace(/^ênfase\s+/i, "").trim();
+          } else if (afterColon) {
+            emphasisLabel = afterColon.replace(/\([^)]*\)/g, "").trim();
+          }
+          if (!emphasisLabel && item.s) {
+            emphasisLabel = item.s.split(",")[0].trim();
+          }
+          const shortSub = emphasisLabel ? emphasisLabel.slice(0, 18) : `Treino ${idx + 1}`;
           const lastInfo = getLastDoneLabelForDay(item.t, idx);
           const doneTodayCls = lastInfo === "hoje ✓" ? "done-today" : "";
-          return `<div class="tab ${idx === day ? "active" : ""} ${doneTodayCls}" onclick="setDay(${idx})"><strong>Dia ${idx + 1}</strong><span>${shortSub}</span><small>${lastInfo || "pendente"}</small></div>`;
+          return `<div class="tab ${idx === day ? "active" : ""} ${doneTodayCls}" onclick="setDay(${idx})"><strong>Dia ${idx + 1}</strong><span>${shortSub}</span>${lastInfo ? `<small>${lastInfo}</small>` : ""}</div>`;
         }).join("");
       }
       const hSub = document.getElementById("headerSub");
@@ -4897,7 +5246,7 @@ ${getJsonSchemaInstructions()}`;
     setInterval(updateSessionClock, 1000);
 
     function switchNav(tab) {
-      ["Inicio", "Treino", "Ciclos", "Exercicios", "Evolucao"].forEach(k => {
+      ["Inicio", "Treino", "Corrida", "Exercicios", "Evolucao"].forEach(k => {
         const lower = k.toLowerCase();
         const viewEl = document.getElementById("view" + k);
         const navEl = document.getElementById("nav" + k);
@@ -4906,7 +5255,7 @@ ${getJsonSchemaInstructions()}`;
       });
       if (tab === "inicio") renderHub();
       if (tab === "treino") { renderProgramSwitcher(); renderDayTabs(); render(); }
-      if (tab === "ciclos") renderCiclos();
+      if (tab === "corrida") { renderRunningSuite(); renderRunTabRunsList(); }
       if (tab === "exercicios") renderExercicios();
       if (tab === "evolucao") { renderEvolucao(); renderBody(); renderActivities(); renderBackupNotice(); }
     }
@@ -4917,7 +5266,69 @@ ${getJsonSchemaInstructions()}`;
       renderDayTabs();
       render();
     }
-    function setCycle(c) { db.cyc = c; db.alt = {}; save(); render(); renderCiclos(); }
+    function syncInlineCycleButtons() {
+      [1, 2, 3].forEach(c => {
+        const b = document.getElementById("mtCyc" + c);
+        if (b) b.classList.toggle("active", db.cyc === c);
+      });
+    }
+
+    function toggleCycleVariationsDrawer(force) {
+      const box = document.getElementById("inlineCycleVarsDrawer");
+      if (!box) return;
+      const open = typeof force === "boolean" ? force : (box.style.display === "none");
+      box.style.display = open ? "block" : "none";
+      if (open) renderInlineCycleVariations();
+    }
+
+    function renderInlineCycleVariations() {
+      const box = document.getElementById("inlineCycleVarsDrawer");
+      if (!box) return;
+      const tr = getTreinos();
+      if (!tr.length || !tr[day]) {
+        box.innerHTML = `<div class="meta">Nenhum treino ativo selecionado.</div>`;
+        return;
+      }
+      const dObj = tr[day];
+      const allEx = [...(dObj.base || []), ...(dObj.opt || [])];
+      box.innerHTML = `
+        <div class="top" style="margin-bottom:6px">
+          <strong style="font-size:12px;color:var(--gold)">Variações por Exercício (${dObj.t})</strong>
+          <button type="button" style="padding:2px 7px;font-size:11px" onclick="toggleCycleVariationsDrawer(false)">✕ Fechar</button>
+        </div>
+        ${allEx.map(ex => {
+          const cur = db.alt[ex.id] ?? (db.cyc - 1);
+          return `<div class="hist-item" style="margin-top:6px;padding:8px">
+            <div class="meta" style="margin-bottom:4px"><strong>${ex.a[0]?.n || "Exercício"}</strong></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+              ${ex.a.map((v, idx) => `<button type="button" style="font-size:10.5px;padding:5px 4px;text-align:left" class="${cur===idx?'btn-gold':''}" onclick="setAltDirect('${ex.id}',${idx})"><strong>C${idx+1}:</strong> ${v.n}</button>`).join("")}
+            </div>
+          </div>`;
+        }).join("")}
+      `;
+    }
+
+    function renderRunTabRunsList() {
+      const el = document.getElementById("runTabRunsList");
+      if (!el) return;
+      const runs = (db.activities || []).filter(a => a.type === "Corrida");
+      if (!runs.length) {
+        el.innerHTML = `<div class="meta">Nenhuma corrida registrada ainda. Use <b>🎯 Teste &amp; Relógio</b> ou importe arquivos em <b>Evolução &gt; 🏃 Atividades</b>.</div>`;
+        return;
+      }
+      el.innerHTML = runs.slice(0, 8).map(r => {
+        const pace = formatPaceMinKm(r.durMin, r.distKm);
+        return `<div class="hist-item">
+          <div class="top">
+            <strong style="font-size:13px">${r.title}</strong>
+            <span class="meta">${r.date}</span>
+          </div>
+          <div class="meta" style="margin-top:3px">${r.distKm > 0 ? r.distKm.toFixed(2) + " km • " : ""}${formatDurationHm(r.durMin)}${pace ? " • Pace " + pace : ""}${r.hrAvg ? " • FC " + r.hrAvg + " bpm" : ""}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function setCycle(c) { db.cyc = c; db.alt = {}; save(); syncInlineCycleButtons(); render(); if (document.getElementById("inlineCycleVarsDrawer")?.style.display === "block") renderInlineCycleVariations(); }
     function nextCycle() { setCycle(db.cyc === 3 ? 1 : db.cyc + 1); }
     function toggleAlt(id) {
       const cur = db.alt[id] ?? (db.cyc - 1);
@@ -5509,9 +5920,10 @@ ${getJsonSchemaInstructions()}`;
       document.getElementById("progTxt").textContent = `${ok}/${tot} séries da base (${pct}%)`;
       document.getElementById("progBar").style.width = pct + "%";
       renderSessionPrepChecklist();
+      syncInlineCycleButtons();
     }
 
-    function renderCiclos() {
+    function _legacyRenderCiclos() {
       [1,2,3].forEach(c => {
         document.getElementById("cBtn" + c).classList.toggle("btn-gold", db.cyc === c);
       });
@@ -7635,8 +8047,7 @@ ${getJsonSchemaInstructions()}`;
       const guide = `GUIA PARA LANÇAR NO RELÓGIO (GARMIN / APPLE WATCH / SAMSUNG)
 Treino: ${title}
 
-${lines.join("
-")}
+${lines.join("\\n")}
 
 • Garmin Connect App: Mais > Treino > Criar Treino > Corrida > Adicionar etapas.
 • Apple Watch: App Exercício > Corrida > ... > Treino Personalizado.
@@ -7713,31 +8124,90 @@ ${lines.join("
       renderRunningSuite();
     }
 
+    function openRunModelsGuideModal() {
+      const m = document.getElementById("runModelsGuideModal");
+      if (m) m.classList.add("open");
+    }
+    function closeRunModelsGuideModal() {
+      const m = document.getElementById("runModelsGuideModal");
+      if (m) m.classList.remove("open");
+    }
+
     function applyRunWorkoutPreset(presetKey) {
-      if (presetKey === "tempo") {
-        document.getElementById("rwName").value = "Rodagem de Ritmo / Tempo 20'";
+      const kSel = document.getElementById("rwSessionKind");
+      if (presetKey === "regenerativo") {
+        document.getElementById("rwName").value = "Regenerativo / Leve 30'";
+        if (kSel) kSel.value = "Regenerativo / Leve";
+        document.getElementById("rwRepeatCount").value = 1;
+        runWorkoutSteps = [
+          { kind: "interval", durType: "time", val: 1800, target: "Z1" }
+        ];
+      } else if (presetKey === "rodagem") {
+        document.getElementById("rwName").value = "Rodagem / Contínuo 40' (Z2)";
+        if (kSel) kSel.value = "Rodagem / Contínuo";
+        document.getElementById("rwRepeatCount").value = 1;
+        runWorkoutSteps = [
+          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
+          { kind: "interval", durType: "time", val: 2100, target: "Z2" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ];
+      } else if (presetKey === "longao" || presetKey === "long") {
+        document.getElementById("rwName").value = "Longo Aeróbico 12 km (Z2)";
+        if (kSel) kSel.value = "Longo";
+        document.getElementById("rwRepeatCount").value = 1;
+        runWorkoutSteps = [
+          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
+          { kind: "interval", durType: "dist", val: 12000, target: "Z2" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ];
+      } else if (presetKey === "tiro") {
+        document.getElementById("rwName").value = "Tiros Curtos 8×400m (Z5/Z1)";
+        if (kSel) kSel.value = "Tiro";
+        document.getElementById("rwRepeatCount").value = 8;
+        runWorkoutSteps = [
+          { kind: "warmup", durType: "time", val: 600, target: "Z2" },
+          { kind: "interval", durType: "dist", val: 400, target: "Z5" },
+          { kind: "recover", durType: "time", val: 90, target: "Z1" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ];
+      } else if (presetKey === "tiro_subida") {
+        document.getElementById("rwName").value = "Tiro na Rampa / Subida 6×200m";
+        if (kSel) kSel.value = "Tiro na Rampa / Subida";
+        document.getElementById("rwRepeatCount").value = 6;
+        runWorkoutSteps = [
+          { kind: "warmup", durType: "time", val: 600, target: "Z2" },
+          { kind: "interval", durType: "dist", val: 200, target: "Z4" },
+          { kind: "recover", durType: "time", val: 120, target: "Z1" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ];
+      } else if (presetKey === "fartlek") {
+        document.getElementById("rwName").value = "Fartlek Variado 6×(1' Z4 + 2' Z2)";
+        if (kSel) kSel.value = "Fartlek";
+        document.getElementById("rwRepeatCount").value = 6;
+        runWorkoutSteps = [
+          { kind: "warmup", durType: "time", val: 600, target: "Z2" },
+          { kind: "interval", durType: "time", val: 60, target: "Z4" },
+          { kind: "recover", durType: "time", val: 120, target: "Z2" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ];
+      } else if (presetKey === "tempo") {
+        document.getElementById("rwName").value = "Tempo Run • Ritmo / Limiar 20'";
+        if (kSel) kSel.value = "Tempo Run (Ritmo / Limiar)";
         document.getElementById("rwRepeatCount").value = 1;
         runWorkoutSteps = [
           { kind: "warmup", durType: "time", val: 600, target: "Z2" },
           { kind: "interval", durType: "time", val: 1200, target: "Z3" },
           { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
         ];
-      } else if (presetKey === "long") {
-        document.getElementById("rwName").value = "Longão Base Aeróbica";
-        document.getElementById("rwRepeatCount").value = 1;
-        runWorkoutSteps = [
-          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
-          { kind: "interval", durType: "dist", val: 10000, target: "Z2" },
-          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
-        ];
       } else {
-        document.getElementById("rwName").value = "Tiros 6x400m + Base";
-        document.getElementById("rwRepeatCount").value = 6;
+        document.getElementById("rwName").value = "Intervalado 4×1.000m (Z4/Z1)";
+        if (kSel) kSel.value = "Intervalado";
+        document.getElementById("rwRepeatCount").value = 4;
         runWorkoutSteps = [
           { kind: "warmup", durType: "time", val: 600, target: "Z2" },
-          { kind: "interval", durType: "dist", val: 400, target: "Z5" },
-          { kind: "recover", durType: "time", val: 90, target: "Z1" },
-          { kind: "cooldown", durType: "time", val: 300, target: "Z2" }
+          { kind: "interval", durType: "dist", val: 1000, target: "Z4" },
+          { kind: "recover", durType: "time", val: 120, target: "Z1" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
         ];
       }
       renderRunWorkoutSteps();
@@ -7892,8 +8362,7 @@ ${lines.join("
         <Intensity>${st.kind === "recover" ? "Resting" : "Active"}</Intensity>
         <TriggerMethod>Manual</TriggerMethod>
       </Lap>`;
-      }).join("
-");
+      }).join("\\n");
 
       const tcx = `<?xml version="1.0" encoding="UTF-8"?>
 <TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
@@ -7908,6 +8377,77 @@ ${lapsXml}
       triggerBinaryDownload(new TextEncoder().encode(tcx), `${name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.tcx`, "application/vnd.garmin.tcx+xml");
     }
 
+    
+    function importTrainingPeaksWorkoutText() {
+      const raw = (document.getElementById("tpPasteInput")?.value || "").trim();
+      if (!raw) {
+        alert("Cole o texto ou as etapas do treino do TrainingPeaks antes de converter.");
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsedSteps = [];
+      let detectedReps = 1;
+
+      lines.forEach(line => {
+        const low = line.toLowerCase();
+        const repMatch = low.match(/(\d{1,2})\s*x\s*(\d+(?:[.,]\d+)?)\s*(km|m|min|')/i);
+        if (repMatch) {
+          detectedReps = Math.max(1, Math.min(30, parseInt(repMatch[1], 10) || 1));
+          const amt = parseFloat(repMatch[2].replace(",", ".")) || 400;
+          const unit = repMatch[3].toLowerCase();
+          const zMatch = line.toUpperCase().match(/Z[1-5]/);
+          if (unit === "km") {
+            parsedSteps.push({ kind: "interval", durType: "dist", val: Math.round(amt * 1000), target: zMatch ? zMatch[0] : "Z4" });
+          } else if (unit === "m") {
+            parsedSteps.push({ kind: "interval", durType: "dist", val: Math.round(amt), target: zMatch ? zMatch[0] : "Z5" });
+          } else {
+            parsedSteps.push({ kind: "interval", durType: "time", val: Math.round(amt * 60), target: zMatch ? zMatch[0] : "Z4" });
+          }
+          const recMatch = low.match(/rec[^0-9]*(\d+)\s*(s|seg|min|')/i);
+          if (recMatch) {
+            const rAmt = parseInt(recMatch[1], 10) || 60;
+            const rSec = recMatch[2].startsWith("m") || recMatch[2] === "'" ? rAmt * 60 : rAmt;
+            parsedSteps.push({ kind: "recover", durType: "time", val: rSec, target: "Z1" });
+          }
+          return;
+        }
+
+        const timeMatch = low.match(/(\d+(?:[.,]\d+)?)\s*(min|mins|minutos|'|s|seg)/i);
+        const distMatch = low.match(/(\d+(?:[.,]\d+)?)\s*(km|m)\b/i);
+        const zMatch = line.toUpperCase().match(/Z[1-5]/);
+        const target = zMatch ? zMatch[0] : "Z2";
+
+        let kind = "interval";
+        if (/aquec|warm|mobil/.test(low)) kind = "warmup";
+        else if (/desaquec|cool|volta|calma/.test(low)) kind = "cooldown";
+        else if (/rec|recuper|trote|desc/.test(low)) kind = "recover";
+
+        if (distMatch) {
+          const valNum = parseFloat(distMatch[1].replace(",", ".")) || 1;
+          const meters = distMatch[2].toLowerCase() === "km" ? Math.round(valNum * 1000) : Math.round(valNum);
+          parsedSteps.push({ kind, durType: "dist", val: meters, target });
+        } else if (timeMatch) {
+          const valNum = parseFloat(timeMatch[1].replace(",", ".")) || 5;
+          const isSec = timeMatch[2].startsWith("s");
+          parsedSteps.push({ kind, durType: "time", val: isSec ? Math.round(valNum) : Math.round(valNum * 60), target });
+        }
+      });
+
+      if (!parsedSteps.length) {
+        alert("Não foi possível identificar tempos ou distâncias nas linhas coladas. Tente incluir algo como '10min Z2' ou '6x400m Z5'.");
+        return;
+      }
+
+      runWorkoutSteps = parsedSteps;
+      const repInp = document.getElementById("rwRepeatCount");
+      if (repInp && detectedReps > 1) repInp.value = detectedReps;
+      const nameInp = document.getElementById("rwName");
+      if (nameInp && !nameInp.value.trim()) nameInp.value = "Treino TrainingPeaks";
+      save();
+      renderRunningSuite();
+      alert(`Treino convertido com ${parsedSteps.length} etapa(s) (${detectedReps > 1 ? detectedReps + "x repetições" : "bloco único"})!`);
+    }
+
     function copyRunAiCyclePrompt() {
       const z = getCalculatedRunZones();
       const pZ2 = `${formatPaceSecPerKm(z.paceZones[1].minSec)} a ${formatPaceSecPerKm(z.paceZones[1].maxSec)}`;
@@ -7919,7 +8459,7 @@ ${lapsXml}
 - Zona 4 (Limiar): ${pZ4}
 - Zona 5 (Tiros/VO2): ${pZ5}
 
-Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperação e desaquecimento, descrevendo cada sessão de forma clara para que eu possa lançar no meu relógio (Garmin / Apple Watch / Samsung) e acompanhar no app Tá Pago.`;
+Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rodagem / Contínuo, Longo, Tiro (curto/VO2), Tiro na Rampa / Subida, Intervalado, Fartlek e Tempo Run (Ritmo / Limiar), detalhando aquecimento, blocos principais, recuperação e desaquecimento para lançar no meu relógio e acompanhar no app Tá Pago.`;
       navigator.clipboard?.writeText(promptTxt).then(() => {
         alert("Prompt de corrida com suas zonas e VDOT copiado!");
       }).catch(() => prompt("Copie o prompt:", promptTxt));
@@ -7928,20 +8468,42 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
     
     const DEFAULT_RUN_LIBRARY = [
       {
+        id: "rw_regenerativo",
+        name: "Regenerativo / Leve 30' (Z1–Z2)",
+        kind: "Regenerativo / Leve",
+        repeatCount: 1,
+        targetMode: "pace",
+        steps: [
+          { kind: "interval", durType: "time", val: 1800, target: "Z1" }
+        ]
+      },
+      {
         id: "rw_rodagem",
-        name: "Rodagem Base Aeróbica (Z2)",
-        kind: "Rodagem",
+        name: "Rodagem / Contínuo 40' (Base Z2)",
+        kind: "Rodagem / Contínuo",
         repeatCount: 1,
         targetMode: "pace",
         steps: [
           { kind: "warmup", durType: "time", val: 300, target: "Z1" },
-          { kind: "interval", durType: "dist", val: 6000, target: "Z2" },
+          { kind: "interval", durType: "time", val: 2100, target: "Z2" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ]
+      },
+      {
+        id: "rw_longao",
+        name: "Longo Aeróbico 12 km (Z2)",
+        kind: "Longo",
+        repeatCount: 1,
+        targetMode: "pace",
+        steps: [
+          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
+          { kind: "interval", durType: "dist", val: 12000, target: "Z2" },
           { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
         ]
       },
       {
         id: "rw_tiro_400",
-        name: "Tiros 8×400m (VO2 / Z5)",
+        name: "Tiros Curtos 8×400m (VO2 / Z5)",
         kind: "Tiro",
         repeatCount: 8,
         targetMode: "pace",
@@ -7954,8 +8516,8 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
       },
       {
         id: "rw_subida",
-        name: "Tiros em Subida 6×200m (Força)",
-        kind: "Tiro em Subida",
+        name: "Tiro na Rampa / Subida 6×200m",
+        kind: "Tiro na Rampa / Subida",
         repeatCount: 6,
         targetMode: "hr",
         steps: [
@@ -7979,14 +8541,27 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
         ]
       },
       {
-        id: "rw_longao",
-        name: "Longão Progressivo (Base / Z2–Z3)",
-        kind: "Longão",
+        id: "rw_fartlek",
+        name: "Fartlek Variado 6×(1' Z4 + 2' Z2)",
+        kind: "Fartlek",
+        repeatCount: 6,
+        targetMode: "pace",
+        steps: [
+          { kind: "warmup", durType: "time", val: 600, target: "Z2" },
+          { kind: "interval", durType: "time", val: 60, target: "Z4" },
+          { kind: "recover", durType: "time", val: 120, target: "Z2" },
+          { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
+        ]
+      },
+      {
+        id: "rw_tempo_run",
+        name: "Tempo Run • Ritmo / Limiar 20' (Z3–Z4)",
+        kind: "Tempo Run (Ritmo / Limiar)",
         repeatCount: 1,
         targetMode: "pace",
         steps: [
-          { kind: "warmup", durType: "time", val: 300, target: "Z1" },
-          { kind: "interval", durType: "dist", val: 12000, target: "Z2" },
+          { kind: "warmup", durType: "time", val: 600, target: "Z2" },
+          { kind: "interval", durType: "time", val: 1200, target: "Z3" },
           { kind: "cooldown", durType: "time", val: 300, target: "Z1" }
         ]
       }
@@ -7995,6 +8570,11 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
     function getRunWorkoutLibrary() {
       if (!Array.isArray(db.runWorkouts) || !db.runWorkouts.length) {
         db.runWorkouts = JSON.parse(JSON.stringify(DEFAULT_RUN_LIBRARY));
+      } else {
+        const existingIds = new Set(db.runWorkouts.map(w => w.id));
+        DEFAULT_RUN_LIBRARY.forEach(defW => {
+          if (!existingIds.has(defW.id)) db.runWorkouts.push(JSON.parse(JSON.stringify(defW)));
+        });
       }
       return db.runWorkouts;
     }
@@ -8038,16 +8618,16 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
       const lib = getRunWorkoutLibrary();
       const runs = (db.activities || []).filter(a => a.type === "Corrida");
       const lastRunTitle = (runs[0]?.title || "").toLowerCase();
-      if (lastRunTitle.includes("tiro") || lastRunTitle.includes("intervalado")) {
-        return lib.find(x => x.kind === "Rodagem") || lib[0];
+      if (lastRunTitle.includes("tiro") || lastRunTitle.includes("intervalado") || lastRunTitle.includes("tempo") || lastRunTitle.includes("fartlek")) {
+        return lib.find(x => x.kind === "Regenerativo / Leve") || lib.find(x => x.kind.includes("Rodagem")) || lib[0];
       }
-      if (lastRunTitle.includes("rodagem") || lastRunTitle.includes("base")) {
-        return lib.find(x => x.kind === "Intervalado" || x.kind === "Tiro") || lib[1] || lib[0];
+      if (lastRunTitle.includes("rodagem") || lastRunTitle.includes("base") || lastRunTitle.includes("regenerat")) {
+        return lib.find(x => x.kind === "Intervalado" || x.kind === "Tiro" || x.kind === "Fartlek") || lib[1] || lib[0];
       }
       if (runs.length >= 3 && runs.length % 4 === 0) {
-        return lib.find(x => x.kind === "Longão") || lib[lib.length - 1];
+        return lib.find(x => x.kind === "Longo" || x.kind === "Longão") || lib[2] || lib[0];
       }
-      return lib[0];
+      return lib.find(x => x.kind.includes("Rodagem")) || lib[0];
     }
 
     function checkAutoRecalibrationSuggestion() {
@@ -8932,6 +9512,8 @@ Crie uma planilha semanal de corrida com aquecimento, tiros/blocos, recuperaçã
     renderProgramSwitcher();
     renderDayTabs();
     render();
+  
+    window.addEventListener("error", function(ev) { console.warn("Tá Pago error guarded:", ev.message); });
   </script>
 </body>
 </html>
