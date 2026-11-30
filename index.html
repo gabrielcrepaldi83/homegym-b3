@@ -205,9 +205,10 @@
       padding: 7px 2px; border-radius: 12px; font-size: 10px; font-weight: 700;
     }
     .nav-item.active { background: var(--gold-bg); color: var(--gold); }
-    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .stat-val { font-size: 19px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; width: 100%; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; min-width: 0; overflow: hidden; }
+    .stat-card .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--gold); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
     .hist-item { background: var(--subcard); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; }
     .hist-actions { display: flex; gap: 5px; }
     .hist-actions button { padding: 3px 7px; font-size: 11px; }
@@ -570,8 +571,8 @@
       .tab small { font-size: 8px; }
 
       .form-grid { grid-template-columns: 1fr; gap: 8px; }
-      .stat-grid { gap: 6px; }
-      .stat-card { padding: 9px 10px; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .stat-card { padding: 9px 10px; min-width: 0; }
       .stat-val { font-size: 15px; }
 
       .fd-hero { padding: 10px 11px; flex-direction: column; align-items: flex-start; gap: 6px; }
@@ -765,13 +766,7 @@
         <div id="dashLastWorkoutBox" style="margin-top:6px"></div>
       </div>
 
-      <div class="box" style="cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('corpo');">
-        <div class="top">
-          <strong style="font-size:13px">⚖️ Composição Corporal</strong>
-          <span class="meta" style="color:var(--gold)">Ver evolução →</span>
-        </div>
-        <div id="dashLastBodyBox" style="margin-top:6px"></div>
-      </div>
+
     </div>
 
     <!-- ABA 1: MEU TREINO -->
@@ -1036,55 +1031,6 @@
 
 
       <div id="evoAtividades" style="display:none">
-        <div class="box">
-          <div class="top">
-            <div>
-              <strong style="font-size:15px;display:block">Atividades &amp; Cardio Consolidado</strong>
-              <div class="meta">Importe de Garmin Connect, Samsung Health e Apple Saúde ou registre manualmente</div>
-            </div>
-            <button class="btn-gold" style="font-size:11px;padding:6px 10px" onclick="toggleManualActForm()">+ Manual</button>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px">
-            <button class="btn-blue" style="padding:11px;font-size:13px" onclick="document.getElementById('multiActFile').click()">
-              ⌚ Importar Atividades (Garmin / Samsung / Apple)
-            </button>
-            <input type="file" id="multiActFile" accept=".csv,.gpx,.tcx,.xml,.txt" multiple style="display:none" onchange="importMultiPlatformActivities(event)" />
-          </div>
-          <div class="meta" style="margin-top:7px;line-height:1.4">
-            Formatos aceitos: <b>.csv</b> (Samsung Health / Garmin Connect), <b>.gpx</b> e <b>.tcx</b> (Garmin / Apple Rotas) e <b>.xml</b> (export.xml do Apple Saúde).
-          </div>
-
-          <!-- Formulário rápido para lançamento manual de atividade -->
-          <div id="manualActForm" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
-            <div class="form-grid">
-              <div class="field">
-                <label>Modalidade</label>
-                <select id="maType" onchange="updateManualActLabels()">
-                  <option value="Corrida">🏃 Corrida</option>
-                  <option value="Ciclismo">🚴 Ciclismo / Bike</option>
-                  <option value="Caminhada">🚶 Caminhada</option>
-                  <option value="Natação">🏊 Natação</option>
-                  <option value="Funcional / HIIT">⚡ Funcional / HIIT</option>
-                  <option value="Outro">🏅 Outra Atividade</option>
-                </select>
-              </div>
-              <div class="field"><label>Data</label><input type="date" id="maDate" /></div>
-              <div class="field"><label id="maDistLabel">Distância (km)</label><input type="number" step="0.01" id="maDist" placeholder="Ex: 5.2" /></div>
-              <div class="field"><label>Duração (min)</label><input type="number" step="1" id="maDur" placeholder="Ex: 32" /></div>
-              <div class="field"><label>FC Média (bpm)</label><input type="number" step="1" id="maHrAvg" placeholder="Ex: 148" /></div>
-              <div class="field"><label>FC Máxima (bpm)</label><input type="number" step="1" id="maHrMax" placeholder="Ex: 172" /></div>
-              <div class="field"><label>Calorias (kcal)</label><input type="number" step="1" id="maCal" placeholder="Ex: 380" /></div>
-              <div class="field"><label>Elevação / Ganho (m)</label><input type="number" step="1" id="maElev" placeholder="Ex: 65" /></div>
-              <div class="field"><label>Cadência / RPM (opc.)</label><input type="number" step="1" id="maCad" placeholder="Ex: 168 spm ou 85 rpm" /></div>
-              <div class="field"><label>Potência Média (W - opc.)</label><input type="number" step="1" id="maPower" placeholder="Ex: 195" /></div>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:10px">
-              <button class="btn-finish" style="margin-top:0;padding:10px;font-size:13px" onclick="saveManualActivity()">Salvar Atividade</button>
-              <button style="padding:10px" onclick="toggleManualActForm(false)">Cancelar</button>
-            </div>
-          </div>
-        </div>
 
         <div id="tipBoxAtividades"></div>
         <div class="chip-row" id="actFilterChips">
@@ -1121,54 +1067,63 @@
           </div>
           <div id="actHistList"></div>
         </div>
+
+        <!-- Quadro recolhível de Importar / Registrar Atividade na parte inferior -->
+        <div class="box">
+          <div class="top" style="cursor:pointer" onclick="toggleImportActDrawer()">
+            <strong style="font-size:14px">⌚ Importar atividade</strong>
+            <span class="meta" id="importActArrow">▼</span>
+          </div>
+          <div id="importActDrawerBody" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+            <div class="top">
+              <div class="meta">Importe de Garmin Connect, Samsung Health e Apple Saúde ou registre manualmente</div>
+              <button class="btn-gold" style="font-size:11px;padding:6px 10px;white-space:nowrap" onclick="toggleManualActForm()">+ Manual</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px">
+              <button class="btn-blue" style="padding:11px;font-size:13px" onclick="document.getElementById('multiActFile').click()">
+                ⌚ Importar Atividades (Garmin / Samsung / Apple)
+              </button>
+              <input type="file" id="multiActFile" accept=".csv,.gpx,.tcx,.xml,.txt" multiple style="display:none" onchange="importMultiPlatformActivities(event)" />
+            </div>
+            <div class="meta" style="margin-top:7px;line-height:1.4">
+              Formatos aceitos: <b>.csv</b> (Samsung Health / Garmin Connect), <b>.gpx</b> e <b>.tcx</b> (Garmin / Apple Rotas) e <b>.xml</b> (export.xml do Apple Saúde).
+            </div>
+
+            <!-- Formulário rápido para lançamento manual de atividade -->
+            <div id="manualActForm" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Modalidade</label>
+                  <select id="maType" onchange="updateManualActLabels()">
+                    <option value="Corrida">🏃 Corrida</option>
+                    <option value="Ciclismo">🚴 Ciclismo / Bike</option>
+                    <option value="Caminhada">🚶 Caminhada</option>
+                    <option value="Natação">🏊 Natação</option>
+                    <option value="Funcional / HIIT">⚡ Funcional / HIIT</option>
+                    <option value="Outro">🏅 Outra Atividade</option>
+                  </select>
+                </div>
+                <div class="field"><label>Data</label><input type="date" id="maDate" /></div>
+                <div class="field"><label id="maDistLabel">Distância (km)</label><input type="number" step="0.01" id="maDist" placeholder="Ex: 5.2" /></div>
+                <div class="field"><label>Duração (min)</label><input type="number" step="1" id="maDur" placeholder="Ex: 32" /></div>
+                <div class="field"><label>FC Média (bpm)</label><input type="number" step="1" id="maHrAvg" placeholder="Ex: 148" /></div>
+                <div class="field"><label>FC Máxima (bpm)</label><input type="number" step="1" id="maHrMax" placeholder="Ex: 172" /></div>
+                <div class="field"><label>Calorias (kcal)</label><input type="number" step="1" id="maCal" placeholder="Ex: 380" /></div>
+                <div class="field"><label>Elevação / Ganho (m)</label><input type="number" step="1" id="maElev" placeholder="Ex: 65" /></div>
+                <div class="field"><label>Cadência / RPM (opc.)</label><input type="number" step="1" id="maCad" placeholder="Ex: 168 spm ou 85 rpm" /></div>
+                <div class="field"><label>Potência Média (W - opc.)</label><input type="number" step="1" id="maPower" placeholder="Ex: 195" /></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn-finish" style="margin-top:0;padding:10px;font-size:13px" onclick="saveManualActivity()">Salvar Atividade</button>
+                <button style="padding:10px" onclick="toggleManualActForm(false)">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div id="evoCorpo" style="display:none">
-        <div class="box">
-          <div class="top">
-            <div>
-              <strong style="font-size:15px;display:block">Nova Medição Corporal</strong>
-              <span class="meta">Informe sua altura 1x para cálculo automático do IMC</span>
-            </div>
-            <div style="width:92px">
-              <label style="font-size:10px;color:var(--muted);display:block">Altura (cm)</label>
-              <input type="number" id="inAltura" placeholder="178" style="width:100%;padding:5px 6px;font-size:12px" onchange="saveHeight(this.value)" />
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field"><label>Data</label><input type="date" id="inData" /></div>
-            <div class="field"><label>Peso (kg)</label><input type="number" step="0.1" id="inPeso" placeholder="Ex: 86.9" oninput="autoCalcBody()" /></div>
-            <div class="field"><label>Gordura Corporal (%)</label><input type="number" step="0.1" id="inFat" placeholder="Ex: 26.2" oninput="autoCalcBody()" /></div>
-            <div class="field"><label>Massa Livre de Gordura (kg)</label><input type="number" step="0.1" id="inLean" placeholder="Auto ou manual" /></div>
-            <div class="field"><label>Gordura Subcutânea (%)</label><input type="number" step="0.1" id="inSub" placeholder="Ex: 17.5" /></div>
-            <div class="field"><label>IMC</label><input type="number" step="0.1" id="inImc" placeholder="Auto ou manual" /></div>
-            <div class="field"><label>Massa Muscular (kg)</label><input type="number" step="0.1" id="inMuscleMass" placeholder="Ex: 60.1" /></div>
-            <div class="field"><label>Taxa Muscular (%)</label><input type="number" step="0.1" id="inMuscleRate" placeholder="Ex: 69.2" /></div>
-            <div class="field"><label>Água Corporal (%)</label><input type="number" step="0.1" id="inWaterPct" placeholder="Ex: 51.4" /></div>
-            <div class="field"><label>Gordura Visceral</label><input type="number" step="0.1" id="inVisceral" placeholder="Ex: 10.7" /></div>
-            <div class="field"><label>Idade Corporal</label><input type="number" step="1" id="inBodyAge" placeholder="Ex: 45" /></div>
-            <div class="field"><label>TMB (kcal)</label><input type="number" step="1" id="inBmr" placeholder="Ex: 1817" /></div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-            <button class="btn-gold" style="padding:11px;font-size:12px" onclick="document.getElementById('bioimpXlsxFile').click()">📊 Importar Bioimpedância</button>
-            <button class="btn-finish" style="margin-top:0;padding:11px;font-size:13px" onclick="saveBodyEntry()">+ Salvar Medição</button>
-          </div>
-          <input type="file" id="bioimpXlsxFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importBioimpedanceSpreadsheet(event)" />
-        </div>
-
-        <div class="box">
-          <strong style="font-size:14px;display:block">Metas de Composição Corporal</strong>
-          <div class="meta" style="margin-bottom:8px">Opcional — exibe linha de meta no gráfico e progresso</div>
-          <div class="form-grid" style="grid-template-columns:repeat(3,1fr);margin-top:4px">
-            <div class="field"><label>Meta Peso (kg)</label><input type="number" step="0.1" id="gWeight" placeholder="80.0" onchange="saveGoals()" /></div>
-            <div class="field"><label>Meta Gordura (%)</label><input type="number" step="0.1" id="gFat" placeholder="13.0" onchange="saveGoals()" /></div>
-            <div class="field"><label>Meta Massa Livre</label><input type="number" step="0.1" id="gLean" placeholder="70.0" onchange="saveGoals()" /></div>
-          </div>
-          <div id="goalProgress" style="margin-top:8px"></div>
-        </div>
-
         <div class="period-row" id="bioPeriodRow">
           <span class="meta">Período:</span>
           <button class="period-btn" data-p="week" onclick="setBioPeriod('week')">7d</button>
@@ -1195,8 +1150,63 @@
         </div>
 
         <div class="box">
-          <strong style="font-size:15px;display:block">Histórico de Medições</strong>
-          <div id="bodyHistList"></div>
+          <strong style="font-size:14px;display:block">Metas de Composição Corporal</strong>
+          <div class="meta" style="margin-bottom:8px">Opcional — exibe linha de meta no gráfico e progresso</div>
+          <div class="form-grid" style="grid-template-columns:repeat(3,1fr);margin-top:4px">
+            <div class="field"><label>Meta Peso (kg)</label><input type="number" step="0.1" id="gWeight" placeholder="80.0" onchange="saveGoals()" /></div>
+            <div class="field"><label>Meta Gordura (%)</label><input type="number" step="0.1" id="gFat" placeholder="13.0" onchange="saveGoals()" /></div>
+            <div class="field"><label>Meta Massa Livre</label><input type="number" step="0.1" id="gLean" placeholder="70.0" onchange="saveGoals()" /></div>
+          </div>
+          <div id="goalProgress" style="margin-top:8px"></div>
+        </div>
+
+        <!-- Quadro expansível: Nova Medição Corporal -->
+        <div class="box">
+          <div class="top" style="cursor:pointer" onclick="toggleNewBodyDrawer()">
+            <strong style="font-size:14px">⚖️ Nova medição corporal</strong>
+            <span class="meta" id="newBodyArrow">▼</span>
+          </div>
+          <div id="newBodyDrawerBody" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+            <div class="top">
+              <span class="meta">Informe sua altura 1x para cálculo automático do IMC</span>
+              <div style="width:92px">
+                <label style="font-size:10px;color:var(--muted);display:block">Altura (cm)</label>
+                <input type="number" id="inAltura" placeholder="178" style="width:100%;padding:5px 6px;font-size:12px" onchange="saveHeight(this.value)" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label>Data</label><input type="date" id="inData" /></div>
+              <div class="field"><label>Peso (kg)</label><input type="number" step="0.1" id="inPeso" placeholder="Ex: 86.9" oninput="autoCalcBody()" /></div>
+              <div class="field"><label>Gordura Corporal (%)</label><input type="number" step="0.1" id="inFat" placeholder="Ex: 26.2" oninput="autoCalcBody()" /></div>
+              <div class="field"><label>Massa Livre de Gordura (kg)</label><input type="number" step="0.1" id="inLean" placeholder="Auto ou manual" /></div>
+              <div class="field"><label>Gordura Subcutânea (%)</label><input type="number" step="0.1" id="inSub" placeholder="Ex: 17.5" /></div>
+              <div class="field"><label>IMC</label><input type="number" step="0.1" id="inImc" placeholder="Auto ou manual" /></div>
+              <div class="field"><label>Massa Muscular (kg)</label><input type="number" step="0.1" id="inMuscleMass" placeholder="Ex: 60.1" /></div>
+              <div class="field"><label>Taxa Muscular (%)</label><input type="number" step="0.1" id="inMuscleRate" placeholder="Ex: 69.2" /></div>
+              <div class="field"><label>Água Corporal (%)</label><input type="number" step="0.1" id="inWaterPct" placeholder="Ex: 51.4" /></div>
+              <div class="field"><label>Gordura Visceral</label><input type="number" step="0.1" id="inVisceral" placeholder="Ex: 10.7" /></div>
+              <div class="field"><label>Idade Corporal</label><input type="number" step="1" id="inBodyAge" placeholder="Ex: 45" /></div>
+              <div class="field"><label>TMB (kcal)</label><input type="number" step="1" id="inBmr" placeholder="Ex: 1817" /></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+              <button class="btn-gold" style="padding:11px;font-size:12px" onclick="document.getElementById('bioimpXlsxFile').click()">📊 Importar Bioimpedância</button>
+              <button class="btn-finish" style="margin-top:0;padding:11px;font-size:13px" onclick="saveBodyEntry()">+ Salvar Medição</button>
+            </div>
+            <input type="file" id="bioimpXlsxFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importBioimpedanceSpreadsheet(event)" />
+          </div>
+        </div>
+
+        <!-- Quadro expansível: Histórico de Medições -->
+        <div class="box">
+          <div class="top" style="cursor:pointer" onclick="toggleBodyHistDrawer()">
+            <strong style="font-size:14px">📋 Histórico de medições</strong>
+            <span class="meta" id="bodyHistArrow">▼</span>
+          </div>
+          <div id="bodyHistDrawerBody" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+            <div id="bodyHistList"></div>
+          </div>
         </div>
       </div>
 
@@ -2494,6 +2504,34 @@
       el.style.display = typeof force === "boolean" ? (force ? "block" : "none") : (el.style.display === "none" ? "block" : "none");
     }
 
+
+    function toggleImportActDrawer(force) {
+      const body = document.getElementById("importActDrawerBody");
+      const arr = document.getElementById("importActArrow");
+      if (!body) return;
+      const open = typeof force === "boolean" ? force : (body.style.display === "none");
+      body.style.display = open ? "block" : "none";
+      if (arr) arr.textContent = open ? "▲" : "▼";
+    }
+
+    function toggleNewBodyDrawer(force) {
+      const body = document.getElementById("newBodyDrawerBody");
+      const arr = document.getElementById("newBodyArrow");
+      if (!body) return;
+      const open = typeof force === "boolean" ? force : (body.style.display === "none");
+      body.style.display = open ? "block" : "none";
+      if (arr) arr.textContent = open ? "▲" : "▼";
+    }
+
+    function toggleBodyHistDrawer(force) {
+      const body = document.getElementById("bodyHistDrawerBody");
+      const arr = document.getElementById("bodyHistArrow");
+      if (!body) return;
+      const open = typeof force === "boolean" ? force : (body.style.display === "none");
+      body.style.display = open ? "block" : "none";
+      if (arr) arr.textContent = open ? "▲" : "▼";
+    }
+
     function toggleBackupDrawer() {
       const body = document.getElementById("backupDrawerBody");
       const arr = document.getElementById("backupToggleArrow");
@@ -2850,10 +2888,14 @@ Responda EXCLUSIVAMENTE com um JSON válido (sem blocos de texto explicativo for
   ]
 }
 
-Regras do JSON:
+Regras OBRIGATÓRIAS dos 3 Ciclos e do JSON:
 - "dumbbellMode" deve ser "regulavel" (se usar halteres ajustáveis até 24kg) ou "convencional" (para pares fixos/academia).
-- Cada exercício em "base" e "opt" deve ter um "id" único (ex: "ia_d1_1", "ia_d1_2"...) e exatamente 3 objetos no array "a" (representando Ciclo 1 Base, Ciclo 2 Variação e Ciclo 3 Intensidade).
-- "w" é a carga inicial sugerida em kg (número) e "rest" o descanso em segundos (número).`;
+- OBRIGATÓRIO: Todo exercício em "base" e "opt" DEVE vir com um array "a" contendo exatamente 3 variações reais e distintas para a aba Ciclos do app:
+  * Índice 0 (Ciclo 1 - Base): exercício principal com execução padrão.
+  * Índice 1 (Ciclo 2 - Variação/Ângulos): variação de ângulo, pegada ou equipamento equivalente para o mesmo grupo muscular.
+  * Índice 2 (Ciclo 3 - Intensidade/Desafio): variação avançada, unilateral, com pausa isométrica (2s) ou cadência controlada.
+- Nunca repita o mesmo exercício idêntico nos 3 índices do array "a"; ofereça 3 opções reais para o usuário alternar livremente nos Ciclos.
+- Cada exercício deve ter um "id" único (ex: "ia_d1_1", "ia_d1_2"...), "w" (carga inicial em kg, número) e "rest" (descanso em segundos, número).`;
     }
 
     function generateAiCreationPrompt() {
@@ -3056,7 +3098,7 @@ ${notesText}
 - Feedback e prioridades do atleta: ${feedback}
 
 INSTRUÇÕES DE EVOLUÇÃO:
-- Ajuste cargas iniciais ("w"), faixas de repetições, descanso e seleção/variações de exercícios ("a") para gerar sobrecarga progressiva inteligente, quebrando platôs das últimas 12 semanas e adaptando ao objetivo/equipamentos informados.
+- Ajuste cargas iniciais ("w"), faixas de repetições, descanso e selecione 3 variações distintas em "a" (Ciclo 1 Base, Ciclo 2 Ângulos/Variação e Ciclo 3 Intensidade) para cada exercício, gerando sobrecarga progressiva inteligente, quebrando platôs das últimas 12 semanas e permitindo ao usuário escolher entre os 3 ciclos.
 - Dê ao novo programa um nome claro em "programName" indicando o novo ciclo (ex: "${prog ? prog.name + " • Ciclo 2" : "Novo Ciclo Evoluído"}").
 
 ${getJsonSchemaInstructions()}`;
@@ -4273,8 +4315,8 @@ ${getJsonSchemaInstructions()}`;
         : `<button style="font-size:11px;padding:6px 7px" title="Vincular vídeo ou animação a este exercício" onclick="editExerciseVideo('${escapedName}','${ex.id}',false)">🔗 Vídeo</button>`;
 
       const rightAction = isExtra
-        ? `<button class="btn-danger" style="font-size:11px;padding:6px 8px" onclick="removeSingleExtraExercise('${ex.id}')">Remover</button>`
-        : `<button onclick="toggleAlt('${ex.id}')">⇄ Variação (${idx+1}/3)</button>`;
+        ? `<button class="btn-danger" style="font-size:11px;padding:4px 7px" onclick="removeSingleExtraExercise('${ex.id}')">Remover</button>`
+        : `<button style="font-size:11px;padding:4px 7px" onclick="toggleAlt('${ex.id}')">⇄ Var. (${idx+1}/3)</button>`;
 
       return `
         <div class="box ${isOpt?"opt":""} ${isExtra?"custom-ex":""}">
