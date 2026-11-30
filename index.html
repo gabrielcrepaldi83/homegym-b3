@@ -722,6 +722,66 @@
       }
     }
 
+  
+    /* NEXT SET FOCUS, WARMUP SETS, PLATEAU ALERTS, BLITZ MODE, RECOVERY THERMOMETER & SHARE CARD */
+    .set.next-focus {
+      border: 1.5px solid var(--gold);
+      background: var(--gold-bg);
+      box-shadow: 0 2px 8px rgba(217,119,6,.12);
+    }
+    .set.warmup {
+      border-style: dashed;
+      border-color: rgba(96,165,250,.55);
+      background: rgba(96,165,250,.06);
+    }
+    .warmup-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid rgba(96,165,250,.4);
+      cursor: pointer;
+      text-align: center;
+    }
+    .plateau-tip {
+      font-size: 11px;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid rgba(217,119,6,.38);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-top: 7px;
+      line-height: 1.35;
+    }
+    .blitz-banner {
+      background: linear-gradient(135deg, rgba(217,119,6,.16), rgba(37,99,235,.08));
+      border: 1px solid rgba(217,119,6,.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 9px;
+      font-size: 11.5px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .rec-meter-bar {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      overflow: hidden;
+      margin: 8px 0 5px;
+    }
+    .rec-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .35s ease, background .35s ease;
+    }
+
   </style>
 </head>
 <body>
@@ -813,13 +873,27 @@
       <!-- KPIs rápidos da semana -->
       <div class="dash-grid-2" id="dashKpiGrid"></div>
 
-      <!-- Resumo Última Sessão & Composição Corporal -->
-      <div class="box" style="cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('cargas');">
+      <!-- Termômetro de Carga Combinada & Recuperação -->
+      <div class="box" id="dashRecoveryBox">
         <div class="top">
+          <strong style="font-size:13px">🔋 Termômetro de Carga &amp; Recuperação</strong>
+          <span class="tag" id="recStatusPill">Equilibrado</span>
+        </div>
+        <div class="rec-meter-bar"><div class="rec-meter-fill" id="recMeterFill" style="width:45%;background:var(--green)"></div></div>
+        <div class="meta" id="recAdviceText" style="line-height:1.4">Analisando volume de força + cardio nos últimos 7 dias...</div>
+      </div>
+
+      <!-- Resumo Última Sessão & Exportação Consolidada -->
+      <div class="box">
+        <div class="top" style="cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('cargas');">
           <strong style="font-size:13px">🏋️ Último Treino Registrado</strong>
           <span class="meta" style="color:var(--gold)">Ver histórico →</span>
         </div>
-        <div id="dashLastWorkoutBox" style="margin-top:6px"></div>
+        <div id="dashLastWorkoutBox" style="margin-top:6px;cursor:pointer" onclick="switchNav('evolucao');switchEvoTab('cargas');"></div>
+        <div style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);display:flex;gap:6px">
+          <button class="btn-blue" style="flex:1;font-size:11px;padding:7px 8px" onclick="copyConsolidatedReport('30d')">📋 Relatório IA (30d)</button>
+          <button class="btn-gold" style="flex:1;font-size:11px;padding:7px 8px" onclick="copyConsolidatedReport('12w')">🚀 Relatório IA (12 sem)</button>
+        </div>
       </div>
 
 
@@ -880,10 +954,15 @@
               <strong id="dTitle" style="font-size:16px;display:block"></strong>
               <div class="meta" id="dSub"></div>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-              <button id="editRoutineBtn" style="font-size:11px;padding:5px 9px" onclick="toggleEditRoutine()">✏️ Editar Treino</button>
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+              <button id="blitzModeBtn" style="font-size:11px;padding:5px 8px" onclick="toggleBlitzMode()" title="Modo Express 25 min: foca nos exercícios principais com 2 séries de trabalho e descanso otimizado">⚡ 25min</button>
+              <button id="editRoutineBtn" style="font-size:11px;padding:5px 9px" onclick="toggleEditRoutine()">✏️ Editar</button>
               <button class="badge" id="cycBtn" onclick="nextCycle()">Ciclo 1 • Base</button>
             </div>
+          </div>
+          <div id="blitzModeBanner" class="blitz-banner" style="display:none">
+            <span>⚡ <strong>Modo Relâmpago (25 min) ativo:</strong> exercícios compostos da base em 2 séries efetivas e descanso reduzido.</span>
+            <button style="padding:3px 7px;font-size:11px" onclick="toggleBlitzMode(false)">Sair</button>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #222731;flex-wrap:wrap">
             <span class="meta">⚙️ Halteres:</span>
@@ -1791,7 +1870,11 @@
       </div>
       <div class="celeb-kpis" id="celebKpis"></div>
       <div id="celebHighlights"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+      <div style="margin-top:10px;text-align:center">
+        <canvas id="shareCardCanvas" width="720" height="420" style="width:100%;max-width:360px;border-radius:12px;border:1px solid var(--border);display:none;margin:0 auto 8px"></canvas>
+        <button class="btn-green" style="width:100%;padding:10px;font-size:12.5px" onclick="generateAndDownloadShareCard()">📸 Gerar &amp; Baixar Card &quot;Tá Pago!&quot;</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
         <button style="padding:11px;font-size:13px" onclick="closeCelebrationModal();switchNav('inicio')">🏠 Ir para Início</button>
         <button class="btn-gold" style="padding:11px;font-size:13px" onclick="closeCelebrationModal();switchNav('evolucao');switchEvoTab('cargas')">📈 Ver Evolução</button>
       </div>
@@ -2855,6 +2938,33 @@
         `;
       }
 
+      // Termômetro de Carga Combinada & Recuperação (Musculação + Cardio nos últimos 7 dias)
+      const weekSets = weekMusc.reduce((s, h) => s + (Number(h.sets) || 0), 0);
+      const weekCardioMin = weekActs.reduce((s, a) => s + (Number(a.durMin) || 0), 0);
+      const strainScore = Math.min(100, Math.round((weekSets * 1.1) + (weekCardioMin * 0.28)));
+      const recPill = document.getElementById("recStatusPill");
+      const recFill = document.getElementById("recMeterFill");
+      const recText = document.getElementById("recAdviceText");
+      if (recPill && recFill && recText) {
+        recFill.style.width = Math.max(12, strainScore) + "%";
+        if (strainScore >= 78) {
+          recFill.style.background = "var(--danger)";
+          recPill.textContent = "🔥 Carga Alta (" + strainScore + "%)";
+          recPill.style.color = "var(--danger)";
+          recText.textContent = `Semana intensa (${weekSets} séries + ${Math.round(weekCardioMin)} min cardio). Priorize sono, hidratação e considere um dia leve ou deload.`;
+        } else if (strainScore >= 42) {
+          recFill.style.background = "var(--green)";
+          recPill.textContent = "✅ Zona Ideal (" + strainScore + "%)";
+          recPill.style.color = "var(--green)";
+          recText.textContent = `Excelente equilíbrio entre força (${weekSets} séries) e cardio (${Math.round(weekCardioMin)} min). Ritmo ótimo para progressão.`;
+        } else {
+          recFill.style.background = "var(--blue)";
+          recPill.textContent = "⚡ Recuperado (" + strainScore + "%)";
+          recPill.style.color = "var(--blue)";
+          recText.textContent = `Carga acumulada baixa nos últimos 7 dias (${weekSets} séries, ${Math.round(weekCardioMin)} min cardio). Ótimo momento para buscar novos PRs!`;
+        }
+      }
+
       // Último treino
       const lastWBox = document.getElementById("dashLastWorkoutBox");
       if (lastWBox) {
@@ -2893,6 +3003,80 @@
     /* ==========================================================================
        QUESTIONÁRIO IA + GERAÇÃO DE PROMPT + IMPORTAÇÃO JSON
        ========================================================================== */
+    
+    function copyConsolidatedReport(rangeKey = "30d") {
+      const daysBack = rangeKey === "12w" ? 84 : 30;
+      const label = rangeKey === "12w" ? "12 Semanas (84 dias)" : "30 Dias";
+      const cutoff = Date.now() - (daysBack * 86400000);
+
+      const hList = (db.hist || []).filter(h => {
+        const dt = parseBrDate(h.date);
+        return dt ? dt.getTime() >= cutoff : false;
+      });
+      const aList = (db.activities || []).filter(a => {
+        const dt = parseBrDate(a.date);
+        return dt ? dt.getTime() >= cutoff : false;
+      });
+      const bList = (db.body || []).filter(b => {
+        const dt = parseBrDate(b.date);
+        return dt ? dt.getTime() >= cutoff : false;
+      });
+
+      const totSets = hList.reduce((s, h) => s + (h.sets || 0), 0);
+      const totVol = hList.reduce((s, h) => s + (h.vol || 0), 0);
+      const prs = {};
+      hList.forEach(h => (h.items || []).forEach(it => {
+        if (!prs[it.name] || it.maxW > prs[it.name]) prs[it.name] = it.maxW;
+      }));
+
+      const totDist = aList.reduce((s, a) => s + (Number(a.distKm) || 0), 0);
+      const totCardioMin = aList.reduce((s, a) => s + (Number(a.durMin) || 0), 0);
+
+      const latestB = bList[0] || (db.body || [])[0];
+      const oldestB = bList.length > 1 ? bList[bList.length - 1] : null;
+      let bodySummary = "Sem medições de bioimpedância registradas.";
+      if (latestB) {
+        bodySummary = `Última (${latestB.date}): Peso ${latestB.weight} kg` +
+          (latestB.fat != null ? `, Gordura ${latestB.fat}%` : "") +
+          (latestB.muscleMass != null ? `, Massa Muscular ${latestB.muscleMass} kg` : "") +
+          (latestB.visceral != null ? `, Visceral ${latestB.visceral}` : "");
+        if (oldestB && oldestB.id !== latestB.id) {
+          const dw = (latestB.weight - oldestB.weight).toFixed(1);
+          const df = (latestB.fat != null && oldestB.fat != null) ? (latestB.fat - oldestB.fat).toFixed(1) : null;
+          bodySummary += ` | Variação no período (${oldestB.date} → ${latestB.date}): ${dw > 0 ? "+" : ""}${dw} kg` +
+            (df !== null ? `, ${df > 0 ? "+" : ""}${df}% gordura` : "");
+        }
+      }
+
+      const prLines = Object.entries(prs).map(([n, w]) => `  - ${n}: ${w} kg`).join("\n") || "  - Nenhum exercício registrado no período.";
+      const notesLines = hList.filter(h => h.note).slice(0, 6).map(h => `  - ${h.date} (${h.day}): ${h.note}`).join("\n") || "  - Sem observações.";
+
+      const report = `RELATÓRIO CONSOLIDADO • TÁ PAGO (${label.toUpperCase()})
+Atleta: ${db.authUser?.name || "Atleta"} | Programa Ativo: ${getActiveProgram()?.name || "N/A"}
+
+1. MUSCULAÇÃO:
+- Sessões concluídas: ${hList.length} | Séries efetivas: ${totSets} | Volume total: ${totVol.toLocaleString("pt-BR")} kg
+- Cargas máximas atingidas:
+${prLines}
+
+2. CARDIO & ESPORTES (Garmin / Samsung / Apple):
+- Atividades: ${aList.length} | Distância total: ${totDist.toFixed(1)} km | Tempo total: ${Math.round(totCardioMin)} min
+
+3. COMPOSIÇÃO CORPORAL (Bioimpedância):
+- ${bodySummary}
+
+4. OBSERVAÇÕES DAS SESSÕES:
+${notesLines}
+
+Com base nesses dados integrados de força, cardio e bioimpedância, avalie minha recuperação, progressão de cargas e sugira ajustes para as próximas semanas.`;
+
+      navigator.clipboard?.writeText(report).then(() => {
+        alert(`Relatório consolidado (${label}) copiado para a área de transferência! Cole na sua IA ou envie ao seu treinador.`);
+      }).catch(() => {
+        prompt("Copie o relatório abaixo:", report);
+      });
+    }
+
     function openAiWizardModal() {
       document.getElementById("aiWizardModal").classList.add("open");
     }
@@ -4029,7 +4213,23 @@ ${getJsonSchemaInstructions()}`;
       save(); render(); renderCiclos();
     }
     function setAltDirect(id, idx) { db.alt[id] = idx; save(); render(); renderCiclos(); }
-    function getRest(ex) { const val = Number(db.rests[ex.id]); return val > 0 ? val : ex.rest; }
+    let blitzMode = false;
+    let lastCelebrationData = null;
+
+    function toggleBlitzMode(force) {
+      blitzMode = typeof force === "boolean" ? force : !blitzMode;
+      const btn = document.getElementById("blitzModeBtn");
+      const ban = document.getElementById("blitzModeBanner");
+      if (btn) btn.classList.toggle("btn-gold", blitzMode);
+      if (ban) ban.style.display = blitzMode ? "flex" : "none";
+      render();
+    }
+
+    function getRest(ex) {
+      const val = Number(db.rests[ex.id]);
+      const baseRest = val > 0 ? val : ex.rest;
+      return blitzMode ? Math.max(30, Math.round(baseRest * 0.65)) : baseRest;
+    }
     function setRest(exId, val, defaultRest) {
       const parsed = parseInt(val, 10);
       db.rests[exId] = (!isNaN(parsed) && parsed > 0) ? parsed : defaultRest;
@@ -4038,8 +4238,33 @@ ${getJsonSchemaInstructions()}`;
     function saveNote(val) { db.notes[getExtraDayKey()] = val; save(); }
 
     function getTotalSets(ex) {
+      if (blitzMode) return Math.min(2, ex.sets);
       const extra = Number(db.extraSets?.[ex.id]) || 0;
       return Math.max(1, ex.sets + extra);
+    }
+
+    function toggleWarmupSet(id, sIdx, defW, defR) {
+      const key = id + "_" + sIdx;
+      const cur = db.s[key] || { w: defW, r: defR, d: false, wu: false };
+      db.s[key] = { ...cur, wu: !cur.wu };
+      save();
+      render();
+    }
+
+    function getExercisePlateauAlert(exName, curWeight, exEquip) {
+      const records = [];
+      (db.hist || []).forEach(h => {
+        const found = (h.items || []).find(it => (it.name || "").toLowerCase() === (exName || "").toLowerCase());
+        if (found) records.push({ date: h.date, maxW: Number(found.maxW) || 0, sets: found.sets || 0 });
+      });
+      if (records.length < 3) return "";
+      const last3 = records.slice(0, 3);
+      const allSameLoad = last3.every(r => r.maxW > 0 && Math.abs(r.maxW - last3[0].maxW) < 0.01);
+      const isAt24Cap = last3[0].maxW === 24 && (!exEquip || exEquip === "Halteres & Banco") && getActiveDumbbellMode() === "regulavel";
+      if (allSameLoad && !isAt24Cap) {
+        return `<div class="plateau-tip">📊 <strong>Platô detectado (3 sessões em ${last3[0].maxW} kg):</strong> tente subir 1 degrau de carga hoje, adicionar +1–2 repetições por série ou usar pausa de 2s no ponto de maior tensão.</div>`;
+      }
+      return "";
     }
     function changeSetCount(exId, delta, baseSets) {
       const curExtra = Number(db.extraSets?.[exId]) || 0;
@@ -4168,14 +4393,16 @@ ${getJsonSchemaInstructions()}`;
           const key = ex.id + "_" + s;
           const st = db.s[key];
           if (st && st.d) {
-            setsDone++;
-            exDone++;
             const w = Number(st.w) || ex.w;
             const r = Number(st.r) || defRepsNum;
-            vol += w * r;
-            if (w > maxW) maxW = w;
-            db.lastPerf[key] = { w, r };
-            db.s[key] = { w, r, d: false };
+            if (!st.wu) {
+              setsDone++;
+              exDone++;
+              vol += w * r;
+              if (w > maxW) maxW = w;
+              db.lastPerf[key] = { w, r };
+            }
+            db.s[key] = { w, r, d: false, wu: Boolean(st.wu) };
           } else if (st) {
             st.d = false;
           }
@@ -4328,6 +4555,8 @@ ${getJsonSchemaInstructions()}`;
       const found = getAllCatalogExercises().find(x => x.n.toLowerCase() === (exName || "").toLowerCase());
       return found ? (found.eq || "Halteres & Banco") : "Halteres & Banco";
     }
+    let nextFocusSetAssigned = false;
+
     function renderEx(ex, i, isOpt, isExtra = false, secKey = 'base') {
       const idx = db.alt[ex.id] ?? (db.cyc - 1);
       const info = ex.a[idx] || ex.a[0];
@@ -4342,18 +4571,31 @@ ${getJsonSchemaInstructions()}`;
       const allowedPesos = getWeightOptionsForExercise(exEquip);
       let sets = "";
       let hitMax24 = false;
+      let workIdx = 0;
       for (let s = 0; s < totalSets; s++) {
         const rawSt = db.s[ex.id + "_" + s] || getDefaultSetState(ex, s, defRepsNum);
         const curW = snapWeightToMode(rawSt.w, exEquip);
-        const st = { ...rawSt, w: curW };
-        if (curW === 24 && (!exEquip || exEquip === "Halteres & Banco") && getActiveDumbbellMode() === "regulavel") hitMax24 = true;
+        const st = { ...rawSt, w: curW, wu: Boolean(rawSt.wu) };
+        if (!st.wu) workIdx++;
+        if (curW === 24 && !st.wu && (!exEquip || exEquip === "Halteres & Banco") && getActiveDumbbellMode() === "regulavel") hitMax24 = true;
+
+        let isNextFocus = false;
+        if (!st.d && !nextFocusSetAssigned) {
+          isNextFocus = true;
+          nextFocusSetAssigned = true;
+        }
+
         const opts = allowedPesos.map(p => `<option value="${p}" ${curW===p?"selected":""}>${p} kg</option>`).join("");
         const quickBtn = s > 0
           ? `<button class="btn-mini" title="Copiar série anterior" onclick="copyPrevSet('${ex.id}',${s},${ex.w},${defRepsNum})">⇄</button>`
           : `<button class="btn-mini" title="+1 repetição" onclick="bumpRep('${ex.id}',${s},${ex.w},${defRepsNum},1)">+1</button>`;
+        const setLabelHtml = st.wu
+          ? `<span class="warmup-badge" title="Série de Aquecimento (não entra no volume efetivo). Toque para voltar a série normal." onclick="toggleWarmupSet('${ex.id}',${s},${ex.w},${defRepsNum})">Aq.</span>`
+          : `<span class="meta" style="cursor:pointer" title="Toque para marcar como série de aquecimento" onclick="toggleWarmupSet('${ex.id}',${s},${ex.w},${defRepsNum})">S${workIdx}</span>`;
+
         sets += `
-          <div class="set ${st.d?"done":""}">
-            <span class="meta">S${s+1}</span>
+          <div class="set ${st.d?"done":""} ${st.wu?"warmup":""} ${isNextFocus?"next-focus":""}">
+            ${setLabelHtml}
             <select onchange="upd('${ex.id}',${s},'w',parseFloat(this.value),${restSec},${ex.w},${defRepsNum})">${opts}</select>
             <input type="number" min="1" max="150" value="${st.r}" onchange="upd('${ex.id}',${s},'r',parseInt(this.value)||0,${restSec},${ex.w},${defRepsNum})" />
             ${quickBtn}
@@ -4365,6 +4607,7 @@ ${getJsonSchemaInstructions()}`;
       const maxTip = hitMax24
         ? `<div class="max-tip">⚡ <strong>Limite de 24kg atingido:</strong> para continuar progredindo sem mais carga, use descida lenta (3-4s), pausa de 2s no ponto difícil, +1–2 reps ou troque para a variação unilateral/ciclo seguinte.</div>`
         : "";
+      const plateauTip = getExercisePlateauAlert(info.n, ex.w, exEquip);
 
       const mediaBtn = hasVideo
         ? `<button class="btn-media" onclick="toggleMediaDrawer('${ex.id}')">${openMedia[ex.id] ? "✕ Fechar" : "🎬 Execução"}</button>`
@@ -4403,6 +4646,7 @@ ${getJsonSchemaInstructions()}`;
               <button class="btn-danger" onclick="removeRoutineExercise('${secKey}',${i})">✕ Remover</button>
             </div>` : ""}
           ${maxTip}
+          ${plateauTip}
           ${renderMediaBlock(info.n, ex.id)}
           <div class="cue">${info.c}</div>
           ${sets}
@@ -4417,6 +4661,7 @@ ${getJsonSchemaInstructions()}`;
     function render() {
       const tr = getTreinos();
       if (!tr.length) return;
+      nextFocusSetAssigned = false;
       const d = tr[day];
       const cycNames = ["Ciclo 1 • Base", "Ciclo 2 • Ângulos", "Ciclo 3 • Intensidade"];
       document.getElementById("dTitle").textContent = d.t;
@@ -4424,9 +4669,14 @@ ${getJsonSchemaInstructions()}`;
       document.getElementById("cycBtn").textContent = cycNames[db.cyc - 1];
       document.getElementById("sessionNote").value = db.notes[getExtraDayKey()] || "";
 
-      document.getElementById("baseSecTitle").textContent = `Base Prioritária (${d.base.length})`;
-      document.getElementById("baseList").innerHTML = d.base.map((ex, i) => renderEx(ex, i, false, false, 'base')).join("");
-      document.getElementById("optList").innerHTML = d.opt.map((ex, i) => renderEx(ex, i, true, false, 'opt')).join("");
+      const baseExList = blitzMode ? d.base.slice(0, 4) : d.base;
+      document.getElementById("baseSecTitle").textContent = blitzMode
+        ? `Base Relâmpago (${baseExList.length} exercícios • 2 séries)`
+        : `Base Prioritária (${d.base.length})`;
+      document.getElementById("baseList").innerHTML = baseExList.map((ex, i) => renderEx(ex, i, false, false, 'base')).join("");
+      document.getElementById("optList").innerHTML = blitzMode
+        ? `<div class="meta" style="padding:4px 2px">Opcionais ocultos no Modo Relâmpago (25 min) para manter o foco no essencial.</div>`
+        : d.opt.map((ex, i) => renderEx(ex, i, true, false, 'opt')).join("");
 
       const extras = getDayExtras();
       const extraSec = document.getElementById("extraDaySection");
@@ -5518,17 +5768,36 @@ ${getJsonSchemaInstructions()}`;
         `;
       }
 
+      // Média móvel de 3 pontos para suavizar oscilações diárias de retenção hídrica
+      let trendLineHtml = "";
+      if (pts.length >= 3) {
+        const trendPts = series.map((s, i) => {
+          const slice = series.slice(Math.max(0, i - 1), Math.min(series.length, i + 2));
+          const avg = slice.reduce((acc, item) => acc + Number(item[currentMetric]), 0) / slice.length;
+          const x = padX + (i / (series.length - 1)) * (w - padX * 2);
+          const y = (h - padY) - ((avg - min) / span) * (h - padY * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        trendLineHtml = `<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2" opacity="0.85" points="${trendPts}" />`;
+      }
+
       document.getElementById("bodyChart").innerHTML = `
         ${deltaBadge}
         <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;background:var(--chart-bg);border-radius:10px;border:1px solid var(--border);">
           ${goalLine}
+          ${trendLineHtml}
           <polyline fill="none" stroke="#e5a93c" stroke-width="2.5" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />
           ${pts.map(p => `
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#e5a93c" />
             <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="var(--text)" font-size="9" text-anchor="middle" font-weight="bold">${p.val}</text>
             <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="var(--muted)" font-size="8" text-anchor="middle">${p.date}</text>
           `).join("")}
-        </svg>`;
+        </svg>
+        <div class="seg-legend" style="margin-top:6px">
+          <span><i class="dot-ind" style="background:#e5a93c"></i>Medição pontual</span>
+          ${pts.length >= 3 ? `<span><i class="dot-ind" style="background:#2563eb"></i>Tendência real (média móvel)</span>` : ""}
+          ${goalVal != null ? `<span><i class="dot-ind" style="background:#10b981"></i>Meta</span>` : ""}
+        </div>`;
     }
 
 
@@ -6222,7 +6491,84 @@ ${getJsonSchemaInstructions()}`;
       renderExercicios();
     }
 
+    function generateAndDownloadShareCard() {
+      const data = lastCelebrationData;
+      if (!data) return;
+      const canvas = document.getElementById("shareCardCanvas");
+      if (!canvas) return;
+      canvas.style.display = "block";
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+
+      // Fundo gradiente moderno
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Borda sutil dourada
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(14, 14, W - 28, H - 28);
+
+      // Cabeçalho
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = "900 26px system-ui, sans-serif";
+      ctx.fillText("TÁ PAGO! ✓", 42, 64);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 18px system-ui, sans-serif";
+      ctx.fillText(new Date().toLocaleDateString("pt-BR"), W - 150, 64);
+
+      // Nome do treino
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 30px system-ui, sans-serif";
+      ctx.fillText((data.dayTitle || "Treino Concluído").slice(0, 36), 42, 118);
+
+      // 3 KPIs
+      const kpis = [
+        { lbl: "SÉRIES EFETIVAS", val: String(data.setsDone) },
+        { lbl: "VOLUME TOTAL", val: `${data.vol.toLocaleString("pt-BR")} kg` },
+        { lbl: "DURAÇÃO", val: data.durMin > 0 ? `${data.durMin} min` : "Concluído" }
+      ];
+      kpis.forEach((k, idx) => {
+        const bx = 42 + idx * 218;
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        ctx.fillRect(bx, 152, 200, 112);
+        ctx.fillStyle = "#f59e0b";
+        ctx.font = "900 28px system-ui, sans-serif";
+        ctx.fillText(k.val, bx + 16, 205);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 13px system-ui, sans-serif";
+        ctx.fillText(k.lbl, bx + 16, 238);
+      });
+
+      // Destaques (PRs ou Sequência)
+      const streak = computeWeeklyStreak();
+      ctx.fillStyle = "#10b981";
+      ctx.font = "700 19px system-ui, sans-serif";
+      if (data.newPrs && data.newPrs.length) {
+        ctx.fillText(`🔥 Novo PR: ${data.newPrs[0].name} (${data.newPrs[0].maxW} kg)`, 42, 316);
+      } else {
+        ctx.fillText(`🔥 Sequência ativa: ${streak} ${streak === 1 ? "semana seguida" : "semanas seguidas"}`, 42, 316);
+      }
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 15px system-ui, sans-serif";
+      ctx.fillText(`Atleta: ${db.authUser?.name || "Atleta"} • App Tá Pago`, 42, 372);
+
+      // Download automático da imagem PNG
+      const link = document.createElement("a");
+      link.download = `ta_pago_${new Date().toISOString().slice(0, 10)}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
     function openCelebrationModal({ dayTitle, setsDone, vol, durMin, newPrs }) {
+      lastCelebrationData = { dayTitle, setsDone, vol, durMin, newPrs };
+      const oldCanvas = document.getElementById("shareCardCanvas");
+      if (oldCanvas) oldCanvas.style.display = "none";
       const titleEl = document.getElementById("celebDayTitle");
       const kpisEl = document.getElementById("celebKpis");
       const hiEl = document.getElementById("celebHighlights");
