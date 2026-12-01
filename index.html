@@ -8556,10 +8556,28 @@ ${lines.join("\\n")}
       renderRunWorkoutSteps();
     }
 
+    function formatStepMinutesHint(st) {
+      const v = Number(st.val) || 0;
+      if (v <= 0) return "";
+      if (st.durType === "time") {
+        const mins = v / 60;
+        const fmtMin = Number.isInteger(mins) ? String(mins) : mins.toFixed(1).replace(".", ",");
+        return `(${fmtMin} min)`;
+      }
+      if (st.durType === "dist" && v >= 1000) {
+        const km = v / 1000;
+        const fmtKm = Number.isInteger(km) ? String(km) : km.toFixed(1).replace(".", ",");
+        return `(${fmtKm} km)`;
+      }
+      return "";
+    }
+
     function renderRunWorkoutSteps() {
       const el = document.getElementById("rwStepsContainer");
       if (!el) return;
-      el.innerHTML = runWorkoutSteps.map((st, i) => `
+      el.innerHTML = runWorkoutSteps.map((st, i) => {
+        const equivHint = formatStepMinutesHint(st);
+        return `
         <div class="step-row">
           <select onchange="runWorkoutSteps[${i}].kind=this.value">
             <option value="warmup" ${st.kind==="warmup"?"selected":""}>Aquec.</option>
@@ -8571,10 +8589,14 @@ ${lines.join("\\n")}
             <option value="dist" ${st.durType==="dist"?"selected":""}>Dist. (m)</option>
             <option value="time" ${st.durType==="time"?"selected":""}>Tempo (s)</option>
           </select>
-          <input type="number" min="10" step="10" value="${st.val}" onchange="runWorkoutSteps[${i}].val=parseInt(this.value)||60" />
+          <div class="step-val-wrap">
+            <input type="number" min="10" step="10" value="${st.val}" onchange="runWorkoutSteps[${i}].val=parseInt(this.value)||60;renderRunWorkoutSteps()" />
+            ${equivHint ? `<span class="step-equiv-lbl" id="stepMinHint_${i}">${equivHint}</span>` : `<span class="step-equiv-lbl" id="stepMinHint_${i}"></span>`}
+          </div>
           <button type="button" class="btn-danger" style="padding:4px 7px;font-size:11px" onclick="removeRunWorkoutStep(${i})">✕</button>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     
