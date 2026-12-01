@@ -933,7 +933,7 @@
     .pred-card .p-pace { font-size: 11px; font-weight: 700; color: var(--green); margin-top: 1px; }
     .step-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr auto;
+      grid-template-columns: 1fr 1fr minmax(105px, 1.25fr) auto;
       gap: 5px;
       align-items: center;
       background: var(--subcard);
@@ -942,6 +942,42 @@
       padding: 7px 8px;
       margin-top: 6px;
       font-size: 12px;
+    }
+    .step-val-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+      min-width: 0;
+    }
+    .step-val-box input {
+      width: 48px;
+      min-width: 40px;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .step-val-box input:focus {
+      outline: none;
+    }
+    .step-min-inline {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--blue);
+      background: var(--blue-bg);
+      border: 1px solid rgba(37,99,235,.28);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
     .polar-bar {
       display: flex;
@@ -8589,9 +8625,9 @@ ${lines.join("\\n")}
             <option value="dist" ${st.durType==="dist"?"selected":""}>Dist. (m)</option>
             <option value="time" ${st.durType==="time"?"selected":""}>Tempo (s)</option>
           </select>
-          <div class="step-val-wrap">
-            <input type="number" min="10" step="10" value="${st.val}" onchange="runWorkoutSteps[${i}].val=parseInt(this.value)||60;renderRunWorkoutSteps()" />
-            ${equivHint ? `<span class="step-equiv-lbl" id="stepMinHint_${i}">${equivHint}</span>` : `<span class="step-equiv-lbl" id="stepMinHint_${i}"></span>`}
+          <div class="step-val-box">
+            <input type="number" min="10" step="10" value="${st.val}" oninput="runWorkoutSteps[${i}].val=parseInt(this.value)||0;const h=document.getElementById('stepMinInline_${i}');if(h){const txt=formatStepMinutesHint(runWorkoutSteps[${i}]);h.textContent=txt;h.style.display=txt?'inline-block':'none';}" onchange="runWorkoutSteps[${i}].val=parseInt(this.value)||60;renderRunWorkoutSteps()" />
+            <span class="step-min-inline" id="stepMinInline_${i}" style="display:${equivHint ? "inline-block" : "none"}">${equivHint}</span>
           </div>
           <button type="button" class="btn-danger" style="padding:4px 7px;font-size:11px" onclick="removeRunWorkoutStep(${i})">✕</button>
         </div>
