@@ -1164,6 +1164,136 @@
       transition: width .35s ease;
     }
 
+  
+    /* INTEGRAÇÃO ANOTAÍ PERSONAL, CONTA, CONTEXTOS ISOLADOS, REVISÃO DO DIA & FREEMIUM/PRO */
+    .ctx-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctx-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .ctx-pill-btn.personal {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+    .ctx-pill-btn.free {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(217,119,6,.2), rgba(245,158,11,.12));
+      color: var(--gold);
+      border: 1px solid rgba(217,119,6,.45);
+      cursor: pointer;
+    }
+    .day-override-banner {
+      background: var(--blue-bg);
+      border: 1px solid rgba(37,99,235,.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-day-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid rgba(217,119,6,.4);
+    }
+    .rpe-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+    .rpe-chip {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 7px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .rpe-chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
+    }
+    .ctx-card-opt {
+      background: var(--subcard);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctx-card-opt.active {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+    }
+    .sync-queue-item {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 7px;
+      font-size: 11.5px;
+    }
+    @media (min-width: 720px) {
+      .ctx-bar {
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1190,6 +1320,20 @@
       <button class="wake-pill" onclick="openManualModal()" title="Manual de Uso do App">?</button>
     </div>
   </header>
+
+  <!-- BARRA DE CONTEXTO ISOLADO (MODO LIVRE / ANOTAÍ PERSONAL) & CONTA -->
+  <div class="ctx-bar" id="contextAccountBar">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <button type="button" class="ctx-pill-btn free" id="activeContextBtn" onclick="openContextSwitcherModal()" title="Alternar perfil isolado: Modo Livre ou Personal vinculado">
+        🟢 Modo Livre
+      </button>
+      <span class="meta" id="ctxSyncMiniPill" style="cursor:pointer" onclick="openAccountModal()" title="Ver fila de envio para o Anotaí Personal"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span class="pro-badge" id="planTierBadge" onclick="openProPlanModal()" title="Ver plano Freemium / Pro">⭐ Free</span>
+      <button type="button" class="wake-pill" id="accountHeaderBtn" onclick="openAccountModal()" title="Conta, Login e Códigos de Personal">👤 Conta</button>
+    </div>
+  </div>
 
   <div class="wrap">
     <!-- ABA 0: INÍCIO (DASHBOARD AMIGÁVEL) -->
@@ -1413,7 +1557,14 @@
         </div>
 
         <div class="box" style="margin-top:14px">
-          <label class="meta" for="sessionNote" style="display:block">OBSERVAÇÃO RÁPIDA DA SESSÃO (OPCIONAL)</label>
+          <div class="top">
+            <label class="meta" style="display:block">ESFORÇO PERCEBIDO DA SESSÃO (PSE / RPE 1–10)</label>
+            <span class="meta" id="sessionRpeLabel">Não informado</span>
+          </div>
+          <div class="rpe-row" id="sessionRpeRow">
+            <button type="button" class="rpe-chip" data-rpe="1" onclick="setSessionRpe(1)">1</button><button type="button" class="rpe-chip" data-rpe="2" onclick="setSessionRpe(2)">2</button><button type="button" class="rpe-chip" data-rpe="3" onclick="setSessionRpe(3)">3</button><button type="button" class="rpe-chip" data-rpe="4" onclick="setSessionRpe(4)">4</button><button type="button" class="rpe-chip" data-rpe="5" onclick="setSessionRpe(5)">5</button><button type="button" class="rpe-chip" data-rpe="6" onclick="setSessionRpe(6)">6</button><button type="button" class="rpe-chip" data-rpe="7" onclick="setSessionRpe(7)">7</button><button type="button" class="rpe-chip" data-rpe="8" onclick="setSessionRpe(8)">8</button><button type="button" class="rpe-chip" data-rpe="9" onclick="setSessionRpe(9)">9</button><button type="button" class="rpe-chip" data-rpe="10" onclick="setSessionRpe(10)">10</button>
+          </div>
+          <label class="meta" for="sessionNote" style="display:block;margin-top:10px">OBSERVAÇÃO RÁPIDA DA SESSÃO (OPCIONAL)</label>
           <textarea id="sessionNote" class="note-box" placeholder="Ex.: sono curto, lombar firme, subi carga no supino, usei pausa de 2s..." oninput="saveNote(this.value)"></textarea>
         </div>
 
@@ -2933,6 +3084,146 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
         <button style="padding:11px;font-size:13px" onclick="closeCelebrationModal();switchNav('inicio')">🏠 Ir para Início</button>
         <button class="btn-gold" style="padding:11px;font-size:13px" onclick="closeCelebrationModal();switchNav('evolucao');switchEvoTab('cargas')">📈 Ver Evolução</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: CONTA, LOGIN/CADASTRO & VÍNCULO ANOTAÍ PERSONAL -->
+  <div class="modal-bg" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:16px;display:block">👤 Conta &amp; Integração Anotaí Personal</strong>
+          <div class="meta">Cadastro/login por e-mail ou telefone + vínculo de Personals</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeAccountModal()">✕</button>
+      </div>
+
+      <!-- Status da Conta Logada -->
+      <div id="accountLoggedCard" class="hist-item" style="display:none;border-color:rgba(5,150,105,.4)">
+        <div class="top">
+          <div>
+            <strong style="font-size:14px;color:var(--green)" id="accLoggedName">Atleta</strong>
+            <div class="meta" id="accLoggedContact">—</div>
+          </div>
+          <button class="btn-danger" style="font-size:11px;padding:5px 9px" onclick="logoutAccount()">Sair da Conta</button>
+        </div>
+      </div>
+
+      <!-- Formulário Cadastro / Login -->
+      <div id="accountAuthFormBox" class="hist-item">
+        <div class="sub-tabs" style="margin-bottom:8px">
+          <button type="button" class="sub-tab active" id="authTabLogin" onclick="switchAuthFormMode('login')">Entrar</button>
+          <button type="button" class="sub-tab" id="authTabRegister" onclick="switchAuthFormMode('register')">Criar Conta</button>
+        </div>
+        <div class="form-grid">
+          <div class="field" id="authNameField" style="display:none;grid-column:span 2">
+            <label>Nome Completo</label>
+            <input type="text" id="authNameInput" placeholder="Ex.: Gabriel Crepaldi" />
+          </div>
+          <div class="field" style="grid-column:span 2">
+            <label>E-mail ou Telefone (WhatsApp)</label>
+            <input type="text" id="authIdentifierInput" placeholder="Ex.: nome@email.com ou (16) 99999-0000" />
+          </div>
+          <div class="field" style="grid-column:span 2">
+            <label>Senha</label>
+            <input type="password" id="authPasswordInput" placeholder="Mínimo 4 caracteres" />
+          </div>
+          <div class="field" id="authInitCodeField" style="display:none;grid-column:span 2">
+            <label>Código do Personal (Opcional — pode vincular depois)</label>
+            <input type="text" id="authInitPersonalCode" placeholder="Ex.: ANOTAI-4821" style="text-transform:uppercase" />
+          </div>
+        </div>
+        <button type="button" class="btn-finish" style="margin-top:10px;padding:11px;font-size:13px" id="authSubmitBtn" onclick="submitAccountAuth()">Entrar na Conta</button>
+        <div class="meta" style="margin-top:6px;line-height:1.4">
+          Seus perfis (Modo Livre e cada Personal vinculado) ficam isolados dentro da sua conta.
+        </div>
+      </div>
+
+      <!-- Vincular Códigos de Personal (Anotaí Personal) -->
+      <div class="hist-item" style="border-color:rgba(37,99,235,.4)">
+        <strong style="font-size:13px;color:var(--blue);display:block">🔗 Vincular Código de Personal (Anotaí Personal)</strong>
+        <div class="meta" style="margin-top:3px;line-height:1.4">
+          Cada código cria um <b>perfil isolado</b> dentro da sua conta. Apenas exercícios realizados, série a série, cardio e bioimpedância são enviados ao respectivo Personal.
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <input type="text" id="linkPersonalCodeInput" placeholder="Código (ex.: ANOTAI-7390)" style="flex:1;text-transform:uppercase" />
+          <button type="button" class="btn-blue" style="padding:8px 12px;font-size:12px;white-space:nowrap" onclick="linkPersonalCode()">+ Vincular</button>
+        </div>
+        <div style="margin-top:6px">
+          <button type="button" style="font-size:11px;padding:5px 9px" onclick="linkDemoPersonalSample()">🧪 Testar com Personal Exemplo (ANOTAI-DEMO)</button>
+        </div>
+        <div id="linkedPersonalsList" style="margin-top:8px"></div>
+      </div>
+
+      <!-- Fila de Sincronização Anotaí Personal (Apenas Dados Permitidos) -->
+      <div class="hist-item">
+        <div class="top">
+          <strong style="font-size:13px;color:var(--gold)">📡 Envio ao Anotaí Personal (Isolado por Perfil)</strong>
+          <button type="button" class="btn-gold" style="font-size:11px;padding:4px 8px" onclick="exportAnotaiOutboxJson()">📤 Exportar Pacote</button>
+        </div>
+        <div class="meta" style="margin-top:3px">
+          Escopo enviado: <b>apenas exercícios realizados, série a série, PSE, cardio e bioimpedância</b> do Personal ativo (dados financeiros, notas privadas ou de outros Personals nunca são misturados).
+        </div>
+        <div id="anotaiOutboxList" style="margin-top:6px;max-height:190px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SELETOR DE CONTEXTO (PERFIS ISOLADOS) -->
+  <div class="modal-bg" id="contextSwitcherModal" onclick="if(event.target===this)closeContextSwitcherModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:15px;display:block">🧭 Alternar Contexto de Treino</strong>
+          <div class="meta">Cada contexto possui histórico, fichas, cardio e bioimpedância 100% isolados</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeContextSwitcherModal()">✕</button>
+      </div>
+      <div id="contextSwitcherList"></div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)">
+        <button type="button" class="btn-blue" style="width:100%;padding:9px;font-size:12px" onclick="closeContextSwitcherModal();openAccountModal()">+ Vincular Novo Código de Personal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PLANO FREEMIUM / PRO -->
+  <div class="modal-bg" id="proPlanModal" onclick="if(event.target===this)closeProPlanModal()">
+    <div class="modal-card">
+      <div class="top" style="margin-bottom:8px">
+        <div>
+          <strong style="font-size:16px;display:block">⭐ Tá Pago Free vs. Pro</strong>
+          <div class="meta">Estrutura pronta para monetização freemium sem bloquear seu treino diário</div>
+        </div>
+        <button style="padding:5px 9px;font-size:12px" onclick="closeProPlanModal()">✕</button>
+      </div>
+
+      <div class="hist-item">
+        <div class="top">
+          <strong style="font-size:13.5px">🟢 Plano Gratuito (Free)</strong>
+          <span class="tag" id="freeTierCurrentTag">Atual</span>
+        </div>
+        <div class="meta" style="margin-top:4px;line-height:1.5;color:var(--text-soft)">
+          • Registro completo de treinos, séries, descanso e PSE.<br>
+          • Integração com <b>1 Personal</b> no Anotaí Personal + Modo Livre.<br>
+          • Até <b>2 fichas ativas</b> no Modo Livre e histórico recente.
+        </div>
+      </div>
+
+      <div class="hist-item" style="border-color:rgba(217,119,6,.55);background:var(--gold-bg)">
+        <div class="top">
+          <strong style="font-size:13.5px;color:var(--gold)">⭐ Tá Pago Pro</strong>
+          <span class="tag angle" id="proTierCurrentTag">Upgrade</span>
+        </div>
+        <div class="meta" style="margin-top:4px;line-height:1.5;color:var(--text-soft)">
+          • <b>Múltiplos Personals vinculados</b> simultaneamente (ex.: Musculação + Corrida/Triathlon).<br>
+          • Programas ativos ilimitados no Modo Livre + Relatórios IA (30d e 12 semanas).<br>
+          • Exportação avançada <b>.FIT / .TCX</b> para relógios e comparativos históricos completos.
+        </div>
+        <div style="margin-top:10px">
+          <button type="button" class="btn-gold" style="width:100%;padding:10px;font-size:12.5px" id="toggleProSimBtn" onclick="toggleProTierSimulation()">✨ Ativar Demonstração Pro</button>
+        </div>
       </div>
     </div>
   </div>
@@ -9982,6 +10273,917 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
           </div>`;
       }
     }
+
+
+    /* ==========================================================================
+       INTEGRAÇÃO ANOTAÍ PERSONAL, CONTA (E-MAIL/TELEFONE + SENHA),
+       CONTEXTOS ISOLADOS (MODO LIVRE VS. PERSONALS), REVISÃO DO DIA & FREEMIUM/PRO
+       ========================================================================== */
+    const CONTEXT_KEYS = [
+      "programs", "activeProgramId", "cyc", "alt", "s", "lastPerf", "extraSets",
+      "rests", "dayExtras", "hist", "activities", "body", "notes", "goals",
+      "dayOverrides", "sessionRpe", "tutMap", "prepChecks", "weeklyGoal"
+    ];
+
+    function ensureAccountAndContextsState() {
+      if (!db.account || typeof db.account !== "object") {
+        db.account = {
+          loggedIn: false,
+          userId: null,
+          name: db.authUser?.name || "Atleta",
+          identifier: "",
+          passwordHash: "",
+          planTier: "free", // 'free' | 'pro'
+          linkedPersonals: [], // [{ id, code, personalName, specialty, linkedAt, syncOutbox: [] }]
+          activeContextId: "free" // 'free' or personal.id
+        };
+      }
+      if (!Array.isArray(db.account.linkedPersonals)) db.account.linkedPersonals = [];
+      if (!db.account.activeContextId) db.account.activeContextId = "free";
+      if (!db.account.planTier) db.account.planTier = "free";
+      if (!db.contextStore || typeof db.contextStore !== "object") {
+        db.contextStore = {};
+      }
+      if (!db.dayOverrides || typeof db.dayOverrides !== "object") db.dayOverrides = {};
+      if (!db.sessionRpe || typeof db.sessionRpe !== "object") db.sessionRpe = {};
+
+      // Garante que o contexto atual tenha um bucket inicializado
+      const curCtx = db.account.activeContextId;
+      if (!db.contextStore[curCtx]) {
+        db.contextStore[curCtx] = snapshotCurrentContextBucket();
+      }
+    }
+
+    function snapshotCurrentContextBucket() {
+      const snap = {};
+      CONTEXT_KEYS.forEach(k => {
+        snap[k] = JSON.parse(JSON.stringify(db[k] !== undefined ? db[k] : (
+          ["programs", "hist", "activities", "body"].includes(k) ? [] :
+          (k === "cyc" ? 1 : (k === "activeProgramId" ? null : (k === "weeklyGoal" ? 4 : {})))
+        )));
+      });
+      return snap;
+    }
+
+    function loadContextBucketIntoDb(ctxId) {
+      const blankBucket = {
+        programs: [], activeProgramId: null, cyc: 1, alt: {}, s: {}, lastPerf: {},
+        extraSets: {}, rests: {}, dayExtras: {}, hist: [], activities: [], body: [],
+        notes: {}, goals: {}, dayOverrides: {}, sessionRpe: {}, tutMap: {}, prepChecks: {}, weeklyGoal: 4
+      };
+      const source = db.contextStore[ctxId] ? JSON.parse(JSON.stringify(db.contextStore[ctxId])) : blankBucket;
+      CONTEXT_KEYS.forEach(k => {
+        db[k] = source[k] !== undefined ? source[k] : blankBucket[k];
+      });
+    }
+
+    function isPersonalContext() {
+      ensureAccountAndContextsState();
+      return db.account.activeContextId !== "free" && Boolean(getActivePersonalObj());
+    }
+
+    function getActivePersonalObj() {
+      ensureAccountAndContextsState();
+      if (db.account.activeContextId === "free") return null;
+      return db.account.linkedPersonals.find(p => p.id === db.account.activeContextId) || null;
+    }
+
+    function switchActiveContext(targetCtxId) {
+      ensureAccountAndContextsState();
+      const prevCtxId = db.account.activeContextId;
+      if (prevCtxId === targetCtxId) {
+        closeContextSwitcherModal();
+        return;
+      }
+      // Salva estado completo do contexto anterior de forma isolada
+      db.contextStore[prevCtxId] = snapshotCurrentContextBucket();
+
+      // Ativa o novo contexto (Modo Livre ou Personal específico)
+      db.account.activeContextId = targetCtxId;
+      if (!db.contextStore[targetCtxId]) {
+        db.contextStore[targetCtxId] = {
+          programs: [], activeProgramId: null, cyc: 1, alt: {}, s: {}, lastPerf: {},
+          extraSets: {}, rests: {}, dayExtras: {}, hist: [], activities: [], body: [],
+          notes: {}, goals: {}, dayOverrides: {}, sessionRpe: {}, tutMap: {}, prepChecks: {}, weeklyGoal: 4
+        };
+      }
+      loadContextBucketIntoDb(targetCtxId);
+      day = 0;
+      editRoutineMode = false;
+      save();
+      updateContextBarUI();
+      renderHub();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderEvolucao();
+      renderBody();
+      renderActivities();
+      closeContextSwitcherModal();
+    }
+
+    function updateContextBarUI() {
+      ensureAccountAndContextsState();
+      const ctxBtn = document.getElementById("activeContextBtn");
+      const syncPill = document.getElementById("ctxSyncMiniPill");
+      const tierBadge = document.getElementById("planTierBadge");
+      const accBtn = document.getElementById("accountHeaderBtn");
+
+      const pObj = getActivePersonalObj();
+      if (ctxBtn) {
+        if (pObj) {
+          ctxBtn.className = "ctx-pill-btn personal";
+          ctxBtn.innerHTML = `🎓 ${pObj.personalName} <span style="opacity:.75;font-size:10px">▼</span>`;
+        } else {
+          ctxBtn.className = "ctx-pill-btn free";
+          ctxBtn.innerHTML = `🟢 Modo Livre <span style="opacity:.75;font-size:10px">▼</span>`;
+        }
+      }
+
+      if (syncPill) {
+        if (pObj) {
+          const outCount = (pObj.syncOutbox || []).length;
+          const revCount = (pObj.syncOutbox || []).filter(x => x.needsPersonalReview).length;
+          syncPill.textContent = revCount > 0
+            ? `📡 ${outCount} envio(s) • ${revCount} p/ revisão`
+            : `📡 ${outCount} registro(s) isolado(s)`;
+        } else {
+          syncPill.textContent = "Perfil pessoal independente";
+        }
+      }
+
+      if (tierBadge) {
+        const isPro = db.account.planTier === "pro";
+        tierBadge.textContent = isPro ? "👑 Pro" : "⭐ Free";
+      }
+
+      if (accBtn) {
+        if (db.account.loggedIn && db.account.identifier) {
+          const firstName = (db.account.name || "Conta").split(" ")[0];
+          accBtn.textContent = `👤 ${firstName}`;
+          accBtn.classList.add("on");
+        } else {
+          accBtn.textContent = "👤 Entrar";
+          accBtn.classList.remove("on");
+        }
+      }
+    }
+
+    /* Sobrescreve save() para manter sempre o bucket do contexto ativo sincronizado e isolado */
+    const _baseSaveFn = save;
+    save = function() {
+      ensureAccountAndContextsState();
+      db.contextStore[db.account.activeContextId] = snapshotCurrentContextBucket();
+      _baseSaveFn();
+      updateContextBarUI();
+    };
+
+    /* ==========================================================================
+       CADASTRO & LOGIN (E-MAIL OU TELEFONE + SENHA) E VÍNCULO DE PERSONALS
+       ========================================================================== */
+    let authFormMode = "login";
+
+    function switchAuthFormMode(mode) {
+      authFormMode = mode;
+      document.getElementById("authTabLogin")?.classList.toggle("active", mode === "login");
+      document.getElementById("authTabRegister")?.classList.toggle("active", mode === "register");
+      const nameF = document.getElementById("authNameField");
+      const codeF = document.getElementById("authInitCodeField");
+      const btn = document.getElementById("authSubmitBtn");
+      if (nameF) nameF.style.display = mode === "register" ? "block" : "none";
+      if (codeF) codeF.style.display = mode === "register" ? "block" : "none";
+      if (btn) btn.textContent = mode === "register" ? "Criar Conta e Entrar" : "Entrar na Conta";
+    }
+
+    function simpleHashPass(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+      }
+      return "tp_" + (h >>> 0).toString(16);
+    }
+
+    function openAccountModal() {
+      ensureAccountAndContextsState();
+      renderAccountModalContent();
+      document.getElementById("accountModal").classList.add("open");
+    }
+    function closeAccountModal() {
+      document.getElementById("accountModal").classList.remove("open");
+    }
+
+    function renderAccountModalContent() {
+      ensureAccountAndContextsState();
+      const loggedCard = document.getElementById("accountLoggedCard");
+      const formBox = document.getElementById("accountAuthFormBox");
+      if (db.account.loggedIn && db.account.identifier) {
+        if (loggedCard) loggedCard.style.display = "block";
+        if (formBox) formBox.style.display = "none";
+        document.getElementById("accLoggedName").textContent = db.account.name || "Atleta";
+        document.getElementById("accLoggedContact").textContent = `${db.account.identifier} • Plano ${db.account.planTier === "pro" ? "Pro 👑" : "Gratuito (Free)"}`;
+      } else {
+        if (loggedCard) loggedCard.style.display = "none";
+        if (formBox) formBox.style.display = "block";
+      }
+
+      const listEl = document.getElementById("linkedPersonalsList");
+      if (listEl) {
+        if (!db.account.linkedPersonals.length) {
+          listEl.innerHTML = `<div class="meta" style="margin-top:4px">Nenhum Personal vinculado ainda. Você está usando o <b>Modo Livre</b>.</div>`;
+        } else {
+          listEl.innerHTML = db.account.linkedPersonals.map(p => {
+            const isAct = db.account.activeContextId === p.id;
+            return `
+              <div class="pick-row" style="margin-top:6px">
+                <div style="min-width:0">
+                  <strong style="font-size:12.5px;display:block">${p.personalName} <span class="tag muscle">${p.code}</span></strong>
+                  <div class="meta">${p.specialty || "Anotaí Personal"} • ${(p.syncOutbox || []).length} registro(s) isolado(s)</div>
+                </div>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="${isAct ? 'btn-green' : 'btn-blue'}" style="font-size:11px;padding:5px 8px" onclick="switchActiveContext('${p.id}');closeAccountModal()">
+                    ${isAct ? "✓ Ativo" : "Usar"}
+                  </button>
+                  <button type="button" class="btn-danger" style="font-size:11px;padding:5px 7px" onclick="unlinkPersonalCode('${p.id}')">✕</button>
+                </div>
+              </div>`;
+          }).join("");
+        }
+      }
+
+      const outEl = document.getElementById("anotaiOutboxList");
+      const activeP = getActivePersonalObj();
+      if (outEl) {
+        if (!activeP) {
+          outEl.innerHTML = `<div class="meta">Selecione um Personal vinculado no topo para visualizar os registros isolados enviados a ele.</div>`;
+        } else if (!activeP.syncOutbox || !activeP.syncOutbox.length) {
+          outEl.innerHTML = `<div class="meta">Nenhum treino, cardio ou bioimpedância registrado no contexto de <b>${activeP.personalName}</b> ainda.</div>`;
+        } else {
+          outEl.innerHTML = activeP.syncOutbox.slice(0, 12).map(ev => `
+            <div class="sync-queue-item">
+              <div class="top">
+                <strong>${ev.kindLabel}</strong>
+                <span class="meta">${ev.date}</span>
+              </div>
+              <div class="meta" style="margin-top:2px;color:var(--text-soft)">${ev.summary}</div>
+              ${ev.needsPersonalReview ? `<div style="margin-top:4px"><span class="sub-day-badge">⚠️ Pendente revisão do Personal (manter só no dia ou atualizar próximos)</span></div>` : ""}
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    function submitAccountAuth() {
+      const ident = (document.getElementById("authIdentifierInput")?.value || "").trim();
+      const pass = (document.getElementById("authPasswordInput")?.value || "").trim();
+      const nameVal = (document.getElementById("authNameInput")?.value || "").trim();
+      const initCode = (document.getElementById("authInitPersonalCode")?.value || "").trim().toUpperCase();
+
+      if (!ident) { alert("Informe seu e-mail ou telefone."); return; }
+      if (pass.length < 4) { alert("Informe uma senha com pelo menos 4 caracteres."); return; }
+
+      if (authFormMode === "register") {
+        const finalName = nameVal || db.authUser?.name || "Atleta";
+        db.account.loggedIn = true;
+        db.account.userId = "usr_" + Date.now();
+        db.account.name = finalName;
+        db.account.identifier = ident;
+        db.account.passwordHash = simpleHashPass(pass);
+        db.authUser = { ...(db.authUser || {}), name: finalName, onboarded: true };
+        save();
+        if (initCode) {
+          document.getElementById("linkPersonalCodeInput").value = initCode;
+          linkPersonalCode();
+        }
+        renderAccountModalContent();
+        renderHub();
+        alert(`Conta criada com sucesso para ${finalName}!`);
+      } else {
+        // Login local / validação de conta salva
+        if (db.account.identifier && db.account.identifier.toLowerCase() !== ident.toLowerCase()) {
+          if (!confirm(`Existe uma conta salva localmente (${db.account.identifier}). Deseja entrar/atualizar para ${ident}?`)) return;
+        }
+        if (db.account.identifier && db.account.identifier.toLowerCase() === ident.toLowerCase() && db.account.passwordHash) {
+          if (db.account.passwordHash !== simpleHashPass(pass)) {
+            alert("Senha incorreta para esta conta.");
+            return;
+          }
+        } else {
+          db.account.identifier = ident;
+          db.account.passwordHash = simpleHashPass(pass);
+          if (!db.account.name || db.account.name === "Atleta") {
+            db.account.name = ident.includes("@") ? ident.split("@")[0] : "Atleta";
+          }
+        }
+        db.account.loggedIn = true;
+        save();
+        renderAccountModalContent();
+        renderHub();
+      }
+    }
+
+    function logoutAccount() {
+      if (!confirm("Sair da conta? Seus dados locais continuam salvos no aparelho.")) return;
+      db.account.loggedIn = false;
+      save();
+      renderAccountModalContent();
+    }
+
+    function buildStarterPrescribedProgramForPersonal(personalName, code) {
+      const uid = Date.now();
+      return {
+        id: "prog_pers_" + uid,
+        name: `Ficha Prescrita • ${personalName}`,
+        prescribedByPersonalId: code,
+        dumbbellMode: "regulavel",
+        days: [
+          {
+            t: "Dia 1: Treino A (Prescrito)",
+            s: `Prescrição ${personalName} • Base Força`,
+            base: [
+              {
+                id: `p_${uid}_1`, sets: 4, reps: "8-12", rest: 90, w: 16,
+                a: [
+                  { n: "Supino Reto com Halteres", ang: "Banco 0° (Reto) • Assento 0°", c: "Prescrito: controle a descida em 2s e empurre firme." },
+                  { n: "Supino Reto Pegada Neutra", ang: "Banco 0° (Reto)", c: "Variação articular prescrita." },
+                  { n: "Supino Reto com Pausa (2s)", ang: "Banco 0°", c: "Pausa de 2s no peito." }
+                ]
+              },
+              {
+                id: `p_${uid}_2`, sets: 4, reps: "8-12", rest: 90, w: 18,
+                a: [
+                  { n: "Remada Serrote Unilateral", ang: "Apoio no Banco 0°", c: "Prescrito: puxe até a linha do quadril." },
+                  { n: "Remada Peito Apoiado Bilateral", ang: "Banco 40°", c: "Variação bilateral." },
+                  { n: "Remada Serrote com Pausa 2s", ang: "Apoio firme", c: "Segure 2s no topo." }
+                ]
+              },
+              {
+                id: `p_${uid}_3`, sets: 3, reps: "10-12", rest: 90, w: 13.5,
+                a: [
+                  { n: "Agachamento Búlgaro", ang: "Pé traseiro apoiado", c: "Prescrito: tronco firme e amplitude controlada." },
+                  { n: "Afundo Estático com Halteres", ang: "Piso plano", c: "Base estável." },
+                  { n: "Agachamento Goblet (1 Haltere)", ang: "Piso plano", c: "Amplitude completa." }
+                ]
+              }
+            ],
+            opt: [
+              {
+                id: `p_${uid}_o1`, sets: 2, reps: "12-15", rest: 60, w: 8,
+                a: [
+                  { n: "Elevação Lateral", ang: "Em pé", c: "Controle a descida." },
+                  { n: "Elevação Lateral Controlada", ang: "Em pé", c: "3s descendo." },
+                  { n: "Crucifixo Invertido Peito Apoiado", ang: "Banco 40°", c: "Deltoide posterior." }
+                ]
+              }
+            ]
+          },
+          {
+            t: "Dia 2: Treino B (Prescrito)",
+            s: `Prescrição ${personalName} • Posterior, Ombros & Core`,
+            base: [
+              {
+                id: `p_${uid}_4`, sets: 4, reps: "10-12", rest: 90, w: 20.5,
+                a: [
+                  { n: "Stiff / RDL com Halteres", ang: "Piso plano", c: "Prescrito: coluna neutra e quadril para trás." },
+                  { n: "Elevação Pélvica no Banco", ang: "Escápulas apoiadas", c: "Contração máxima no topo." },
+                  { n: "RDL com Pausa 2s", ang: "Piso plano", c: "Pausa no alongamento." }
+                ]
+              },
+              {
+                id: `p_${uid}_5`, sets: 3, reps: "8-12", rest: 90, w: 13.5,
+                a: [
+                  { n: "Desenvolvimento de Ombros", ang: "Banco 75°", c: "Prescrito: empurre acima da cabeça com controle." },
+                  { n: "Desenvolvimento Arnold", ang: "Banco 75°", c: "Rotação controlada." },
+                  { n: "Desenvolvimento Unilateral", ang: "Banco 85°", c: "Foco em estabilidade." }
+                ]
+              }
+            ],
+            opt: []
+          }
+        ]
+      };
+    }
+
+    function linkPersonalCode() {
+      ensureAccountAndContextsState();
+      const inp = document.getElementById("linkPersonalCodeInput");
+      const rawCode = (inp?.value || "").trim().toUpperCase();
+      if (!rawCode) { alert("Digite o código do Personal (ex.: ANOTAI-4821)."); return; }
+
+      // Regra Freemium: Free permite até 1 Personal vinculado; Pro permite múltiplos
+      if (db.account.planTier !== "pro" && db.account.linkedPersonals.length >= 1) {
+        const existsAlready = db.account.linkedPersonals.some(p => p.code === rawCode);
+        if (!existsAlready) {
+          alert("No plano Gratuito (Free) você pode vincular até 1 Personal ativo. Ative o Tá Pago Pro para vincular múltiplos Personals simultaneamente!");
+          openProPlanModal();
+          return;
+        }
+      }
+
+      const existing = db.account.linkedPersonals.find(p => p.code === rawCode);
+      if (existing) {
+        switchActiveContext(existing.id);
+        renderAccountModalContent();
+        return;
+      }
+
+      const defaultName = rawCode === "ANOTAI-DEMO" ? "Personal Carlos (Anotaí)" : `Personal (${rawCode})`;
+      const customName = prompt("Nome de identificação deste Personal:", defaultName);
+      if (customName === null) return;
+
+      const persId = "pers_" + Date.now();
+      const finalPersName = customName.trim() || defaultName;
+      const newPers = {
+        id: persId,
+        code: rawCode,
+        personalName: finalPersName,
+        specialty: "Anotaí Personal • Prescrição Integrada",
+        linkedAt: new Date().toLocaleDateString("pt-BR"),
+        syncOutbox: []
+      };
+
+      // Salva contexto atual antes de criar o bucket isolado do novo Personal
+      db.contextStore[db.account.activeContextId] = snapshotCurrentContextBucket();
+
+      db.account.linkedPersonals.push(newPers);
+      const starterProg = buildStarterPrescribedProgramForPersonal(finalPersName, rawCode);
+      db.contextStore[persId] = {
+        programs: [starterProg],
+        activeProgramId: starterProg.id,
+        cyc: 1, alt: {}, s: {}, lastPerf: {}, extraSets: {}, rests: {}, dayExtras: {},
+        hist: [], activities: [], body: [], notes: {}, goals: {},
+        dayOverrides: {}, sessionRpe: {}, tutMap: {}, prepChecks: {}, weeklyGoal: 4
+      };
+
+      if (inp) inp.value = "";
+      switchActiveContext(persId);
+      renderAccountModalContent();
+      alert(`Personal "${finalPersName}" vinculado com sucesso!
+
+Um perfil 100% isolado foi criado com a ficha matriz prescrita.`);
+    }
+
+    function linkDemoPersonalSample() {
+      const inp = document.getElementById("linkPersonalCodeInput");
+      if (inp) inp.value = "ANOTAI-DEMO";
+      linkPersonalCode();
+    }
+
+    function unlinkPersonalCode(persId) {
+      const p = db.account.linkedPersonals.find(x => x.id === persId);
+      if (!p) return;
+      if (!confirm(`Desvincular "${p.personalName}" (${p.code})? Os dados isolados deste Personal serão removidos deste aparelho.`)) return;
+      db.account.linkedPersonals = db.account.linkedPersonals.filter(x => x.id !== persId);
+      delete db.contextStore[persId];
+      if (db.account.activeContextId === persId) {
+        db.account.activeContextId = "free";
+        loadContextBucketIntoDb("free");
+      }
+      save();
+      renderAccountModalContent();
+      renderHub();
+      renderProgramSwitcher();
+      renderDayTabs();
+      render();
+      renderEvolucao();
+      renderBody();
+      renderActivities();
+    }
+
+    /* ==========================================================================
+       SELETOR DE CONTEXTO ISOLADO (MODO LIVRE OU CADA PERSONAL VINCULADO)
+       ========================================================================== */
+    function openContextSwitcherModal() {
+      ensureAccountAndContextsState();
+      const listEl = document.getElementById("contextSwitcherList");
+      const curId = db.account.activeContextId;
+
+      const freeBucket = curId === "free" ? snapshotCurrentContextBucket() : (db.contextStore["free"] || {});
+      const freeProgs = (freeBucket.programs || []).length;
+      const freeHist = (freeBucket.hist || []).length;
+
+      let html = `
+        <div class="ctx-card-opt ${curId === "free" ? "active" : ""}" onclick="switchActiveContext('free')">
+          <div>
+            <strong style="font-size:13.5px;color:var(--green);display:block">🟢 Modo Livre (Autônomo)</strong>
+            <div class="meta">Edição total liberada • ${freeProgs} programa(s) • ${freeHist} sessão(ões)</div>
+          </div>
+          <span class="tag">${curId === "free" ? "✓ Ativo" : "Selecionar"}</span>
+        </div>
+      `;
+
+      db.account.linkedPersonals.forEach(p => {
+        const bkt = curId === p.id ? snapshotCurrentContextBucket() : (db.contextStore[p.id] || {});
+        const pHist = (bkt.hist || []).length;
+        const pActs = (bkt.activities || []).length;
+        const pBio = (bkt.body || []).length;
+        html += `
+          <div class="ctx-card-opt ${curId === p.id ? "active" : ""}" onclick="switchActiveContext('${p.id}')">
+            <div>
+              <strong style="font-size:13.5px;color:var(--blue);display:block">🎓 ${p.personalName} <span class="tag muscle">${p.code}</span></strong>
+              <div class="meta">Ficha matriz protegida • ${pHist} treino(s) • ${pActs} cardio • ${pBio} bioimp.</div>
+            </div>
+            <span class="tag">${curId === p.id ? "✓ Ativo" : "Selecionar"}</span>
+          </div>
+        `;
+      });
+
+      if (listEl) listEl.innerHTML = html;
+      document.getElementById("contextSwitcherModal").classList.add("open");
+    }
+
+    function closeContextSwitcherModal() {
+      document.getElementById("contextSwitcherModal").classList.remove("open");
+    }
+
+    /* ==========================================================================
+       FREEMIUM / PRO (MONETIZAÇÃO FUTURA)
+       ========================================================================== */
+    function openProPlanModal() {
+      ensureAccountAndContextsState();
+      const isPro = db.account.planTier === "pro";
+      const fTag = document.getElementById("freeTierCurrentTag");
+      const pTag = document.getElementById("proTierCurrentTag");
+      const simBtn = document.getElementById("toggleProSimBtn");
+      if (fTag) fTag.textContent = isPro ? "Incluído" : "Plano Atual";
+      if (pTag) pTag.textContent = isPro ? "✓ Ativo" : "Upgrade";
+      if (simBtn) simBtn.textContent = isPro ? "Voltar para Plano Free (Teste)" : "✨ Ativar Demonstração Pro";
+      document.getElementById("proPlanModal").classList.add("open");
+    }
+    function closeProPlanModal() {
+      document.getElementById("proPlanModal").classList.remove("open");
+    }
+    function toggleProTierSimulation() {
+      ensureAccountAndContextsState();
+      db.account.planTier = db.account.planTier === "pro" ? "free" : "pro";
+      save();
+      openProPlanModal();
+    }
+
+    /* ==========================================================================
+       REGRAS DE EDIÇÃO NO DIA (FICHA MATRIZ PROTEGIDA NO CONTEXTO PERSONAL)
+       ========================================================================== */
+    function getTodayDayOverrideKey(exId) {
+      const prog = getActiveProgram();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      return `${prog ? prog.id : "none"}_${day}_${todayIso}_${exId}`;
+    }
+
+    function getEffectiveExerciseForToday(ex) {
+      if (!isPersonalContext()) return { effectiveEx: ex, isDaySub: false, originalName: null };
+      const ovKey = getTodayDayOverrideKey(ex.id);
+      const ov = db.dayOverrides?.[ovKey];
+      if (!ov) return { effectiveEx: ex, isDaySub: false, originalName: null };
+      const origName = (ex.a[0]?.n) || "Exercício Prescrito";
+      return {
+        effectiveEx: {
+          ...ex,
+          a: [
+            { n: ov.n, ang: ov.ang || "Substituição pontual do dia", c: ov.c || "Substituição pontual registrada para revisão do Personal." },
+            { n: ov.n, ang: ov.ang || "Substituição pontual do dia", c: ov.c || "" },
+            { n: ov.n, ang: ov.ang || "Substituição pontual do dia", c: ov.c || "" }
+          ]
+        },
+        isDaySub: true,
+        originalName: origName
+      };
+    }
+
+    function openDayOnlySubstitution(section, index) {
+      pickerState = { mode: "day_sub", section, index, group: "Todos", equip: "Todos" };
+      document.querySelectorAll("#pickerEquipChips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      const titleEl = document.getElementById("pickerTitle");
+      const subEl = document.getElementById("pickerSub");
+      if (titleEl) titleEl.textContent = "Substituição Pontual (Somente Hoje)";
+      if (subEl) subEl.textContent = "Não altera a ficha matriz; será enviado para revisão do seu Personal.";
+      document.getElementById("pickerSearch").value = "";
+      document.querySelectorAll("#pickerGroupChips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      document.getElementById("exPickerModal").classList.add("open");
+      renderExPickerList();
+    }
+
+    function revertDayOnlySubstitution(exId) {
+      const ovKey = getTodayDayOverrideKey(exId);
+      if (db.dayOverrides && db.dayOverrides[ovKey]) {
+        delete db.dayOverrides[ovKey];
+        save();
+        render();
+      }
+    }
+
+    // Intercepta applyPickedExercise para suportar 'day_sub' (somente hoje, sem tocar na ficha matriz)
+    const _origApplyPickedExercise = applyPickedExercise;
+    applyPickedExercise = function(exName) {
+      if (pickerState.mode === "day_sub") {
+        const found = getAllCatalogExercises().find(x => x.n === exName);
+        const prog = getActiveProgram();
+        if (!found || !prog) return;
+        const targetEx = prog.days[day][pickerState.section][pickerState.index];
+        if (!targetEx) return;
+        const ovKey = getTodayDayOverrideKey(targetEx.id);
+        if (!db.dayOverrides) db.dayOverrides = {};
+        db.dayOverrides[ovKey] = {
+          n: found.n,
+          ang: found.ang,
+          c: found.c,
+          replacedName: (targetEx.a[0]?.n) || "Exercício Prescrito",
+          createdAt: new Date().toISOString()
+        };
+        save();
+        closeExPicker();
+        render();
+        return;
+      }
+      _origApplyPickedExercise(exName);
+    };
+
+    // Bloqueia edição estrutural da ficha matriz quando um Personal estiver selecionado
+    const _origToggleEditRoutine = toggleEditRoutine;
+    toggleEditRoutine = function(force) {
+      if (isPersonalContext()) {
+        const pObj = getActivePersonalObj();
+        alert(`🔒 Ficha Matriz de ${pObj.personalName} protegida.
+
+No modo Personal você pode:
+• Registrar cargas, repetições, séries extras e PSE do dia;
+• Usar "⇄ Substituir só hoje" em qualquer exercício (vai para revisão do Personal: aceitar só para o dia ou alterar os próximos).`);
+        editRoutineMode = false;
+        const bar = document.getElementById("editRoutineBar");
+        if (bar) bar.style.display = "none";
+        return;
+      }
+      _origToggleEditRoutine(force);
+    };
+
+    // PSE (RPE 1-10) da sessão
+    function setSessionRpe(val) {
+      const k = getExtraDayKey();
+      if (!db.sessionRpe) db.sessionRpe = {};
+      db.sessionRpe[k] = db.sessionRpe[k] === val ? null : val;
+      save();
+      renderSessionRpeUI();
+    }
+
+    function renderSessionRpeUI() {
+      const k = getExtraDayKey();
+      const cur = db.sessionRpe?.[k] || null;
+      const lbl = document.getElementById("sessionRpeLabel");
+      const labels = {
+        1: "1 • Muito leve", 2: "2 • Leve", 3: "3 • Moderado leve",
+        4: "4 • Moderado", 5: "5 • Pouco intenso", 6: "6 • Intenso",
+        7: "7 • Muito intenso", 8: "8 • Difícil (2 RIR)", 9: "9 • Quase máximo (1 RIR)", 10: "10 • Esforço máximo"
+      };
+      if (lbl) lbl.textContent = cur ? labels[cur] : "Não informado";
+      document.querySelectorAll("#sessionRpeRow .rpe-chip").forEach(btn => {
+        const n = parseInt(btn.getAttribute("data-rpe"), 10);
+        btn.classList.toggle("active", n === cur);
+      });
+    }
+
+    // Intercepta renderEx para aplicar substituição pontual do dia e exibir botão "⇄ Só hoje" no contexto Personal
+    const _origRenderEx = renderEx;
+    renderEx = function(ex, i, isOpt, isExtra = false, secKey = 'base') {
+      const { effectiveEx, isDaySub, originalName } = getEffectiveExerciseForToday(ex);
+      let htmlCard = _origRenderEx(effectiveEx, i, isOpt, isExtra, secKey);
+
+      if (isPersonalContext() && !isExtra) {
+        // Substitui o botão de variação estrutural por substituição pontual do dia (ou mantém aviso)
+        const subBtn = isDaySub
+          ? `<button type="button" class="btn-gold" style="font-size:11px;padding:4px 7px" onclick="revertDayOnlySubstitution('${ex.id}')" title="Voltar para o exercício prescrito na ficha matriz">↩ Original</button>`
+          : `<button type="button" class="btn-blue" style="font-size:11px;padding:4px 7px" onclick="openDayOnlySubstitution('${secKey}',${i})" title="Substituir apenas no treino de hoje (vai para revisão do Personal)">⇄ Só hoje</button>`;
+
+        htmlCard = htmlCard.replace(
+          `<button style="font-size:11px;padding:4px 7px" onclick="toggleAlt('${ex.id}')">⇄ Var. (${(db.alt[ex.id] ?? (db.cyc - 1))+1}/3)</button>`,
+          subBtn
+        );
+
+        if (isDaySub) {
+          const badgeNotice = `<div class="day-override-banner"><span>🔄 <strong>Substituição pontual hoje</strong> (Matriz: <em>${originalName}</em>) • Enviará para revisão do Personal</span></div>`;
+          htmlCard = htmlCard.replace('<div class="cue">', badgeNotice + '<div class="cue">');
+        }
+      }
+      return htmlCard;
+    };
+
+    // Intercepta render() para ajustar UI no contexto Personal (oculta botões de edição matriz e atualiza PSE)
+    const _origRender = render;
+    render = function() {
+      _origRender();
+      renderSessionRpeUI();
+      const editBtn = document.getElementById("editRoutineBtn");
+      const progManage = document.getElementById("progManageBar");
+      const pObj = getActivePersonalObj();
+      if (pObj) {
+        if (editBtn) {
+          editBtn.textContent = "🔒 Matriz Personal";
+          editBtn.classList.remove("btn-gold");
+        }
+        if (progManage) progManage.style.display = "none";
+      } else {
+        if (editBtn && !editRoutineMode) editBtn.textContent = "✏️ Editar";
+      }
+    };
+
+    /* ==========================================================================
+       ENVIO ISOLADO PARA O ANOTAÍ PERSONAL (SOMENTE EXERCÍCIOS, SÉRIE A SÉRIE,
+       CARDIO E BIOIMPEDÂNCIA — COM FLAGS DE REVISÃO PARA MUDANÇAS DO DIA)
+       ========================================================================== */
+    function queueAnotaiPersonalPayload(kind, kindLabel, summary, payloadObj, needsPersonalReview = false) {
+      const pObj = getActivePersonalObj();
+      if (!pObj) return; // No Modo Livre não envia nada a Personals
+      if (!Array.isArray(pObj.syncOutbox)) pObj.syncOutbox = [];
+      pObj.syncOutbox.unshift({
+        id: "sync_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        targetApp: "Anotaí Personal",
+        personalId: pObj.id,
+        personalCode: pObj.code,
+        personalName: pObj.personalName,
+        athleteAccountId: db.account.userId || "local_athlete",
+        athleteName: db.account.name || db.authUser?.name || "Atleta",
+        kind, // 'workout_session' | 'cardio_activity' | 'bioimpedance'
+        kindLabel,
+        date: new Date().toLocaleDateString("pt-BR"),
+        timestamp: new Date().toISOString(),
+        summary,
+        needsPersonalReview: Boolean(needsPersonalReview),
+        reviewOptions: needsPersonalReview ? ["accept_day_only", "accept_and_update_next_sessions"] : [],
+        data: payloadObj
+      });
+      save();
+    }
+
+    function exportAnotaiOutboxJson() {
+      const pObj = getActivePersonalObj();
+      if (!pObj) {
+        alert("Selecione um Personal vinculado antes de exportar o pacote de integração.");
+        return;
+      }
+      const pkg = {
+        integration: "TaPago_to_AnotaiPersonal_v1",
+        exportedAt: new Date().toISOString(),
+        personalCode: pObj.code,
+        personalName: pObj.personalName,
+        athlete: {
+          name: db.account.name || db.authUser?.name || "Atleta",
+          contact: db.account.identifier || ""
+        },
+        // Escopo estrito: apenas exercícios/séries realizados, cardio e bioimpedância
+        records: pObj.syncOutbox || []
+      };
+      const b = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = `anotai_personal_${pObj.code.toLowerCase()}_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    // Intercepta finishWorkout para capturar série a série, PSE, substituições pontuais e mudanças para revisão do Personal
+    const _origFinishWorkout = finishWorkout;
+    finishWorkout = function() {
+      const tr = getTreinos();
+      if (!tr.length) return;
+      const d = tr[day];
+      const pObj = getActivePersonalObj();
+      const rpeVal = db.sessionRpe?.[getExtraDayKey()] || null;
+
+      // Coleta detalhada série a série antes de limpar os checks
+      const detailedExercises = [];
+      let hasDayChangesForReview = false;
+
+      [...d.base, ...d.opt, ...getDayExtras()].forEach((ex, idxEx) => {
+        const isAvulso = idxEx >= (d.base.length + d.opt.length);
+        const { effectiveEx, isDaySub, originalName } = getEffectiveExerciseForToday(ex);
+        const slotIdx = db.alt[ex.id] ?? (db.cyc - 1);
+        const info = effectiveEx.a[slotIdx] || effectiveEx.a[0];
+        const defRepsNum = parseInt(ex.reps, 10) || 10;
+        const totalSets = getTotalSets(ex);
+        const setsLog = [];
+
+        if (totalSets !== ex.sets || isDaySub || isAvulso) {
+          hasDayChangesForReview = true;
+        }
+
+        for (let s = 0; s < totalSets; s++) {
+          const key = ex.id + "_" + s;
+          const st = db.s[key];
+          if (st && st.d) {
+            const w = Number(st.w) || ex.w;
+            const r = Number(st.r) || defRepsNum;
+            if (Math.abs(w - Number(ex.w)) > 0.01) hasDayChangesForReview = true;
+            setsLog.push({
+              setNumber: s + 1,
+              weightKg: w,
+              reps: r,
+              isWarmup: Boolean(st.wu)
+            });
+          }
+        }
+
+        if (setsLog.length > 0) {
+          detailedExercises.push({
+            exerciseId: ex.id,
+            name: info.n,
+            prescribedName: originalName || (ex.a[0]?.n) || info.n,
+            prescribedSets: ex.sets,
+            prescribedWeightKg: ex.w,
+            dayChangeType: isAvulso ? "added_day_exercise" : (isDaySub ? "day_substitution" : (totalSets !== ex.sets ? "sets_adjusted" : "as_prescribed")),
+            sets: setsLog
+          });
+        }
+      });
+
+      // Executa o salvamento padrão no histórico local do contexto atual
+      _origFinishWorkout();
+
+      // Se alguma sessão foi salva e estamos no contexto de um Personal, enfileira pacote isolado
+      if (pObj && detailedExercises.length > 0) {
+        const latestHist = db.hist[0];
+        if (latestHist) {
+          latestHist.rpe = rpeVal;
+          latestHist.detailedExercises = detailedExercises;
+          latestHist.personalReviewPending = hasDayChangesForReview;
+        }
+        // Limpa substituições pontuais do dia após concluir a sessão (ficha matriz permanece intacta)
+        [...d.base, ...d.opt].forEach(ex => {
+          const ovKey = getTodayDayOverrideKey(ex.id);
+          if (db.dayOverrides && db.dayOverrides[ovKey]) delete db.dayOverrides[ovKey];
+        });
+        if (db.sessionRpe) delete db.sessionRpe[getExtraDayKey()];
+
+        queueAnotaiPersonalPayload(
+          "workout_session",
+          `🏋️ Treino Realizado: ${d.t}`,
+          `${detailedExercises.length} exercício(s) • ${latestHist?.sets || 0} séries • ${latestHist?.vol || 0} kg${rpeVal ? ` • PSE ${rpeVal}/10` : ""}`,
+          {
+            sessionDate: latestHist?.date || new Date().toLocaleDateString("pt-BR"),
+            dayTitle: d.t,
+            durationMin: latestHist?.dur || 0,
+            rpe: rpeVal,
+            exercises: detailedExercises
+          },
+          hasDayChangesForReview
+        );
+        save();
+        render();
+      } else {
+        if (db.sessionRpe) delete db.sessionRpe[getExtraDayKey()];
+        save();
+        renderSessionRpeUI();
+      }
+    };
+
+    // Intercepta saveBodyEntry e importBioimpedanceSpreadsheet para enviar bioimpedância ao Personal ativo
+    const _origSaveBodyEntry = saveBodyEntry;
+    saveBodyEntry = function() {
+      const prevLen = (db.body || []).length;
+      _origSaveBodyEntry();
+      if (isPersonalContext() && (db.body || []).length > prevLen) {
+        const latest = db.body[0];
+        queueAnotaiPersonalPayload(
+          "bioimpedance",
+          "⚖️ Bioimpedância Registrada",
+          `Peso: ${latest.weight} kg${latest.fat != null ? ` • Gordura: ${latest.fat}%` : ""}${latest.muscleMass != null ? ` • Músculo: ${latest.muscleMass} kg` : ""}`,
+          latest,
+          false
+        );
+      }
+    };
+
+    // Intercepta saveManualActivity e confirmPendingActivitiesImport para enviar cardio ao Personal ativo
+    const _origSaveManualActivity = saveManualActivity;
+    saveManualActivity = function() {
+      const prevLen = (db.activities || []).length;
+      _origSaveManualActivity();
+      if (isPersonalContext() && (db.activities || []).length > prevLen) {
+        const latestAct = db.activities[0];
+        queueAnotaiPersonalPayload(
+          "cardio_activity",
+          `🏃 Cardio / Atividade: ${latestAct.type}`,
+          `${latestAct.date} • ${latestAct.distKm > 0 ? latestAct.distKm.toFixed(2) + " km • " : ""}${Math.round(latestAct.durMin || 0)} min`,
+          latestAct,
+          false
+        );
+      }
+    };
+
+    const _origConfirmPendingActivitiesImport = confirmPendingActivitiesImport;
+    confirmPendingActivitiesImport = function() {
+      const itemsToSend = isPersonalContext() ? JSON.parse(JSON.stringify(pendingImportNewItems || [])) : [];
+      _origConfirmPendingActivitiesImport();
+      if (itemsToSend.length > 0) {
+        queueAnotaiPersonalPayload(
+          "cardio_activity",
+          `⌚ Importação Cardio (${itemsToSend.length} atividade(s))`,
+          itemsToSend.slice(0, 3).map(a => `${a.type} (${a.date})`).join(", "),
+          { count: itemsToSend.length, activities: itemsToSend },
+          false
+        );
+      }
+    };
+
+    ensureAccountAndContextsState();
+    loadContextBucketIntoDb(db.account.activeContextId);
+    updateContextBarUI();
 
     updateDemoBannerVisibility();
     renderContextualTips();
