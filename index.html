@@ -1999,27 +1999,27 @@
           <div class="top">
             <div>
               <strong style="font-size:14px;display:block">🏅 Central de Corrida &amp; Relógio</strong>
-              <div class="meta" id="runActiveProfileMeta">Calibre suas zonas, gere testes/treinos p/ relógio e recalibre</div>
+              <div class="meta" id="runActiveProfileMeta_evo">Calibre suas zonas, gere testes/treinos p/ relógio e recalibre</div>
             </div>
-            <span class="tag angle" id="runVdotBadge">VDOT —</span>
+            <span class="tag angle" id="runVdotBadge_evo">VDOT —</span>
           </div>
 
           <div class="chip-row" style="margin:8px 0 4px">
-            <button type="button" class="chip active" id="rtab_test" onclick="switchRunSubTab('test')">🎯 Teste &amp; Relógio</button>
-            <button type="button" class="chip" id="rtab_zones" onclick="switchRunSubTab('zones')">⚡ Zonas &amp; Provas</button>
-            <button type="button" class="chip" id="rtab_builder" onclick="switchRunSubTab('builder')">🛠️ Treino / .FIT</button>
-            <button type="button" class="chip" id="rtab_evo" onclick="switchRunSubTab('evo')">📈 Pace &amp; PRs</button>
+            <button type="button" class="chip active" id="rtab_test_evo" onclick="switchRunSubTab('test')">🎯 Teste &amp; Relógio</button>
+            <button type="button" class="chip" id="rtab_zones_evo" onclick="switchRunSubTab('zones')">⚡ Zonas &amp; Provas</button>
+            <button type="button" class="chip" id="rtab_builder_evo" onclick="switchRunSubTab('builder')">🛠️ Treino / .FIT</button>
+            <button type="button" class="chip" id="rtab_evo_evo" onclick="switchRunSubTab('evo')">📈 Pace &amp; PRs</button>
           </div>
 
           <!-- SUB-ABA A: TESTE DE ESFORÇO MÁXIMO (GERAR P/ RELÓGIO + UPLOAD & RECALIBRAR) -->
-          <div id="runSub_test" style="margin-top:8px">
+          <div id="runSub_test_evo" style="margin-top:8px">
             <div class="meta" style="line-height:1.4">
               Gere um protocolo de esforço máximo (ex.: <b>Teste 3 km / 12 min Cooper / Escada 400m-1km-3km</b>), envie/lance no relógio e depois importe o arquivo da corrida para recalibrar suas zonas e treinos.
             </div>
             <div class="form-grid" style="margin-top:8px">
               <div class="field">
                 <label>Protocolo do Teste</label>
-                <select id="maxTestProtocol" onchange="renderMaxTestPreview()">
+                <select id="maxTestProtocol_evo" onchange="renderMaxTestPreview()">
                   <option value="3k_tt">Esforço Máximo 3 km (Time Trial)</option>
                   <option value="5k_tt">Esforço Máximo 5 km (Time Trial)</option>
                   <option value="12m_cooper">Teste de 12 Minutos (Cooper)</option>
@@ -2028,10 +2028,10 @@
               </div>
               <div class="field">
                 <label>Aquecimento (min em Z2)</label>
-                <input type="number" min="5" max="30" value="10" id="maxTestWarmup" oninput="renderMaxTestPreview()" />
+                <input type="number" min="5" max="30" value="10" id="maxTestWarmup_evo" oninput="renderMaxTestPreview()" />
               </div>
             </div>
-            <div id="maxTestPreviewBox" class="hist-item" style="margin-top:8px"></div>
+            <div id="maxTestPreviewBox_evo" class="hist-item" style="margin-top:8px"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
               <button type="button" class="btn-gold" style="padding:9px;font-size:12px" onclick="downloadMaxTestFit()">⌚ Baixar Teste .FIT</button>
               <button type="button" class="btn-blue" style="padding:9px;font-size:12px" onclick="copyWatchSetupGuide('maxtest')">📱 Guia Relógio</button>
@@ -2041,20 +2041,20 @@
               <strong style="font-size:12px;color:var(--green);display:block">📥 Upload de Resultado &amp; Recalibração Automática</strong>
               <div class="meta" style="margin-top:2px">Envie o arquivo (.fit, .gpx, .tcx ou .csv) do teste realizado no relógio ou informe tempo/distância:</div>
               <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap">
-                <button type="button" class="btn-green" style="flex:1;padding:9px;font-size:12px" onclick="document.getElementById('recalTestFile').click()">📂 Upload Resultado do Teste</button>
-                <input type="file" id="recalTestFile" accept=".fit,.gpx,.tcx,.csv,.xml" style="display:none" onchange="handleMaxTestUploadAndRecalibrate(event)" />
+                <button type="button" class="btn-green" style="flex:1;padding:9px;font-size:12px" onclick="document.getElementById('recalTestFile_evo').click()">📂 Upload Resultado do Teste</button>
+                <input type="file" id="recalTestFile_evo" accept=".fit,.gpx,.tcx,.csv,.xml" style="display:none" onchange="handleMaxTestUploadAndRecalibrate(event)" />
                 <button type="button" style="padding:9px 10px;font-size:12px" onclick="openManualTestRecalibrate()">✏️ Inserir Tempo</button>
               </div>
-              <div id="recalSummaryBox" style="margin-top:8px"></div>
+              <div id="recalSummaryBox_evo" style="margin-top:8px"></div>
             </div>
           </div>
 
           <!-- SUB-ABA B: CALCULADORA DE ZONAS (FC & PACE) + PREDITOR DE PROVAS -->
-          <div id="runSub_zones" style="display:none;margin-top:8px">
+          <div id="runSub_zones_evo" style="display:none;margin-top:8px">
             <div class="form-grid" style="margin-top:4px">
               <div class="field">
                 <label>Distância de Referência (km)</label>
-                <select id="rzDistKm" onchange="recalcRunZonesFromInputs()">
+                <select id="rzDistKm_evo" onchange="recalcRunZonesFromInputs()">
                   <option value="3">3,0 km</option>
                   <option value="5" selected>5,0 km</option>
                   <option value="10">10,0 km</option>
@@ -2063,56 +2063,56 @@
               </div>
               <div class="field">
                 <label>Tempo no Teste (MM:SS)</label>
-                <input type="text" id="rzTimeStr" value="23:30" placeholder="Ex: 23:30" oninput="recalcRunZonesFromInputs()" />
+                <input type="text" id="rzTimeStr_evo" value="23:30" placeholder="Ex: 23:30" oninput="recalcRunZonesFromInputs()" />
               </div>
               <div class="field">
                 <label>FC Máxima (bpm)</label>
-                <input type="number" id="rzHrMax" value="184" placeholder="184" oninput="recalcRunZonesFromInputs()" />
+                <input type="number" id="rzHrMax_evo" value="184" placeholder="184" oninput="recalcRunZonesFromInputs()" />
               </div>
               <div class="field">
                 <label>FC Repouso (bpm - Karvonen)</label>
-                <input type="number" id="rzHrRest" value="56" placeholder="56" oninput="recalcRunZonesFromInputs()" />
+                <input type="number" id="rzHrRest_evo" value="56" placeholder="56" oninput="recalcRunZonesFromInputs()" />
               </div>
             </div>
             <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
               <div class="top">
                 <strong style="font-size:12px;color:var(--gold)">🔒 Bloqueio de Alterações Automáticas</strong>
-                <button type="button" id="autoZonesLockBtn" class="chip" onclick="toggleAutoZonesLock()">🔓 Auto-ajuste: Ativo</button>
+                <button type="button" id="autoZonesLockBtn_evo" class="chip" onclick="toggleAutoZonesLock()">🔓 Auto-ajuste: Ativo</button>
               </div>
               <div class="meta" style="margin-top:2px">Recomendado quando seu treinador usa TrainingPeaks / Garmin e define zonas fixas manualmente.</div>
 
               <div class="top" style="margin-top:9px">
                 <strong style="font-size:12px">❤️ Zonas de FC Manuais (Z1–Z5)</strong>
-                <button type="button" id="manualHrModeBtn" class="chip" onclick="toggleManualHrZonesMode()">📐 Usar Fórmula Karvonen</button>
+                <button type="button" id="manualHrModeBtn_evo" class="chip" onclick="toggleManualHrZonesMode()">📐 Usar Fórmula Karvonen</button>
               </div>
-              <div id="manualHrZonesEditor" style="display:none;margin-top:6px">
+              <div id="manualHrZonesEditor_evo" style="display:none;margin-top:6px">
                 <div class="meta" style="margin-bottom:4px">Defina o limite superior (bpm) de cada zona:</div>
                 <div class="form-grid" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-top:4px">
-                  <div class="field"><label>Z1 máx</label><input type="number" id="mhr_z1" oninput="saveManualHrZones()" /></div>
-                  <div class="field"><label>Z2 máx</label><input type="number" id="mhr_z2" oninput="saveManualHrZones()" /></div>
-                  <div class="field"><label>Z3 máx</label><input type="number" id="mhr_z3" oninput="saveManualHrZones()" /></div>
-                  <div class="field"><label>Z4 máx</label><input type="number" id="mhr_z4" oninput="saveManualHrZones()" /></div>
-                  <div class="field"><label>Z5 máx</label><input type="number" id="mhr_z5" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z1 máx</label><input type="number" id="mhr_z1_evo" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z2 máx</label><input type="number" id="mhr_z2_evo" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z3 máx</label><input type="number" id="mhr_z3_evo" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z4 máx</label><input type="number" id="mhr_z4_evo" oninput="saveManualHrZones()" /></div>
+                  <div class="field"><label>Z5 máx</label><input type="number" id="mhr_z5_evo" oninput="saveManualHrZones()" /></div>
                 </div>
               </div>
             </div>
 
-            <div id="runZonesList" style="margin-top:8px"></div>
+            <div id="runZonesList_evo" style="margin-top:8px"></div>
             <div class="sec-title" style="margin:12px 0 4px"><span>🏁 Preditor de Provas (Riegel / VDOT)</span></div>
-            <div id="runRacePredictions" class="pred-grid"></div>
+            <div id="runRacePredictions_evo" class="pred-grid"></div>
           </div>
 
           <!-- SUB-ABA C: CONSTRUTOR DE TREINO ESTRUTURADO (.FIT / .TCX / GUIA RELÓGIO / IA) -->
-          <div id="runSub_builder" style="display:none;margin-top:8px">
+          <div id="runSub_builder_evo" style="display:none;margin-top:8px">
             <div class="form-grid" style="margin-top:4px">
               <div class="field">
                 <label>Nome do Treino</label>
-                <input type="text" id="rwName" value="Tiros 6x400m + Base" />
+                <input type="text" id="rwName_evo" value="Tiros 6x400m + Base" />
               </div>
               <div class="field">
                 <label>Modelo Rápido</label>
                 <div style="display:flex;gap:5px;align-items:center">
-                  <select id="rwPresetSel" style="flex:1" onchange="applyRunWorkoutPreset(this.value)">
+                  <select id="rwPresetSel_evo" style="flex:1" onchange="applyRunWorkoutPreset(this.value)">
                     <option value="iniciante_cam">🚶 Iniciante / Retorno (Caminhada + Corrida)</option>
                   <option value="regenerativo">🌱 Regenerativo / Leve (30' Z1–Z2)</option>
                     <option value="rodagem">🏃 Rodagem / Contínuo (40' Z2)</option>
@@ -2128,11 +2128,11 @@
               </div>
               <div class="field">
                 <label>Repetições do Bloco</label>
-                <input type="number" min="1" max="30" id="rwRepeatCount" value="6" />
+                <input type="number" min="1" max="30" id="rwRepeatCount_evo" value="6" />
               </div>
               <div class="field">
                 <label>Alvo do Bloco</label>
-                <select id="rwTargetMode">
+                <select id="rwTargetMode_evo">
                   <option value="pace">Pace (min/km)</option>
                   <option value="hr">Zona FC (Z1–Z5)</option>
                 </select>
@@ -2143,7 +2143,7 @@
               <span class="meta">Etapas (Aquecimento, Tiros/Blocos, Recuperação, Desaquecimento):</span>
               <button type="button" class="wake-pill" style="padding:2px 7px;font-size:11px" onclick="openRunModelsGuideModal()" title="Guia de Modelos de Treino">?</button>
             </div>
-            <div id="rwStepsContainer"></div>
+            <div id="rwStepsContainer_evo"></div>
             <div style="display:flex;gap:6px;margin-top:7px">
               <button type="button" style="flex:1;font-size:11px;padding:7px" onclick="addRunWorkoutStep('interval')">+ Tiro / Bloco</button>
               <button type="button" style="flex:1;font-size:11px;padding:7px" onclick="addRunWorkoutStep('recover')">+ Recuperação</button>
@@ -2159,7 +2159,7 @@
               <div class="field">
                 <label>Tipo de Sessão</label>
                 <div style="display:flex;gap:5px;align-items:center">
-                  <select id="rwSessionKind" style="flex:1">
+                  <select id="rwSessionKind_evo" style="flex:1">
                     <option value="Caminhada + Corrida (Iniciante)">🚶 Caminhada + Corrida (Iniciante)</option>
                   <option value="Regenerativo / Leve">🌱 Regenerativo / Leve</option>
                     <option value="Rodagem / Contínuo">🏃 Rodagem / Contínuo</option>
@@ -2175,7 +2175,7 @@
               </div>
               <div class="field">
                 <label>Progressão Automática</label>
-                <select id="rwProgRule" onchange="saveRunProgSettings();renderRunningSuite()">
+                <select id="rwProgRule_evo" onchange="saveRunProgSettings();renderRunningSuite()">
                   <option value="none">Sem progressão automática</option>
                   <option value="plus_rep">+1 repetição / semana</option>
                   <option value="faster_pace">-5s/km a cada 2 semanas</option>
@@ -2184,18 +2184,18 @@
               </div>
               <div class="field">
                 <label>Semanas / Ciclos Aplicados</label>
-                <input type="number" min="1" max="24" id="rwProgWeeks" value="1" oninput="saveRunProgSettings();renderRunningSuite()" />
+                <input type="number" min="1" max="24" id="rwProgWeeks_evo" value="1" oninput="saveRunProgSettings();renderRunningSuite()" />
               </div>
               <div class="field" style="grid-column:span 2">
                 <div class="top">
-                  <span class="meta" id="rwProgStatusText">Progressão ativa no construtor</span>
-                  <button type="button" id="rwProgLockBtn" class="chip" onclick="toggleRunProgAutoLock()">🔓 Auto-progressão: Ativa</button>
+                  <span class="meta" id="rwProgStatusText_evo">Progressão ativa no construtor</span>
+                  <button type="button" id="rwProgLockBtn_evo" class="chip" onclick="toggleRunProgAutoLock()">🔓 Auto-progressão: Ativa</button>
                 </div>
               </div>
             </div>
 
             <button type="button" class="btn-green" style="width:100%;margin-top:8px;font-size:12px;padding:8px" onclick="saveCurrentRunWorkoutToLibrary()">💾 Salvar Treino na Biblioteca de Corrida</button>
-            <div id="rwProgPreviewBox" class="hist-item" style="margin-top:8px"></div>
+            <div id="rwProgPreviewBox_evo" class="hist-item" style="margin-top:8px"></div>
 
             <div style="margin-top:11px;padding-top:10px;border-top:1px dashed var(--border)">
               <div class="top">
@@ -2203,16 +2203,16 @@
                   <strong style="font-size:12.5px;color:var(--gold)">🗓️ Seletor de Treino (Sugestão vs. Trocar / Extra)</strong>
                   <button type="button" class="wake-pill" style="padding:2px 7px;font-size:11px" onclick="openRunModelsGuideModal()" title="Consultar guia dos tipos de treino">?</button>
                 </div>
-                <span class="meta" id="runSuggestedBadge">Sugestão: —</span>
+                <span class="meta" id="runSuggestedBadge_evo">Sugestão: —</span>
               </div>
               <div class="meta" style="margin-top:2px">Use a sugestão contínua ou escolha qualquer treino salvo (mesmo em dia sem treino programado):</div>
-              <div id="runWorkoutSelectorList" style="margin-top:6px"></div>
+              <div id="runWorkoutSelectorList_evo" style="margin-top:6px"></div>
             </div>
 
             <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
               <strong style="font-size:12px;color:var(--blue);display:block">📥 Importar Treino / Texto do TrainingPeaks</strong>
               <div class="meta" style="margin-top:2px">Cole as etapas ou linhas do treino do TrainingPeaks (ex.: <code>10' Aquecimento Z2</code>, <code>6x400m Z5</code>, <code>20' Ritmo Z3</code>):</div>
-              <textarea id="tpPasteInput" class="note-box" style="min-height:64px;margin-top:6px" placeholder="Ex.: 10min Aquecimento Z2&#10;6x400m Tiro Z5 (rec 90s Z1)&#10;5min Desaquecimento Z1"></textarea>
+              <textarea id="tpPasteInput_evo" class="note-box" style="min-height:64px;margin-top:6px" placeholder="Ex.: 10min Aquecimento Z2&#10;6x400m Tiro Z5 (rec 90s Z1)&#10;5min Desaquecimento Z1"></textarea>
               <button type="button" class="btn-blue" style="width:100%;margin-top:6px;font-size:11.5px;padding:8px" onclick="importTrainingPeaksWorkoutText()">⚡ Converter Texto TrainingPeaks em Etapas</button>
             </div>
             <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)">
@@ -2221,12 +2221,12 @@
           </div>
 
           <!-- SUB-ABA D: EVOLUÇÃO DE PACE, EFICIÊNCIA AERÓBICA, POLARIZAÇÃO 80/20 & PRS -->
-          <div id="runSub_evo" style="display:none;margin-top:8px">
-            <div id="runWeeklyBalanceBox" style="margin-bottom:8px"></div>
-          <div id="runPolarizationBox"></div>
-            <div id="runEfficiencyChartBox" style="margin-top:8px"></div>
+          <div id="runSub_evo_evo" style="display:none;margin-top:8px">
+            <div id="runWeeklyBalanceBox_evo" style="margin-bottom:8px"></div>
+          <div id="runPolarizationBox_evo"></div>
+            <div id="runEfficiencyChartBox_evo" style="margin-top:8px"></div>
             <div class="sec-title" style="margin:10px 0 4px"><span>🏆 Recordes Pessoais de Corrida</span></div>
-            <div id="runPrsBox"></div>
+            <div id="runPrsBox_evo"></div>
           </div>
         </div>
 
@@ -7671,7 +7671,17 @@ ${getJsonSchemaInstructions()}`;
       const vals = series.map(s => Number(s[currentMetric]));
       if (goalVal != null) vals.push(Number(goalVal));
       const min = Math.min(...vals), max = Math.max(...vals), span = (max - min) || 1;
-      const w = 320, h = 115, padX = 24, padY = 20;
+
+      // Exibe no máximo ~7 medidas visíveis na tela com espaçamento confortável e rolagem horizontal suave para as demais
+      const MAX_VISIBLE = 7;
+      const STEP_PX = 46;
+      const padX = 28, h = 132, padY = 24;
+      const baseViewportW = 320;
+      const w = series.length <= MAX_VISIBLE
+        ? baseViewportW
+        : Math.max(baseViewportW, padX * 2 + (series.length - 1) * STEP_PX);
+      const isScrollable = series.length > MAX_VISIBLE;
+
       const pts = series.map((s, i) => ({
         x: padX + (i / (series.length - 1)) * (w - padX * 2),
         y: (h - padY) - ((Number(s[currentMetric]) - min) / span) * (h - padY * 2),
@@ -7679,14 +7689,18 @@ ${getJsonSchemaInstructions()}`;
       }));
 
       const deltaTotal = Number((series[series.length - 1][currentMetric] - series[0][currentMetric]).toFixed(1));
-      const deltaBadge = `<div class="meta" style="margin-bottom:6px">Variação no período: <strong style="color:${deltaTotal <= 0 ? 'var(--green)' : 'var(--gold)'}">${deltaTotal > 0 ? "+" : ""}${deltaTotal}</strong> (${series[0].date.slice(0,5)} → ${series[series.length - 1].date.slice(0,5)})</div>`;
+      const deltaBadge = `
+        <div class="top" style="margin-bottom:6px;flex-wrap:wrap;gap:4px">
+          <div class="meta">Variação no período: <strong style="color:${deltaTotal <= 0 ? 'var(--green)' : 'var(--gold)'}">${deltaTotal > 0 ? "+" : ""}${deltaTotal}</strong> (${series[0].date.slice(0,5)} → ${series[series.length - 1].date.slice(0,5)})</div>
+          ${isScrollable ? `<span class="meta" style="color:var(--blue)">↔ Arraste para ver (${series.length} medidas)</span>` : ""}
+        </div>`;
 
       let goalLine = "";
       if (goalVal != null) {
         const gy = (h - padY) - ((Number(goalVal) - min) / span) * (h - padY * 2);
         goalLine = `
           <line x1="${padX}" y1="${gy.toFixed(1)}" x2="${w - padX}" y2="${gy.toFixed(1)}" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3" />
-          <text x="${w - padX}" y="${(gy - 4).toFixed(1)}" fill="#10b981" font-size="8" text-anchor="end">Meta: ${goalVal}</text>
+          <text x="${w - padX}" y="${(gy - 4).toFixed(1)}" fill="#10b981" font-size="8.5" font-weight="700" text-anchor="end">Meta: ${goalVal}</text>
         `;
       }
 
@@ -7703,23 +7717,35 @@ ${getJsonSchemaInstructions()}`;
         trendLineHtml = `<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2" opacity="0.85" points="${trendPts}" />`;
       }
 
+      const svgStyle = isScrollable
+        ? `width:${w}px;min-width:${w}px;height:${h}px;display:block;`
+        : `width:100%;height:auto;display:block;`;
+
       document.getElementById("bodyChart").innerHTML = `
         ${deltaBadge}
-        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;background:var(--chart-bg);border-radius:10px;border:1px solid var(--border);">
-          ${goalLine}
-          ${trendLineHtml}
-          <polyline fill="none" stroke="#e5a93c" stroke-width="2.5" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />
-          ${pts.map(p => `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#e5a93c" />
-            <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" fill="var(--text)" font-size="9" text-anchor="middle" font-weight="bold">${p.val}</text>
-            <text x="${p.x.toFixed(1)}" y="${h - 3}" fill="var(--muted)" font-size="8" text-anchor="middle">${p.date}</text>
-          `).join("")}
-        </svg>
+        <div id="bodyChartScrollWrap" style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--chart-bg);border-radius:10px;border:1px solid var(--border);padding:2px 0">
+          <svg viewBox="0 0 ${w} ${h}" style="${svgStyle}">
+            ${goalLine}
+            ${trendLineHtml}
+            <polyline fill="none" stroke="#e5a93c" stroke-width="2.5" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />
+            ${pts.map(p => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#e5a93c" />
+              <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" fill="var(--text)" font-size="9.5" text-anchor="middle" font-weight="bold">${p.val}</text>
+              <text x="${p.x.toFixed(1)}" y="${h - 4}" fill="var(--muted)" font-size="8.5" text-anchor="middle">${p.date}</text>
+            `).join("")}
+          </svg>
+        </div>
         <div class="seg-legend" style="margin-top:6px">
           <span><i class="dot-ind" style="background:#e5a93c"></i>Medição pontual</span>
           ${pts.length >= 3 ? `<span><i class="dot-ind" style="background:#2563eb"></i>Tendência real (média móvel)</span>` : ""}
           ${goalVal != null ? `<span><i class="dot-ind" style="background:#10b981"></i>Meta</span>` : ""}
         </div>`;
+
+      // Posiciona automaticamente nas medições mais recentes (direita) quando houver rolagem horizontal
+      if (isScrollable) {
+        const scroller = document.getElementById("bodyChartScrollWrap");
+        if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+      }
     }
 
 
@@ -8478,10 +8504,14 @@ ${getJsonSchemaInstructions()}`;
       syncRunZonesUiControls();
       activeRunSubTab = sub;
       ["test", "zones", "builder", "evo"].forEach(k => {
-        const panel = document.getElementById("runSub_" + k);
-        const chip = document.getElementById("rtab_" + k);
-        if (panel) panel.style.display = k === sub ? "block" : "none";
-        if (chip) chip.classList.toggle("active", k === sub);
+        ["runSub_" + k, "runSub_" + k + "_evo"].forEach(pid => {
+          const panel = document.getElementById(pid);
+          if (panel) panel.style.display = k === sub ? "block" : "none";
+        });
+        ["rtab_" + k, "rtab_" + k + "_evo"].forEach(cid => {
+          const chip = document.getElementById(cid);
+          if (chip) chip.classList.toggle("active", k === sub);
+        });
       });
       renderRunningSuite();
     }
@@ -9318,13 +9348,31 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
       const lib = getRunWorkoutLibrary();
       const found = lib.find(x => x.id === id);
       if (!found) return;
-      document.getElementById("rwName").value = found.name;
-      const kSel = document.getElementById("rwSessionKind");
-      if (kSel && found.kind) kSel.value = found.kind;
-      document.getElementById("rwRepeatCount").value = found.repeatCount || 1;
-      document.getElementById("rwTargetMode").value = found.targetMode || "pace";
+      db.selectedRunWorkoutId = found.id;
+      save();
+      ["rwName", "rwName_evo"].forEach(eid => {
+        const el = document.getElementById(eid);
+        if (el) el.value = found.name;
+      });
+      ["rwSessionKind", "rwSessionKind_evo"].forEach(eid => {
+        const el = document.getElementById(eid);
+        if (el && found.kind) el.value = found.kind;
+      });
+      ["rwRepeatCount", "rwRepeatCount_evo"].forEach(eid => {
+        const el = document.getElementById(eid);
+        if (el) el.value = found.repeatCount || 1;
+      });
+      ["rwTargetMode", "rwTargetMode_evo"].forEach(eid => {
+        const el = document.getElementById(eid);
+        if (el) el.value = found.targetMode || "pace";
+      });
       runWorkoutSteps = JSON.parse(JSON.stringify(found.steps || []));
-      renderRunWorkoutSteps();
+      renderRunningSuite();
+      const evoStepsEl = document.getElementById("rwStepsContainer_evo");
+      const mainStepsEl = document.getElementById("rwStepsContainer");
+      if (evoStepsEl && mainStepsEl) {
+        evoStepsEl.innerHTML = mainStepsEl.innerHTML;
+      }
       if (isExtraDay) {
         alert(`Sessão extra "${found.name}" carregada para hoje! Use Baixar .FIT ou Guia Relógio.`);
       }
@@ -9557,26 +9605,36 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
           </div>`;
       }
 
-      const selListEl = document.getElementById("runWorkoutSelectorList");
-      if (selListEl) {
-        const lib = getRunWorkoutLibrary();
-        selListEl.innerHTML = lib.map(w => {
-          const isSug = sugWkt && w.id === sugWkt.id;
-          const pTag = getRunKindPurposeTag(w.kind);
-          return `
-            <div class="run-wkt-card ${isSug ? "suggested" : ""}">
-              <div class="top">
-                <div style="min-width:0">
-                  <strong style="font-size:12.5px">${isSug ? "⚡ " : ""}${w.name}</strong>
-                  <div class="tags" style="margin-top:4px">
-                    <span class="tag ${pTag.cls}">${pTag.label}</span>
-                    <span class="meta">${w.repeatCount > 1 ? w.repeatCount + "x repetições" : "Bloco contínuo"} • ${getLastDoneLabelForRunKind(w.kind)}</span>
-                  </div>
+      const lib = getRunWorkoutLibrary();
+      const activeWktId = db.selectedRunWorkoutId || (sugWkt && sugWkt.id) || (lib[0] && lib[0].id) || "";
+      const selectorHtml = lib.map(w => {
+        const isSelected = w.id === activeWktId;
+        const isSug = sugWkt && w.id === sugWkt.id;
+        const pTag = getRunKindPurposeTag(w.kind);
+        return `
+          <div class="run-wkt-card ${isSelected ? "suggested" : ""}">
+            <div class="top">
+              <div style="min-width:0">
+                <strong style="font-size:12.5px">${isSelected ? "✓ " : (isSug ? "⚡ " : "")}${w.name}</strong>
+                <div class="tags" style="margin-top:4px">
+                  <span class="tag ${pTag.cls}">${pTag.label}</span>
+                  ${isSug ? `<span class="tag" style="color:var(--green);border-color:rgba(5,150,105,.35)">Sugerido</span>` : ""}
+                  <span class="meta">${w.repeatCount > 1 ? w.repeatCount + "x repetições" : "Bloco contínuo"} • ${getLastDoneLabelForRunKind(w.kind)}</span>
                 </div>
-                <button type="button" class="${isSug ? "btn-green" : "btn-gold"}" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="selectRunWorkoutFromLibrary('${w.id}', false)">Usar este</button>
               </div>
-            </div>`;
-        }).join("");
+              <button type="button" class="${isSelected ? "btn-green" : "btn-gold"}" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="selectRunWorkoutFromLibrary('${w.id}', false)">${isSelected ? "Em uso" : "Usar este"}</button>
+            </div>
+          </div>`;
+      }).join("");
+      ["runWorkoutSelectorList", "runWorkoutSelectorList_evo"].forEach(sid => {
+        const el = document.getElementById(sid);
+        if (el) el.innerHTML = selectorHtml;
+      });
+      if (sugWkt) {
+        ["runSuggestedBadge", "runSuggestedBadge_evo"].forEach(bid => {
+          const bel = document.getElementById(bid);
+          if (bel) bel.textContent = "Sugestão: " + sugWkt.name.split(" ")[0];
+        });
       }
 
       checkAutoRecalibrationSuggestion();
