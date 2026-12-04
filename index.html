@@ -2293,23 +2293,30 @@
                 <div class="field">
                   <label>Modalidade</label>
                   <select id="maType" onchange="updateManualActLabels()">
+                    <option value="Lutas / Artes Marciais">🥋 Lutas / Jiu-Jitsu / Artes Marciais</option>
+                    <option value="Funcional / HIIT">⚡ Funcional / HIIT / Cross</option>
+                    <option value="Esportes Coletivos / Raquete">⚽ Esportes / Tênis / Beach Tennis</option>
                     <option value="Corrida">🏃 Corrida</option>
                     <option value="Ciclismo">🚴 Ciclismo / Bike</option>
-                    <option value="Caminhada">🚶 Caminhada</option>
+                    <option value="Caminhada">🚶 Caminhada / Trilha</option>
                     <option value="Natação">🏊 Natação</option>
-                    <option value="Funcional / HIIT">⚡ Funcional / HIIT</option>
                     <option value="Outro">🏅 Outra Atividade</option>
                   </select>
                 </div>
                 <div class="field"><label>Data</label><input type="date" id="maDate" /></div>
-                <div class="field"><label id="maDistLabel">Distância (km)</label><input type="number" step="0.01" id="maDist" placeholder="Ex: 5.2" /></div>
-                <div class="field"><label>Duração (min)</label><input type="number" step="1" id="maDur" placeholder="Ex: 32" /></div>
-                <div class="field"><label>FC Média (bpm)</label><input type="number" step="1" id="maHrAvg" placeholder="Ex: 148" /></div>
-                <div class="field"><label>FC Máxima (bpm)</label><input type="number" step="1" id="maHrMax" placeholder="Ex: 172" /></div>
-                <div class="field"><label>Calorias (kcal)</label><input type="number" step="1" id="maCal" placeholder="Ex: 380" /></div>
-                <div class="field"><label>Elevação / Ganho (m)</label><input type="number" step="1" id="maElev" placeholder="Ex: 65" /></div>
-                <div class="field"><label>Cadência / RPM (opc.)</label><input type="number" step="1" id="maCad" placeholder="Ex: 168 spm ou 85 rpm" /></div>
-                <div class="field"><label>Potência Média (W - opc.)</label><input type="number" step="1" id="maPower" placeholder="Ex: 195" /></div>
+                <div class="field" style="grid-column:span 2"><label>Nome / Título da Atividade</label><input type="text" id="maTitle" placeholder="Ex.: Jiu-Jitsu (Treino com Kimono), Sparring, Beach Tennis..." /></div>
+                <div class="field"><label>Tempo de Execução (min)</label><input type="number" step="1" id="maDur" placeholder="Ex: 60" /></div>
+                <div class="field" id="maDistWrap"><label id="maDistLabel">Distância (km - opc.)</label><input type="number" step="0.01" id="maDist" placeholder="Ex: 5.2" /></div>
+                <div class="field"><label>FC Média (bpm - opc.)</label><input type="number" step="1" id="maHrAvg" placeholder="Ex: 148" /></div>
+                <div class="field"><label>FC Máxima (bpm - opc.)</label><input type="number" step="1" id="maHrMax" placeholder="Ex: 172" /></div>
+                <div class="field"><label>Calorias (kcal - opc.)</label><input type="number" step="1" id="maCal" placeholder="Ex: 450" /></div>
+                <div class="field" id="maElevWrap"><label>Elevação / Ganho (m - opc.)</label><input type="number" step="1" id="maElev" placeholder="Ex: 65" /></div>
+                <div class="field" id="maCadWrap"><label>Cadência / RPM (opc.)</label><input type="number" step="1" id="maCad" placeholder="Ex: 168 spm ou 85 rpm" /></div>
+                <div class="field" id="maPowerWrap"><label>Potência Média (W - opc.)</label><input type="number" step="1" id="maPower" placeholder="Ex: 195" /></div>
+                <div class="field" style="grid-column:span 2">
+                  <label>Descrição / Observações do Treino</label>
+                  <textarea id="maDesc" class="note-box" style="min-height:62px;margin-top:0" placeholder="Ex.: Aquecimento + passagem de guarda + 4 rolas de 6 min, intensidade alta..."></textarea>
+                </div>
               </div>
               <div style="display:flex;gap:8px;margin-top:10px">
                 <button class="btn-finish" style="margin-top:0;padding:10px;font-size:13px" onclick="saveManualActivity()">Salvar Atividade</button>
@@ -7767,9 +7774,34 @@ ${getJsonSchemaInstructions()}`;
     }
 
     function updateManualActLabels() {
-      const t = document.getElementById("maType")?.value || "Corrida";
+      const t = document.getElementById("maType")?.value || "Lutas / Artes Marciais";
+      const isDistanceSport = ["Corrida", "Ciclismo", "Caminhada", "Natação"].includes(t);
+      const isCycleOrRun = ["Corrida", "Ciclismo", "Caminhada"].includes(t);
+      const distWrap = document.getElementById("maDistWrap");
+      const elevWrap = document.getElementById("maElevWrap");
+      const cadWrap = document.getElementById("maCadWrap");
+      const powerWrap = document.getElementById("maPowerWrap");
       const lbl = document.getElementById("maDistLabel");
+      const titleInp = document.getElementById("maTitle");
+
+      if (distWrap) distWrap.style.display = isDistanceSport ? "block" : "none";
+      if (elevWrap) elevWrap.style.display = isCycleOrRun ? "block" : "none";
+      if (cadWrap) cadWrap.style.display = isCycleOrRun ? "block" : "none";
+      if (powerWrap) powerWrap.style.display = t === "Ciclismo" ? "block" : "none";
       if (lbl) lbl.textContent = t === "Natação" ? "Distância (metros)" : "Distância (km)";
+      if (titleInp) {
+        const placeholders = {
+          "Lutas / Artes Marciais": "Ex.: Jiu-Jitsu (Kimono), No-Gi, Boxe, Muay Thai...",
+          "Funcional / HIIT": "Ex.: Circuito Metabólico, Cross Training, Remo...",
+          "Esportes Coletivos / Raquete": "Ex.: Beach Tennis, Tênis, Futebol, Basquete...",
+          "Corrida": "Ex.: Rodagem 6 km, Tiros na Pista...",
+          "Ciclismo": "Ex.: Pedal Estrada, MTB, Bike Indoor...",
+          "Caminhada": "Ex.: Caminhada Parque, Trilha...",
+          "Natação": "Ex.: Treino Piscina 1.500m...",
+          "Outro": "Ex.: Escalada, Yoga, Mobilidade..."
+        };
+        titleInp.placeholder = placeholders[t] || "Nome da atividade...";
+      }
     }
 
     function normalizeSportCategory(rawType) {
@@ -7778,7 +7810,9 @@ ${getJsonSchemaInstructions()}`;
       if (/cycl|bike|biking|ciclismo|pedal|mtb|spinning|indoor_cycling|11007/.test(s)) return "Ciclismo";
       if (/walk|caminhada|hiking|trilha|1001/.test(s)) return "Caminhada";
       if (/swim|nata[çc][ãa]o|pool|open_water|14001/.test(s)) return "Natação";
-      if (/hiit|functional|funcional|cross|elliptical|el[íi]ptico|rowing|remo|yoga|pilates|tennis|soccer|futebol/.test(s)) return "Funcional / HIIT";
+      if (/luta|jiu|bjj|martial|mma|boxe|boxing|muay|judo|jud[ôo]|karate|taekwondo|grappling|wrestling/.test(s)) return "Lutas / Artes Marciais";
+      if (/hiit|functional|funcional|cross|elliptical|el[íi]ptico|rowing|remo/.test(s)) return "Funcional / HIIT";
+      if (/tennis|beach|soccer|futebol|padel|squash|basket|volley|v[ôo]lei|esporte/.test(s)) return "Esportes Coletivos / Raquete";
       return "Outros";
     }
 
@@ -7860,7 +7894,8 @@ ${getJsonSchemaInstructions()}`;
         hrMax: actObj.hrMax != null && actObj.hrMax > 0 ? Math.round(actObj.hrMax) : null,
         elev: actObj.elev != null && actObj.elev > 0 ? Math.round(actObj.elev) : null,
         cadence: actObj.cadence != null && actObj.cadence > 0 ? Math.round(actObj.cadence) : null,
-        power: actObj.power != null && actObj.power > 0 ? Math.round(actObj.power) : null
+        power: actObj.power != null && actObj.power > 0 ? Math.round(actObj.power) : null,
+        desc: (actObj.desc || "").trim()
       };
 
       // Evita duplicar se já existe atividade na mesma data, mesma categoria e duração/distância muito próximas
@@ -7877,6 +7912,8 @@ ${getJsonSchemaInstructions()}`;
 
     function saveManualActivity() {
       const type = document.getElementById("maType").value;
+      const customTitle = (document.getElementById("maTitle")?.value || "").trim();
+      const desc = (document.getElementById("maDesc")?.value || "").trim();
       const iso = document.getElementById("maDate").value || new Date().toISOString().slice(0, 10);
       const rawDist = parseFloat(document.getElementById("maDist").value) || 0;
       const durMin = parseFloat(document.getElementById("maDur").value) || 0;
@@ -7888,22 +7925,24 @@ ${getJsonSchemaInstructions()}`;
       const power = parseFloat(document.getElementById("maPower").value) || null;
 
       if (durMin <= 0 && rawDist <= 0) {
-        alert("Informe pelo menos a duração ou a distância da atividade.");
+        alert("Informe pelo menos o tempo de execução (min) ou a distância da atividade.");
         return;
       }
 
+      const isDistanceSport = ["Corrida", "Ciclismo", "Caminhada", "Natação"].includes(type);
       const isSwim = type === "Natação";
-      const distKm = isSwim ? (rawDist / 1000) : rawDist;
-      const distMeters = isSwim ? rawDist : (rawDist * 1000);
+      const distKm = isDistanceSport ? (isSwim ? (rawDist / 1000) : rawDist) : 0;
+      const distMeters = isDistanceSport ? (isSwim ? rawDist : (rawDist * 1000)) : 0;
+      const title = customTitle || type;
 
       addActivityIfUnique({
-        iso, type, title: type, source: "Manual",
-        durMin, distKm, distMeters, cal, hrAvg, hrMax, elev, cadence, power
+        iso, type, title, source: "Manual",
+        durMin, distKm, distMeters, cal, hrAvg, hrMax, elev, cadence, power, desc
       });
 
       db.activities.sort((a, b) => (b.iso || "").localeCompare(a.iso || ""));
       save();
-      ["maDist", "maDur", "maHrAvg", "maHrMax", "maCal", "maElev", "maCad", "maPower"].forEach(id => {
+      ["maTitle", "maDesc", "maDist", "maDur", "maHrAvg", "maHrMax", "maCal", "maElev", "maCad", "maPower"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
@@ -9730,7 +9769,7 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
         return;
       }
 
-      const sportIcons = { "Corrida": "🏃", "Ciclismo": "🚴", "Caminhada": "🚶", "Natação": "🏊", "Funcional / HIIT": "⚡", "Outros": "🏅" };
+      const sportIcons = { "Corrida": "🏃", "Ciclismo": "🚴", "Caminhada": "🚶", "Natação": "🏊", "Lutas / Artes Marciais": "🥋", "Funcional / HIIT": "⚡", "Esportes Coletivos / Raquete": "⚽", "Outros": "🏅" };
 
       listEl.innerHTML = filtered.map(a => {
         const icon = sportIcons[a.type] || "🏅";
@@ -9790,6 +9829,7 @@ Crie uma planilha semanal de corrida usando os modelos: Regenerativo / Leve, Rod
                   <div class="val">${m.v}</div>
                 </div>`).join("")}
             </div>
+            ${a.desc ? `<div class="note-tag" style="margin-top:8px">📝 ${a.desc}</div>` : ""}
           </div>`;
       }).join("");
     }
