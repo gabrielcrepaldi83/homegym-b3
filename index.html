@@ -7848,7 +7848,7 @@ ${getJsonSchemaInstructions()}`;
       if (!str) return 0;
       // HH:MM:SS ou MM:SS
       if (str.includes(":")) {
-        const parts = str.split(":").map(x => parseFloat(x.replace(",", ".")) || 0);
+        const parts = str.split(":").map(x => parseFloat(String(x).trim().replace(",", ".")) || 0);
         if (parts.length === 3) return parts[0] * 60 + parts[1] + parts[2] / 60;
         if (parts.length === 2) return parts[0] + parts[1] / 60;
       }
@@ -7879,9 +7879,11 @@ ${getJsonSchemaInstructions()}`;
     function addActivityIfUnique(actObj) {
       const iso = actObj.iso || new Date().toISOString().slice(0, 10);
       const [y, m, d] = iso.split("-");
+      const startTime = (actObj.startTime || "").trim();
       const cleanAct = {
         id: Date.now() + Math.floor(Math.random() * 100000),
         iso,
+        startTime,
         date: `${d}/${m}/${y}`,
         type: normalizeSportCategory(actObj.type),
         title: (actObj.title || actObj.type || "Atividade").trim(),
@@ -7902,6 +7904,7 @@ ${getJsonSchemaInstructions()}`;
       const isDup = db.activities.some(a =>
         a.iso === cleanAct.iso &&
         a.type === cleanAct.type &&
+        (!cleanAct.startTime || !a.startTime || a.startTime === cleanAct.startTime) &&
         Math.abs((Number(a.durMin) || 0) - cleanAct.durMin) < 1.5 &&
         Math.abs((Number(a.distKm) || 0) - cleanAct.distKm) < 0.15
       );
@@ -8145,6 +8148,7 @@ ${getJsonSchemaInstructions()}`;
 
         if (addActivityIfUnique({
           iso,
+          startTime,
           type: rawType,
           title: rawType || "Apple Workout",
           source: "Apple Saúde",
@@ -8193,8 +8197,8 @@ ${getJsonSchemaInstructions()}`;
       const cCal = findCol(["calorias", "calories", "calorie"]);
       const cHrAvg = findCol(["fc média", "avg hr", "mean_heart_rate", "average heart rate", "frequência cardíaca média"]);
       const cHrMax = findCol(["fc máxima", "max hr", "max_heart_rate", "max heart rate", "frequência cardíaca máxima"]);
-      const cElev = findCol(["ganho de elevação", "elevação", "total ascent", "elevation gain", "altitude_gain"]);
-      const cCad = findCol(["cadência média", "avg cadence", "cadence", "mean_cadence"]);
+      const cElev = findCol(["subida total", "ganho de elevação", "elevação", "total ascent", "elevation gain", "altitude_gain"]);
+      const cCad = findCol(["cadência bicicleta média", "cadência média", "avg cadence", "cadence", "mean_cadence"]);
       const cPow = findCol(["potência média", "avg power", "power", "mean_power"]);
 
       let added = 0;
@@ -8206,7 +8210,10 @@ ${getJsonSchemaInstructions()}`;
         if (!rawType || rawType.toLowerCase() === "resumo" || rawType.toLowerCase() === "summary") continue;
 
         const rawTitle = cTitle >= 0 && cols[cTitle] ? cols[cTitle] : rawType;
-        const iso = parseAnyDateToIso(cDate >= 0 ? cols[cDate] : "");
+        const rawDateStr = cDate >= 0 ? String(cols[cDate] || "").trim() : "";
+        const timeMatch = rawDateStr.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
+        const startTime = timeMatch ? timeMatch[1] : "";
+        const iso = parseAnyDateToIso(rawDateStr);
         const durMin = parseDurationToMinutes(cDur >= 0 ? cols[cDur] : 0);
 
         let distVal = cDist >= 0 ? (parseNumClean(cols[cDist]) || 0) : 0;
@@ -8215,7 +8222,8 @@ ${getJsonSchemaInstructions()}`;
         let distKm = (distHeader.includes("(m)") || distHeader.includes("meter") || (isSamsung && distVal > 100))
           ? distVal / 1000
           : distVal;
-        if (normalizeSportCategory(rawType) === "Natação" && distVal > 50 && !distHeader.includes("km")) {
+        const normType = normalizeSportCategory(rawType);
+        if (normType === "Natação" && distVal >= 100 && !distHeader.includes("km")) {
           distKm = distVal / 1000;
         }
 
